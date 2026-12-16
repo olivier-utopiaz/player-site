@@ -57,6 +57,33 @@ ICONS = {
 }
 
 
+BRANDS = {
+    "icloud": "M13.762 4.29a6.51 6.51 0 0 0-5.669 3.332 3.571 3.571 0 0 0-1.558-.36 3.571 3.571 0 0 0-3.516 3A4.918 4.918 0 0 0 0 14.796a4.918 4.918 0 0 0 4.92 4.914 4.93 4.93 0 0 0 .617-.045h14.42c2.305-.272 4.041-2.258 4.043-4.589v-.009a4.594 4.594 0 0 0-3.727-4.508 6.51 6.51 0 0 0-6.511-6.27z",
+    "googledrive": "M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z",
+    "nextcloud": "M12.018 6.537c-2.5 0-4.6 1.712-5.241 4.015-.56-1.232-1.793-2.105-3.225-2.105A3.569 3.569 0 0 0 0 12a3.569 3.569 0 0 0 3.552 3.553c1.432 0 2.664-.874 3.224-2.106.641 2.304 2.742 4.016 5.242 4.016 2.487 0 4.576-1.693 5.231-3.977.569 1.21 1.783 2.067 3.198 2.067A3.568 3.568 0 0 0 24 12a3.569 3.569 0 0 0-3.553-3.553c-1.416 0-2.63.858-3.199 2.067-.654-2.284-2.743-3.978-5.23-3.977zm0 2.085c1.878 0 3.378 1.5 3.378 3.378 0 1.878-1.5 3.378-3.378 3.378A3.362 3.362 0 0 1 8.641 12c0-1.878 1.5-3.378 3.377-3.378zm-8.466 1.91c.822 0 1.467.645 1.467 1.468s-.644 1.467-1.467 1.468A1.452 1.452 0 0 1 2.085 12c0-.823.644-1.467 1.467-1.467zm16.895 0c.823 0 1.468.645 1.468 1.468s-.645 1.468-1.468 1.468A1.452 1.452 0 0 1 18.98 12c0-.823.644-1.467 1.467-1.467z",
+    "plex": "M3.987 8.409c-.96 0-1.587.28-2.12.933v-.72H0v8.88s.038.018.127.037c.138.03.821.187 1.331-.249.441-.377.542-.814.542-1.318v-1.283c.533.573 1.147.813 2 .813 1.84 0 3.253-1.493 3.253-3.48 0-2.12-1.36-3.613-3.266-3.613Zm16.748 5.595.406.591c.391.614.894.906 1.492.908.621-.012 1.064-.562 1.226-.755 0 0-.307-.27-.686-.72-.517-.614-1.214-1.755-1.24-1.803l-1.198 1.779Zm-3.205-1.955c0-2.08-1.52-3.64-3.52-3.64s-3.467 1.587-3.467 3.573a3.48 3.48 0 0 0 3.507 3.52c1.413 0 2.626-.84 3.253-2.293h-2.04l-.093.093c-.427.4-.72.533-1.227.533-.787 0-1.373-.506-1.453-1.266h4.986c.04-.214.054-.307.054-.52Zm-7.671-.219c0 .769.11 1.701.868 2.722l.056.069c-.306.526-.742.88-1.248.88-.399 0-.814-.211-1.138-.579a2.177 2.177 0 0 1-.538-1.441V6.409H9.86l-.001 5.421Zm9.283 3.46h-2.39l2.247-3.332-2.247-3.335h2.39l2.248 3.335-2.248 3.332Zm1.593-1.286Zm-17.162-.342c-.933 0-1.68-.773-1.68-1.72s.76-1.666 1.68-1.666c.92 0 1.68.733 1.68 1.68 0 .946-.733 1.706-1.68 1.706Zm18.361-1.974L24 8.622h-2.391l-.87 1.293 1.195 1.773Zm-9.404-.466c.16-.706.72-1.133 1.493-1.133.773 0 1.373.467 1.507 1.133h-3Z",
+    "bandcamp": "M0 18.75l7.437-13.5H24l-7.438 13.5H0z",
+    # Drawn for this site (no official icon in Simple Icons): two overlapping clouds, and a disc on a server.
+    "onedrive": "M10.2 6.6a5.4 5.4 0 0 1 9.4 2.6A4.1 4.1 0 0 1 24 13.1c0 .3 0 .6-.1.9H11.6l-.6-.4a5.7 5.7 0 0 0-3.4-1.1h-.4a5.3 5.3 0 0 1 3-5.9ZM7.6 13.6a4.9 4.9 0 0 1 4.6 3.2l.1.4h10.9a3 3 0 0 1-2.8 2.2H3.6A3.6 3.6 0 0 1 0 15.8a3.6 3.6 0 0 1 3.6-3.6c.4 0 .8.1 1.2.2a4.9 4.9 0 0 1 2.8-.8Z",
+    "navidrome": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 6.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 2.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 4.2a7.8 7.8 0 0 1 7.8 7.8h-1.6A6.2 6.2 0 0 0 12 5.8Z",
+    "folder": "M2 6.5A2.5 2.5 0 0 1 4.5 4h4.6c.7 0 1.3.3 1.8.8L12.3 6.3h7.2A2.5 2.5 0 0 1 22 8.8v8.7a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5Z",
+}
+# Icons from Simple Icons (CC0, simpleicons.org); names and logos belong to their owners.
+SOURCES = [("folder", "#f0435e"), ("icloud", "#3693f3"), ("onedrive", "#0078d4"), ("googledrive", "#34a853"),
+           ("nextcloud", "#0082c9"), ("plex", "#ebaf00"), ("navidrome", "#0084ff"), ("bandcamp", "#1da0c3")]
+SOURCE_NAMES = {"icloud": "iCloud Drive", "onedrive": "OneDrive", "googledrive": "Google Drive", "nextcloud": "Nextcloud",
+                "plex": "Plex", "navidrome": "Navidrome", "bandcamp": "Bandcamp"}
+
+
+def sources_row(t):
+    tiles = ""
+    for key, color in SOURCES:
+        name = t["local_folder"] if key == "folder" else SOURCE_NAMES[key]
+        tiles += (f'<li style="--brand:{color}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{BRANDS[key]}"/></svg>'
+                  f'<span>{name}</span></li>')
+    return f'<ul class="sources-row" aria-label="{t["sources_label"]}">{tiles}</ul>'
+
+
 def icon(name, cls=""):
     return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
@@ -78,7 +105,7 @@ T = {
         "h1": "Toute ta musique.<br><span class=\"grad\">Une seule app.</span>",
         "lead": "Tes radios, tes podcasts et tes albums, réunis dans une app native, rapide et respectueuse.",
         "appstore": "Bientôt sur l'App Store", "appstore_live": "Télécharger dans l'App Store", "soon": "Bientôt",
-        "others": "Toutes les plateformes", "on": "Disponible sur", "on_soon": "Bientôt sur", "top": "Revenir en haut", "lang_label": "Langue",
+        "others": "Toutes les plateformes", "local_folder": "Dossier local", "sources_label": "Sources de musique prises en charge", "on": "Disponible sur", "on_soon": "Bientôt sur", "top": "Revenir en haut", "lang_label": "Langue",
         "kofi_kicker": "Soutenir Player", "kofi_h2": "Gratuit pour tous,<br>grâce à toi.", "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.", "kofi_btn": "Offrir un café sur Ko-fi", "kofi_note": "Sans compte, en quelques secondes. Merci ❤️", "kofi_alt": "Un groupe d'amis écoute de la musique autour d'une guitare lors d'un pique-nique",
         "pills": ["Gratuit", "Sans compte", "Sans publicité", "Sans pistage", "Logiciel libre"],
         "statement": "Plus de 50 000 radios du monde entier, tes podcasts préférés et toute ta musique. Au même endroit, dans ta poche comme sur ton bureau.",
@@ -89,7 +116,7 @@ T = {
              ["Plus de 50 000 stations", "Favoris en vignettes, liste ou grille", "Une sélection prête dès le premier lancement"]),
             ("podcasts", "02", "Tes podcasts, là où tu t'étais arrêté.", "Abonne-toi depuis l'annuaire Apple Podcasts ou un fichier OPML. Player retient ta position, même d'un appareil à l'autre.",
              ["Chapitres et vitesse de 0,75× à 2×", "Silences raccourcis, voix renforcée", "Téléchargement pour l'écoute hors ligne"]),
-            ("albums", "03", "Ta musique, où qu'elle soit.", "iCloud Drive, Nextcloud, Plex, Navidrome ou Bandcamp : Player réunit ta bibliothèque et la joue sans blanc entre les morceaux.",
+            ("albums", "03", "Ta musique, où qu'elle soit.<span class=\"h3-sub\">Sur ton poste, sur ton cloud…</span>", "Un dossier sur ton appareil, iCloud Drive, OneDrive, Google Drive, Nextcloud, Plex, Navidrome ou Bandcamp : Player réunit ta bibliothèque et la joue sans blanc entre les morceaux.",
              ["Qualité affichée : FLAC, bits, kHz", "Pochettes et crédits retrouvés tout seuls", "Albums écoutables hors ligne"]),
             ("ecoutes", "04", "Tes écoutes, rien qu'à toi.", "Ton temps d'écoute de l'année, et chaque titre entendu à la radio, avec l'heure et la station. Un geste suffit pour le retrouver dans Spotify ou Apple Music.",
              ["Ton année en musique", "Le journal des titres entendus", "Gardé sur ton appareil, jamais envoyé"]),
@@ -163,7 +190,7 @@ T = {
         "h1": "All your music.<br><span class=\"grad\">One app.</span>",
         "lead": "Your radio stations, podcasts and albums, together in one native, fast and respectful app.",
         "appstore": "Coming soon to the App Store", "appstore_live": "Download on the App Store", "soon": "Soon",
-        "others": "All platforms", "on": "Get it on", "on_soon": "Coming soon to", "top": "Back to top", "lang_label": "Language",
+        "others": "All platforms", "local_folder": "Local folder", "sources_label": "Supported music sources", "on": "Get it on", "on_soon": "Coming soon to", "top": "Back to top", "lang_label": "Language",
         "kofi_kicker": "Support Player", "kofi_h2": "Free for everyone,<br>thanks to you.", "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.", "kofi_btn": "Buy a coffee on Ko-fi", "kofi_note": "No account needed, takes seconds. Thank you ❤️", "kofi_alt": "A group of friends listens to music around a guitar at a picnic",
         "pills": ["Free", "No account", "No ads", "No tracking", "Open source"],
         "statement": "More than 50,000 stations from around the world, your favorite podcasts and all your music. In one place, in your pocket and on your desk.",
@@ -174,7 +201,7 @@ T = {
              ["More than 50,000 stations", "Favorites as tiles, list or grid", "A selection ready on first launch"]),
             ("podcasts", "02", "Your podcasts, right where you left off.", "Subscribe from the Apple Podcasts directory or an OPML file. Player remembers your position, even across devices.",
              ["Chapters and speed from 0.75× to 2×", "Shortened silences, voice boost", "Downloads for offline listening"]),
-            ("albums", "03", "Your music, wherever it lives.", "iCloud Drive, Nextcloud, Plex, Navidrome or Bandcamp: Player gathers your library and plays it gapless.",
+            ("albums", "03", "Your music, wherever it lives.<span class=\"h3-sub\">On your computer, in your cloud…</span>", "A folder on your device, iCloud Drive, OneDrive, Google Drive, Nextcloud, Plex, Navidrome or Bandcamp: Player gathers your library and plays it gapless.",
              ["Quality shown: FLAC, bits, kHz", "Artwork and credits found for you", "Albums available offline"]),
             ("ecoutes", "04", "Your listening, yours alone.", "Your listening time for the year, and every song heard on the radio, with the time and the station. One tap finds it in Spotify or Apple Music.",
              ["Your year in music", "A log of the songs you heard", "Kept on your device, never sent"]),
@@ -384,7 +411,8 @@ def home(t):
     steps = ""
     for key, num, h3, p, items in t["steps"]:
         lis = "".join(f"<li>{escape(i)}</li>" for i in items)
-        steps += f'<article class="step" data-step="{key}"><div class="num">{num}</div><h3>{h3}</h3><p>{p}</p><ul>{lis}</ul></article>\n'
+        extra = sources_row(t) if key == "albums" else ""
+        steps += f'<article class="step" data-step="{key}"><div class="num">{num}</div><h3>{h3}</h3><p>{p}</p><ul>{lis}</ul>{extra}</article>\n'
     figures = "".join(f'<div class="figure" data-reveal style="--d:{i*0.1}s"><b class="{"r" if i == 2 else ""}">{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(t["figures"]))
     cards = ""
     for i, (ic, h, p, wide) in enumerate(t["cards"]):
@@ -674,7 +702,7 @@ LEGAL = {
 <p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
 <h2>Crédits</h2>
 <p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site.</p>
-<p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash).</p>""",
+<p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
     "en": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Legal notice</h1>
 <p class="updated">Last updated: {UPDATED['en']}</p>
@@ -688,7 +716,7 @@ LEGAL = {
 <p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
 <h2>Credits</h2>
 <p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site.</p>
-<p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license).</p>""",
+<p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
 }
 
 PAGE_TITLES = {

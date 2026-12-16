@@ -358,3 +358,13 @@ details p { margin: 0 0 18px; }
 .vinyl-top:hover .vinyl-label svg, .vinyl-top:focus-visible .vinyl-label svg { animation-play-state: running; }
 @keyframes spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .vinyl-top, .vinyl-label svg { animation: none; } }
+
+/* ---------- Music sources (albums step) ---------- */
+.h3-sub { display: block; font-size: .62em; margin-top: 10px; letter-spacing: -.015em; background: linear-gradient(100deg, var(--pink), var(--red) 50%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.step ul.sources-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; max-width: 470px; }
+.step ul.sources-row li { padding: 14px 6px 12px; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border: 1px solid var(--hairline); border-radius: 16px; background: rgba(22,26,36,.7); color: var(--secondary); font-size: 12px; line-height: 1.2; transition: border-color .25s, color .25s, background .25s, transform .25s; }
+.step ul.sources-row li::before { content: none; }
+.step ul.sources-row svg { width: 26px; height: 26px; color: var(--text); transition: color .25s; }
+.step ul.sources-row li:hover { border-color: var(--brand); color: var(--text); background: color-mix(in srgb, var(--brand) 14%, rgba(22,26,36,.7)); transform: translateY(-2px); }
+.step ul.sources-row li:hover svg { color: var(--brand); }
+@media (max-width: 420px) { .step ul.sources-row { grid-template-columns: repeat(4, 1fr); gap: 6px; } .step ul.sources-row li { font-size: 10.5px; } }
