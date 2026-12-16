@@ -28,7 +28,7 @@ SNAP_STORE = "https://snapcraft.io/utopiaz-player"
 RELEASES = GITHUB + "/releases/latest"
 DL = RELEASES + "/download/"   # Direct links to the assets of the latest release (built by the app's CI)
 MAC_DOWNLOAD = DL + "Player-Mac.zip"
-MAC_HELP = GITHUB + "#installation-sur-mac"
+MAC_HELP = GITHUB + "#-installation-pas-à-pas"
 WIN_ZIP = DL + "Player-Windows.zip"
 APK = DL + "Player-Android.apk"
 LINUX_FILES = [(".deb", DL + "Player-Linux-amd64.deb"), (".rpm", DL + "Player-Linux-x86_64.rpm"),
@@ -775,7 +775,7 @@ LEGAL = {
 <h2>Propriété intellectuelle</h2>
 <p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
 <h2>Crédits</h2>
-<p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site.</p>
+<p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site. Police : <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hébergée sur ce site.</p>
 <p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
     "en": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Legal notice</h1>
@@ -789,7 +789,7 @@ LEGAL = {
 <h2>Intellectual property</h2>
 <p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
 <h2>Credits</h2>
-<p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site.</p>
+<p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site. Typeface: <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hosted on this site.</p>
 <p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
 }
 
