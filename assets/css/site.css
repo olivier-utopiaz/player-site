@@ -403,3 +403,43 @@ details p { margin: 0; }
 main:focus { outline: none; }
 details[data-closing="1"] summary::after { transform: rotate(90deg); opacity: 1; }
 details[data-closing="1"] summary::before { transform: none; }
+
+/* ---------- Scroll-linked motion (site.js sets --p from 0 to 1; 1 without JS or with reduced motion) ---------- */
+[data-scroll] { --p: 1; --q: calc(1 - var(--p)); }
+.js [data-scroll] { --p: 0; }
+@media (prefers-reduced-motion: reduce) { .js [data-scroll] { --p: 1; } }
+
+/* Hero: the large player stands up in 3D, the mini player and the iPhone slide into place. */
+.hero-stage { perspective: 1800px; }
+.w-hero { transform-origin: 50% 0; transform: rotateX(calc(var(--q) * 24deg)) scale(calc(.88 + var(--p) * .12)) translateY(calc(var(--q) * 30px)); }
+.w-mini-hero { transform: translate3d(calc(var(--q) * -90px), calc(var(--q) * 50px), 0) rotate(calc(var(--q) * -4deg)); opacity: calc(.2 + var(--p) * .8); }
+.p-hero { transform: translate3d(calc(var(--q) * 110px), calc(var(--q) * 140px), 0) rotate(calc(var(--q) * 8deg)); }
+.hero-stage .window img { box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 calc(30px + var(--q) * 40px) calc(60px + var(--q) * 60px) -20px rgba(0,0,0,.8); }
+
+/* Features: the screenshots settle with depth, the phones arrive later than the windows. */
+.feature-media .w-main { transform: scale(calc(.9 + var(--p) * .1)) translateY(calc(var(--q) * 40px)); opacity: calc(.3 + var(--p) * .7); transform-origin: 50% 100%; }
+.feature-media .p-side { transform: translateY(calc(var(--q) * 160px)) rotate(calc(var(--q) * 6deg)); }
+.feature-media .p-main { transform: translateY(calc(var(--q) * 90px)); opacity: calc(.3 + var(--p) * .7); }
+.feature-media .w-mini { transform: translateX(calc(var(--q) * -120px)) translateY(calc(var(--q) * 30px)); opacity: var(--p); }
+.feature.flip .feature-media .w-mini { transform: translateX(calc(var(--q) * 120px)); }
+.sources-row li { transform: translateY(calc(var(--q) * 30px)); opacity: calc(.2 + var(--p) * .8); }
+.sources-row li:nth-child(even) { transform: translateY(calc(var(--q) * 60px)); }
+
+/* A day with Player: the photo slowly un-zooms, the real interface rises over it. */
+.scene-photo img { transform: scale(calc(1 + var(--q) * .16)); transform-origin: 50% 60%; }
+.scene-inset { transform: translateY(calc(var(--q) * 90px)); opacity: calc(var(--p) * 1.4 - .2); }
+
+/* Headlines rise out of a mask when their block appears. */
+.js [data-reveal] h2, .js h2[data-reveal] { clip-path: inset(-10% -5% 100% -5%); translate: 0 .35em; transition: clip-path 1s var(--ease) calc(var(--d, 0s) + .05s), translate 1s var(--ease) calc(var(--d, 0s) + .05s); }
+.js [data-reveal].in h2, .js h2[data-reveal].in { clip-path: inset(-10% -5% -20% -5%); translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] h2, .js h2[data-reveal] { clip-path: none; translate: none; transition: none; } }
+
+/* Themes gallery autoplay: a red line fills the active tab until the next theme. */
+.gallery-tabs button { position: relative; }
+.gallery.autoplay:not(.paused) .gallery-tabs .tick::after { content: ""; position: absolute; left: -3px; top: 0; width: 3px; height: 100%; background: #fff; transform-origin: 50% 0; animation: tick 4.2s linear both; opacity: .9; }
+@keyframes tick { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.skin.on img { animation: skin-in .7s var(--ease); }
+@keyframes skin-in { from { opacity: 0; transform: translateX(24px) scale(.97); filter: blur(6px); } }
+@media (max-width: 900px) { .gallery.autoplay:not(.paused) .gallery-tabs .tick::after { left: 14px; right: 14px; top: auto; bottom: 4px; width: auto; height: 2px; transform-origin: 0 50%; animation-name: tickx; } }
+@keyframes tickx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .skin.on img { animation: none; } }

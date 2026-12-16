@@ -472,7 +472,7 @@ def feature_media(t, f):
 
 
 def home(t):
-    facts = "".join(f'<li data-reveal style="--d:{i*0.08}s"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["facts"]))
+    facts = "".join(f'<li data-reveal style="--d:{i*0.08}s"><b data-count>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["facts"]))
     feats = ""
     for i, f in enumerate(t["features"]):
         lis = "".join(f"<li>{icon('check')}{escape(x)}</li>" for x in f["items"])
@@ -486,7 +486,7 @@ def home(t):
     <p>{f['p']}</p>
     <ul class="ticks">{lis}</ul>{quote}{note}
   </div>
-  <div class="feature-media media-{f['key']}" data-reveal style="--d:.1s">{feature_media(t, f)}</div>
+  <div class="feature-media media-{f['key']}" data-scroll>{feature_media(t, f)}</div>
 </article>
 """
     extras = "".join(f'<li>{icon(ic)}<div><b>{h}</b><span>{p}</span></div><small>{where}</small></li>' for ic, h, p, where in t["extras"])
@@ -505,7 +505,7 @@ def home(t):
     for i, (k, time, h, p, shot, shot_alt) in enumerate(t["scenes"]):
         kind = "inset-phone" if shot.startswith("iphone") else "inset-window"
         scenes += f"""<figure class="scene" data-reveal style="--d:{(i % 2)*0.08}s">
-  <div class="scene-visual"><div class="scene-photo"><img src="/assets/photos/{k}.jpg" alt="{escape(t['photo_alts'][k])}" loading="lazy" decoding="async" width="1600" height="1067"></div>
+  <div class="scene-visual" data-scroll><div class="scene-photo"><img src="/assets/photos/{k}.jpg" alt="{escape(t['photo_alts'][k])}" loading="lazy" decoding="async" width="1600" height="1067"></div>
   <img class="scene-inset {kind}" src="/assets/shots/{shot}" alt="{escape(shot_alt)}" loading="lazy" decoding="async"></div>
   <figcaption><span class="time">{time}</span><h3>{h}</h3><p>{p}</p></figcaption>
 </figure>"""
@@ -538,7 +538,7 @@ def home(t):
       <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
       <p class="cta-note">{t['dl_note']}</p>
     </div>
-    <div class="wrap hero-stage" data-parallax>
+    <div class="wrap hero-stage" data-scroll="stage">
       {window("windows-player.webp", t["hero_alts"][0], 1167, 739, "w-hero", lazy=False)}
       {window("mini-player.webp", t["hero_alts"][1], 420, 112, "w-mini-hero", lazy=False)}
       {phone("iphone-radios.jpg", t["hero_alts"][2], "p-hero", lazy=False)}

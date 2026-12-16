@@ -42,14 +42,47 @@
       items.forEach(el => io.observe(el));
     }
 
-    // Hero screenshots drift apart a little while scrolling (depth), nothing when motion is reduced.
-    const stage = document.querySelector("[data-parallax]");
-    const layers = stage ? [[".w-hero", 0.04], [".w-mini-hero", -0.1], [".p-hero", -0.16]]
-      .map(([sel, k]) => [stage.querySelector(sel), k]).filter(([el]) => el) : [];
-    function parallax(y) {
-      if (reduce || !layers.length || innerWidth < 700 || y > innerHeight * 1.5) return;
-      layers.forEach(([el, k]) => { el.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`; });
+    // Scroll-linked motion: each [data-scroll] element gets --p, from 0 (just entering the
+    // screen) to 1 (settled). CSS turns it into transforms. Only visible elements are updated,
+    // only on scroll, and nothing runs when motion is reduced.
+    const scrollers = new Set();
+    const tracked = [...document.querySelectorAll("[data-scroll]")];
+    if (reduce || !("IntersectionObserver" in window)) {
+      tracked.forEach(el => el.style.setProperty("--p", 1));
+    } else {
+      const sio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? scrollers.add(e.target) : scrollers.delete(e.target)));
+      tracked.forEach(el => sio.observe(el));
     }
+    function parallax() {
+      const vh = innerHeight;
+      scrollers.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const span = el.dataset.scroll === "stage" ? vh * 0.75 : vh * 0.7;
+        const p = Math.min(1, Math.max(0, (vh - top) / span));
+        el.style.setProperty("--p", p.toFixed(3));
+      });
+    }
+
+    // Count-up on the first figure (50 000+) when it appears.
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const m = el.textContent.match(/^([\d\s\u00a0\u202f,]+)(.*)$/);
+      const target = m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0;
+      if (reduce || target < 100 || !("IntersectionObserver" in window)) return;
+      const sep = m[1].replace(/\d/g, "").charAt(0) || "";
+      const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + m[2];
+      const io2 = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io2.disconnect();
+        const t0 = performance.now();
+        const step = t => {
+          const k = Math.min(1, (t - t0) / 1400);
+          el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.6 });
+      io2.observe(el);
+    });
 
     // Download buttons: suggest the visitor's system, and put its card first.
     const os = detectOS();
@@ -77,8 +110,31 @@
           pane.classList.toggle("on", on);
         });
         if (focus) tab.focus();
-        tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+        if (focus) tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+        else { const bar = tab.parentElement; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tab.offsetLeft - 24, behavior: reduce ? "auto" : "smooth" }); }
       };
+      // Autoplay while the gallery is on screen; any interaction stops it for good.
+      let timer = 0, stopped = reduce, onScreen = false;
+      const DELAY = 4200;
+      const next = () => {
+        const i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+        select(tabs[(i + 1) % tabs.length]);
+        arm();
+      };
+      const arm = () => {
+        clearTimeout(timer);
+        gallery.classList.toggle("autoplay", !stopped && onScreen);
+        if (stopped || !onScreen) return;
+        const cur = gallery.querySelector('[aria-selected="true"]');
+        cur.classList.remove("tick"); void cur.offsetWidth; cur.classList.add("tick");
+        timer = setTimeout(next, DELAY);
+      };
+      const stop = () => { stopped = true; clearTimeout(timer); gallery.classList.remove("autoplay"); };
+      gallery.addEventListener("pointerdown", stop);
+      gallery.addEventListener("keydown", stop);
+      gallery.addEventListener("mouseenter", () => { clearTimeout(timer); gallery.classList.add("paused"); });
+      gallery.addEventListener("mouseleave", () => { gallery.classList.remove("paused"); arm(); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; arm(); }, { threshold: 0.5 }).observe(gallery);
       tabs.forEach((tab, i) => {
         tab.addEventListener("click", () => select(tab));
         tab.addEventListener("keydown", e => {
