@@ -42,6 +42,17 @@
       items.forEach(el => io.observe(el));
     }
 
+    // Lists: lines start when the list itself is on screen (not when its section is).
+    const lists = document.querySelectorAll(".ticks, .extras-list");
+    if (reduce || !("IntersectionObserver" in window)) {
+      lists.forEach(el => el.classList.add("shown"));
+    } else {
+      const lio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("shown"); lio.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -15% 0px" });
+      lists.forEach(el => lio.observe(el));
+    }
+
     // Spectrum bars only dance while visible (no work off screen, none with reduced motion).
     const eqs = document.querySelectorAll(".eq");
     if (!reduce && "IntersectionObserver" in window) {

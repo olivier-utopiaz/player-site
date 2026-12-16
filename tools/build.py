@@ -317,6 +317,38 @@ def legal_name(t):
 # ---------------------------------------------------------------------------
 # Shared layout
 # ---------------------------------------------------------------------------
+def asset_version(rel):
+    """Short content hash so browsers fetch the new CSS/JS after each publish."""
+    import hashlib
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
+
+
+OG_ALT = {
+    "fr": "Player sur ordinateur et sur iPhone, avec le titre : Toute ta musique. Dans une seule app.",
+    "en": "Player on a computer and on iPhone, with the headline: All your music. In one single app.",
+}
+OG_LOCALE = {"fr": "fr_FR", "en": "en_GB"}
+
+
+def json_ld(t):
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Player",
+        "url": SITE + t["paths"]["home"],
+        "description": t["desc"],
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS, Windows, Linux, Android",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "image": SITE + "/assets/img/og.jpg",
+        "inLanguage": ["fr", "en"],
+        "downloadUrl": RELEASES,
+    }
+    # "</" can never appear inside the script: escape the slash.
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def head(t, title, desc, key):
     alt = T[t["other"]]
     return f"""<!DOCTYPE html>
@@ -333,18 +365,29 @@ def head(t, title, desc, key):
 <link rel="alternate" hreflang="{alt['lang']}" href="{SITE}{alt['paths'][key]}">
 <link rel="alternate" hreflang="x-default" href="{SITE}{T['fr']['paths'][key]}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Player">
+<meta property="og:locale" content="{OG_LOCALE[t['lang']]}">
+<meta property="og:locale:alternate" content="{OG_LOCALE[alt['lang']]}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{SITE}{t['paths'][key]}">
-<meta property="og:image" content="{SITE}/assets/img/og.jpg">
+<meta property="og:image" content="{SITE}/assets/img/og.jpg?v={asset_version('assets/img/og.jpg')}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(OG_ALT[t['lang']])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(desc)}">
+<meta name="twitter:image" content="{SITE}/assets/img/og.jpg?v={asset_version('assets/img/og.jpg')}">
+<meta name="twitter:image:alt" content="{escape(OG_ALT[t['lang']])}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/open-sauce-two-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sauce-two-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/site.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v={asset_version('assets/css/site.css')}">
+<script src="/assets/js/site.js?v={asset_version('assets/js/site.js')}" defer></script>{json_ld(t) if key == 'home' else ''}
 </head>"""
 
 
@@ -871,6 +914,13 @@ def main():
         write(p["support"].lstrip("/") + "index.html", text_page(t, "support", SUPPORT[lang]))
         write(p["legal"].lstrip("/") + "index.html", text_page(t, "legal", LEGAL[lang]))
     write("404.html", not_found())
+    keys = ("home", "privacy", "support", "legal")
+    urls = ""
+    for key in keys:
+        for lang, t in T.items():
+            links = "".join(f'<xhtml:link rel="alternate" hreflang="{o["lang"]}" href="{SITE}{o["paths"][key]}"/>' for o in T.values())
+            urls += f"<url><loc>{SITE}{t['paths'][key]}</loc>{links}</url>\n"
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
     if not LEGAL_NAME:
         print("\nWARNING: LEGAL_NAME is empty. Fill it in tools/build.py before going live.")
 

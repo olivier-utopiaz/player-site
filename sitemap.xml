@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://player.utopiaz.net/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/"/></url>
+<url><loc>https://player.utopiaz.net/en/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/"/></url>
+<url><loc>https://player.utopiaz.net/confidentialite/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/confidentialite/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/privacy/"/></url>
+<url><loc>https://player.utopiaz.net/en/privacy/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/confidentialite/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/privacy/"/></url>
+<url><loc>https://player.utopiaz.net/assistance/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/assistance/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/support/"/></url>
+<url><loc>https://player.utopiaz.net/en/support/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/assistance/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/support/"/></url>
+<url><loc>https://player.utopiaz.net/mentions-legales/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/legal/"/></url>
+<url><loc>https://player.utopiaz.net/en/legal/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://player.utopiaz.net/mentions-legales/"/><xhtml:link rel="alternate" hreflang="en" href="https://player.utopiaz.net/en/legal/"/></url>
+</urlset>

@@ -444,15 +444,25 @@ details[data-closing="1"] summary::before { transform: none; }
 @keyframes tickx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .skin.on img { animation: none; } }
 
-/* List lines: each line slides in after the previous one, its tick draws itself. */
-.js [data-reveal] .ticks li, .js .ticks[data-reveal] li { opacity: 0; translate: -18px 0; transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--d, 0s) + .35s + var(--i, 0) * .12s); }
-.js [data-reveal].in .ticks li, .js .ticks[data-reveal].in li { opacity: 1; translate: 0 0; }
-.js [data-reveal] .ticks svg path, .js .ticks[data-reveal] svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .5s var(--ease); transition-delay: calc(var(--d, 0s) + .55s + var(--i, 0) * .12s); }
-.js [data-reveal].in .ticks svg path, .js .ticks[data-reveal].in svg path { stroke-dashoffset: 0; }
-.ticks li:nth-child(2) { --i: 1; } .ticks li:nth-child(3) { --i: 2; } .ticks li:nth-child(4) { --i: 3; } .ticks li:nth-child(5) { --i: 4; } .ticks li:nth-child(6) { --i: 5; }
+/* Text blocks of the features: label, title, text and list come in one after the other. */
+.js .feature-text[data-reveal] { opacity: 1; transform: none; }
+.js .feature-text[data-reveal] > :not(h2):not(.ticks) { opacity: 0; translate: 0 22px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
+.js .feature-text[data-reveal] > p:not(.label) { transition-delay: .25s; }
+.js .feature-text[data-reveal] > .pledge, .js .feature-text[data-reveal] > .note, .js .feature-text[data-reveal] > .eq { transition-delay: .4s; }
+.js .feature-text[data-reveal].in > :not(h2):not(.ticks) { opacity: 1; translate: 0 0; }
+
+/* List lines: each list starts when it is itself on screen; lines slide in one by one, ticks draw. */
+.js .ticks li, .js .extras-list li { opacity: 0; translate: -22px 0; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--i, 0) * .14s); }
+.js .extras-list li { translate: 0 22px; }
+.js .ticks.shown li, .js .extras-list.shown li { opacity: 1; translate: 0 0; }
+.js .ticks svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .55s var(--ease); transition-delay: calc(.2s + var(--i, 0) * .14s); }
+.js .ticks.shown svg path { stroke-dashoffset: 0; }
+.ticks li:nth-child(2), .extras-list li:nth-child(2) { --i: 1; } .ticks li:nth-child(3), .extras-list li:nth-child(3) { --i: 2; }
+.ticks li:nth-child(4), .extras-list li:nth-child(4) { --i: 3; } .ticks li:nth-child(5), .extras-list li:nth-child(5) { --i: 4; }
+.ticks li:nth-child(6), .extras-list li:nth-child(6) { --i: 5; } .ticks li:nth-child(7), .extras-list li:nth-child(7) { --i: 6; }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] .ticks li, .js .ticks[data-reveal] li { opacity: 1; translate: none; transition: none; }
-  .js [data-reveal] .ticks svg path, .js .ticks[data-reveal] svg path { stroke-dashoffset: 0; transition: none; }
+  .js .feature-text[data-reveal] > :not(h2):not(.ticks), .js .ticks li, .js .extras-list li { opacity: 1; translate: none; transition: none; }
+  .js .ticks svg path { stroke-dashoffset: 0; transition: none; }
 }
 
 /* Spectrum bars, in rhythm. Runs only while on screen (.playing set by site.js). */
