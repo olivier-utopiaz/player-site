@@ -163,7 +163,7 @@ T = {
                   "vinyl": ("Vinyle", "Une platine, un disque qui tourne et son bras de lecture."),
                   "neon": ("Néon", "Sombre, rose et bleu électrique.")},
         "skin_alt": "Le grand lecteur de Player avec le thème {name}",
-        "themes_note": "Captures de la version Linux. Les thèmes vont encore s'améliorer au fil des versions.",
+        "themes_note": "Captures de la version Linux (thème Player : version Windows 11). Les thèmes vont encore s'améliorer au fil des versions.",
         "day_label": "Dans ta journée", "day_h2": "Du matin au soir,<br>toujours là.",
         "scenes": [
             ("matin", "7 h 00", "Réveil en musique", "Ta station préférée te réveille, le volume monte en douceur.", "iphone-radios.jpg", "Player sur iPhone : les radios favorites"),
@@ -260,7 +260,7 @@ T = {
                   "vinyl": ("Vinyl", "A turntable, a spinning record and its tonearm."),
                   "neon": ("Neon", "Dark, pink and electric blue.")},
         "skin_alt": "Player's large player with the {name} theme",
-        "themes_note": "Screenshots from the Linux version. The themes will keep getting better with each release.",
+        "themes_note": "Screenshots from the Linux version (Player theme: Windows 11 version). The themes will keep getting better with each release.",
         "day_label": "Through your day", "day_h2": "From morning to night,<br>always there.",
         "scenes": [
             ("matin", "7:00 AM", "Wake up to music", "Your favorite station wakes you up as the volume gently rises.", "iphone-radios.jpg", "Player on iPhone: favorite stations"),
