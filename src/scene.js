@@ -122,7 +122,7 @@ export function start(canvas, { reduce = false } = {}) {
     camera.position.z = w / h < 0.8 ? 8.5 : 6;
     camera.updateProjectionMatrix();
   }
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { resize(); if (reduce) requestAnimationFrame(frame); });
   resize();
 
   const clamp = (v) => Math.min(1, Math.max(0, v));

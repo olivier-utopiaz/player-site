@@ -519,7 +519,7 @@ def home(t):
     body = f"""<body class="home">
 <canvas id="scene" aria-hidden="true"></canvas>
 {header(t, 'home')}
-<main id="contenu">
+<main id="contenu" tabindex="-1">
   <section class="hero">
     <div class="wrap hero-text">
       <p class="eyebrow"><img src="/assets/img/icon-512.png" alt="" width="28" height="28">{t['eyebrow']}</p>
@@ -808,7 +808,7 @@ def text_page(t, key, content):
     body = f"""<body class="page">
 <div class="backdrop" aria-hidden="true"></div>
 {header(t, key)}
-<main id="contenu"><article class="doc">
+<main id="contenu" tabindex="-1"><article class="doc">
 {content(t)}
 </article></main>
 """
