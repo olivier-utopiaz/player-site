@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 # Settings to fill in before going live
 # ---------------------------------------------------------------------------
-LEGAL_NAME = ""            # Seller name exactly as shown on the App Store
+LEGAL_NAME = "Olivier.R - Utopiaz Le Lab"            # Seller name exactly as shown on the App Store
 UPDATED = {"fr": "16 décembre 2026", "en": "December 16, 2026"}
 EMAIL = "developer@utopiaz.net"
 GITHUB = "https://github.com/olivier-utopiaz/player"
@@ -118,7 +118,7 @@ T = {
         "title": "Player : tes radios, tes podcasts et ta musique dans une seule app",
         "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.",
         "eyebrow": "Radios, podcasts et albums",
-        "h1": "Toute ta musique.<br><em>Une seule app.</em>",
+        "h1": "Toute ta musique.<br><em>Dans une seule&nbsp;app.</em>",
         "lead": "Plus de 50 000 radios du monde entier, tes podcasts et ta propre musique, réunis dans une app gratuite, sans abonnement, sans publicité et sans pistage.",
         "dl": "Télécharger Player", "dl_for": "Télécharger pour {os}", "dl_all": "Toutes les plateformes",
         "dl_note": "Mac, Windows, Linux et Android. iPhone et iPad bientôt sur l'App Store.",
@@ -163,7 +163,7 @@ T = {
                   "vinyl": ("Vinyle", "Une platine, un disque qui tourne et son bras de lecture."),
                   "neon": ("Néon", "Sombre, rose et bleu électrique.")},
         "skin_alt": "Le grand lecteur de Player avec le thème {name}",
-        "themes_note": "Captures de la version Linux (thème Player : version Windows 11). Les thèmes vont encore s'améliorer au fil des versions.",
+        "themes_note": "Captures de la version Linux. Les thèmes vont encore s'améliorer au fil des versions.",
         "day_label": "Dans ta journée", "day_h2": "Du matin au soir,<br>toujours là.",
         "scenes": [
             ("matin", "7 h 00", "Réveil en musique", "Ta station préférée te réveille, le volume monte en douceur.", "iphone-radios.jpg", "Player sur iPhone : les radios favorites"),
@@ -215,7 +215,7 @@ T = {
         "title": "Player: your radio stations, podcasts and music in one app",
         "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no subscription, no ads and no tracking. Mac, Windows, Linux and Android.",
         "eyebrow": "Radio, podcasts and albums",
-        "h1": "All your music.<br><em>One app.</em>",
+        "h1": "All your music.<br><em>In one single&nbsp;app.</em>",
         "lead": "More than 50,000 stations from around the world, your podcasts and your own music, together in one free app, with no subscription, no ads and no tracking.",
         "dl": "Download Player", "dl_for": "Download for {os}", "dl_all": "All platforms",
         "dl_note": "Mac, Windows, Linux and Android. iPhone and iPad coming soon to the App Store.",
@@ -260,7 +260,7 @@ T = {
                   "vinyl": ("Vinyl", "A turntable, a spinning record and its tonearm."),
                   "neon": ("Neon", "Dark, pink and electric blue.")},
         "skin_alt": "Player's large player with the {name} theme",
-        "themes_note": "Screenshots from the Linux version (Player theme: Windows 11 version). The themes will keep getting better with each release.",
+        "themes_note": "Screenshots from the Linux version. The themes will keep getting better with each release.",
         "day_label": "Through your day", "day_h2": "From morning to night,<br>always there.",
         "scenes": [
             ("matin", "7:00 AM", "Wake up to music", "Your favorite station wakes you up as the volume gently rises.", "iphone-radios.jpg", "Player on iPhone: favorite stations"),
