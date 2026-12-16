@@ -1,111 +1,139 @@
-// Small progressive enhancements. Every page stays readable without JavaScript.
+// player.utopiaz.net: small progressive enhancements. The page works without this file.
 (() => {
   const root = document.documentElement;
-  root.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("js");
 
-  // Header gets a background once the page is scrolled.
-  const header = document.querySelector('.site-header');
-  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  document.addEventListener("DOMContentLoaded", () => {
+    // Header background once the page scrolls.
+    const header = document.querySelector(".site-header");
+    const vinyl = document.querySelector(".vinyl-top");
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const y = scrollY;
+      header && header.classList.toggle("scrolled", y > 10);
+      vinyl && vinyl.classList.toggle("show", y > innerHeight * 0.8);
+      parallax(y);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-  // Mobile menu.
-  const toggle = document.querySelector('.menu-toggle');
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      document.body.classList.toggle('menu-open', !open);
-    });
-    document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
-      toggle.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-    }));
-  }
-
-  // Fade and lift elements in as they enter the screen.
-  const reveals = document.querySelectorAll('[data-reveal]');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach((el) => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    // Mobile menu.
+    const toggle = document.querySelector(".menu-toggle");
+    if (toggle) {
+      const close = () => { document.body.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", "false"); };
+      toggle.addEventListener("click", () => {
+        const open = !document.body.classList.contains("menu-open");
+        document.body.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
       });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    reveals.forEach((el) => io.observe(el));
-  }
+      document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", close));
+      addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    }
 
-  // Big statement: words light up one by one while scrolling through it.
-  const statement = document.querySelector('[data-words]');
-  if (statement) {
-    const words = statement.textContent.trim().split(/\s+/);
-    statement.setAttribute('aria-label', statement.textContent.trim());
-    statement.innerHTML = words.map((w) => `<span aria-hidden="true">${w} </span>`).join('');
-    const spans = statement.querySelectorAll('span');
-    const light = () => {
-      const r = statement.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const lit = Math.round(p * spans.length);
-      spans.forEach((s, i) => s.classList.toggle('lit', i < lit));
-    };
-    window.addEventListener('scroll', light, { passive: true });
-    window.addEventListener('resize', light);
-    light();
-  }
+    // Reveal on scroll.
+    const items = document.querySelectorAll("[data-reveal]");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(el => el.classList.add("in"));
+    } else {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -8% 0px" });
+      items.forEach(el => io.observe(el));
+    }
 
-  // Sticky phone: the screen follows the step being read.
-  const phone = document.querySelector('[data-phone]');
-  const steps = document.querySelectorAll('[data-step]');
-  if (phone && steps.length && 'IntersectionObserver' in window) {
-    const show = (name) => {
-      phone.dataset.screen = name;
-      steps.forEach((s) => s.classList.toggle('active', s.dataset.step === name));
-    };
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) show(e.target.dataset.step); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    steps.forEach((s) => io.observe(s));
-  }
+    // Hero screenshots drift apart a little while scrolling (depth), nothing when motion is reduced.
+    const stage = document.querySelector("[data-parallax]");
+    const layers = stage ? [[".w-hero", 0.04], [".w-mini-hero", -0.1], [".p-hero", -0.16]]
+      .map(([sel, k]) => [stage.querySelector(sel), k]).filter(([el]) => el) : [];
+    function parallax(y) {
+      if (reduce || !layers.length || innerWidth < 700 || y > innerHeight * 1.5) return;
+      layers.forEach(([el, k]) => { el.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`; });
+    }
 
-  // Live clock in the phone status bar, so the mockup feels alive.
-  const clock = document.querySelectorAll('[data-clock]');
-  const tick = () => {
-    const d = new Date();
-    const t = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
-    clock.forEach((c) => { c.textContent = t; });
-  };
-  if (clock.length) { tick(); setInterval(tick, 15000); }
-})();
+    // Download buttons: suggest the visitor's system, and put its card first.
+    const os = detectOS();
+    if (os) {
+      document.querySelectorAll("[data-os-links]").forEach(btn => {
+        const match = btn.dataset.osLinks.split(";").map(x => x.split("|")).find(([k]) => k === os);
+        if (!match) return;
+        btn.href = match[2];
+        btn.querySelector("[data-os-label]").textContent = match[1];
+      });
+      const card = document.querySelector(`.platform[data-os="${os}"]`);
+      card && card.classList.add("is-detected");
+    }
 
-// Laptop screenshots: tabs, plus a gentle automatic rotation until the reader picks one.
-(() => {
-  const tabs = document.querySelectorAll('.tabs [data-tab]');
-  const shots = document.querySelectorAll('.laptop-screen [data-shot]');
-  if (!tabs.length) return;
-  let current = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, timer;
-  const show = (i) => {
-    current = i;
-    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-    shots.forEach((s, k) => s.classList.toggle('on', k === i));
-  };
-  tabs.forEach((t) => t.addEventListener('click', () => { auto = false; clearInterval(timer); show(Number(t.dataset.tab)); }));
-  if (auto) timer = setInterval(() => show((current + 1) % tabs.length), 4500);
-})();
+    // Themes gallery: accessible tabs (arrow keys, Home, End).
+    document.querySelectorAll("[data-gallery]").forEach(gallery => {
+      const tabs = [...gallery.querySelectorAll('[role="tab"]')];
+      const select = (tab, focus) => {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          const pane = document.getElementById(t.getAttribute("aria-controls"));
+          pane.hidden = !on;
+          pane.classList.toggle("on", on);
+        });
+        if (focus) tab.focus();
+        tab.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(tab));
+        tab.addEventListener("keydown", e => {
+          const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (n === undefined) return;
+          e.preventDefault();
+          select(tabs[(n + tabs.length) % tabs.length], true);
+        });
+      });
+      // Warm up the other screenshots once the gallery is close, so switching is instant.
+      if ("IntersectionObserver" in window) {
+        const warm = new IntersectionObserver(es => {
+          if (!es[0].isIntersecting) return;
+          gallery.querySelectorAll("img[loading=lazy]").forEach(img => { img.loading = "eager"; });
+          warm.disconnect();
+        }, { rootMargin: "400px" });
+        warm.observe(gallery);
+      }
+    });
 
-// Vinyl back-to-top button: shows after one screen of scrolling.
-(() => {
-  const btn = document.querySelector('.vinyl-top');
-  if (!btn) return;
-  const toggle = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
-  window.addEventListener('scroll', toggle, { passive: true });
-  toggle();
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    document.querySelector('.brand')?.focus({ preventScroll: true });
+    // Vinyl back-to-top.
+    vinyl && vinyl.addEventListener("click", e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      document.getElementById("contenu")?.focus({ preventScroll: true });
+    });
+
+    onScroll();
+    loadScene();
   });
+
+  function detectOS() {
+    const ua = navigator.userAgent;
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/iPhone|iPad|iPod/.test(ua) || (platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (/Android/i.test(ua)) return "android";
+    if (/Win/i.test(platform) || /Windows/.test(ua)) return "windows";
+    if (/Mac/i.test(platform) || /Mac OS X/.test(ua)) return "mac";
+    if (/Linux|X11|CrOS/i.test(platform + ua)) return "linux";
+    return "";
+  }
+
+  // The 3D scene is decoration: it loads after the page, only with WebGL, only on capable devices.
+  function loadScene() {
+    const canvas = document.getElementById("scene");
+    if (!canvas) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+    if (saveData || weak) return;
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl");
+      if (!gl) return;
+    } catch (e) { return; }
+    const go = () => import("/assets/js/scene.min.js").then(m => m.start(canvas, { reduce })).catch(() => {});
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 });
+    else setTimeout(go, 1200);
+  }
 })();

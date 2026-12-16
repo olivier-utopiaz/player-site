@@ -25,8 +25,14 @@ KOFI = "https://ko-fi.com/utopiazlelab"
 APP_STORE = ""             # App Store link once the app is live; empty = "coming soon"
 MS_STORE = "https://apps.microsoft.com/detail/9MWGK5K09JQR"
 SNAP_STORE = "https://snapcraft.io/utopiaz-player"
-MAC_DOWNLOAD = GITHUB + "/releases/latest"
-OTHER_DOWNLOAD = GITHUB + "/releases/tag/android-windows-beta"
+RELEASES = GITHUB + "/releases/latest"
+DL = RELEASES + "/download/"   # Direct links to the assets of the latest release (built by the app's CI)
+MAC_DOWNLOAD = DL + "Player-Mac.zip"
+MAC_HELP = GITHUB + "#installation-sur-mac"
+WIN_ZIP = DL + "Player-Windows.zip"
+APK = DL + "Player-Android.apk"
+LINUX_FILES = [(".deb", DL + "Player-Linux-amd64.deb"), (".rpm", DL + "Player-Linux-x86_64.rpm"),
+               ("AppImage", DL + "Player-Linux-x86_64.AppImage"), (".tar.gz", DL + "Player-Linux-x86_64.tar.gz")]
 SITE = "https://player.utopiaz.net"
 
 ICONS = {
@@ -53,6 +59,12 @@ ICONS = {
     "msstore": '<path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/>',
     "snap": '<path fill="currentColor" stroke="none" d="M3 2.5 13.2 7 9.4 11zM13.9 7.6l7.1 3.1-11.6 11.8zM9 11.8l-1.6 1.6L3 2.9z"/>',
     "coffee": '<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v2M10 2v2M14 2v2"/>',
+    "download": '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    "check": '<path d="m5 12 5 5L20 7"/>',
+    "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/>',
+    "wifi_off": '<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01"/>',
+    "keyboard": '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/>',
+    "mini": '<rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="12" width="8" height="5" rx="1.5"/>',
     "apple": '<path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.3 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.4-4.2ZM14 5c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/>',
 }
 
@@ -92,178 +104,210 @@ def icon(name, cls=""):
 # ---------------------------------------------------------------------------
 # Texts
 # ---------------------------------------------------------------------------
+# Every claim below was checked against the app's code (olivier-utopiaz/player).
+# Platform notes matter: Plex, AirPlay, Siri and widgets are Apple only; themes are
+# not on iPhone/iPad; the iPhone/iPad app is not on the App Store yet.
+SKINS = ["standard", "retro", "hifi", "cassette", "vinyl", "neon"]
+
 T = {
     "fr": {
-        "lang": "fr", "other": "en", "other_label": "EN", "other_name": "English",
+        "lang": "fr", "other": "en",
         "paths": {"home": "/", "privacy": "/confidentialite/", "support": "/assistance/", "legal": "/mentions-legales/", "404": "/404.html"},
-        "nav": {"features": "Fonctions", "privacy": "Vie privée", "support": "Assistance", "download": "Télécharger"},
-        "skip": "Aller au contenu", "nav_label": "Navigation principale",
-        "menu": "Menu",
-        "title": "Player : tes radios, tes podcasts et tes albums dans une seule app",
-        "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans compte, sans publicité et sans pistage. iPhone, iPad, Mac, Windows, Linux et Android.",
-        "eyebrow": "Radio · Podcasts · Albums",
-        "h1": "Toute ta musique.<br><span class=\"grad\">Une seule app.</span>",
-        "lead": "Tes radios, tes podcasts et tes albums, réunis dans une app native, rapide et respectueuse.",
-        "appstore": "Bientôt sur l'App Store", "appstore_live": "Télécharger dans l'App Store", "soon": "Bientôt",
-        "others": "Toutes les plateformes", "local_folder": "Dossier local", "sources_label": "Sources de musique prises en charge", "on": "Disponible sur", "on_soon": "Bientôt sur", "top": "Revenir en haut", "lang_label": "Langue",
-        "kofi_kicker": "Soutenir Player", "kofi_h2": "Gratuit pour tous,<br>grâce à toi.", "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.", "kofi_btn": "Offrir un café sur Ko-fi", "kofi_note": "Sans compte, en quelques secondes. Merci ❤️", "kofi_alt": "Un groupe d'amis écoute de la musique autour d'une guitare lors d'un pique-nique",
-        "pills": ["Gratuit", "Sans compte", "Sans publicité", "Sans pistage", "Logiciel libre"],
-        "statement": "Plus de 50 000 radios du monde entier, tes podcasts préférés et toute ta musique. Au même endroit, dans ta poche comme sur ton bureau.",
-        "figures": [("50 000+", "radios dans le monde"), ("6", "plateformes"), ("0", "donnée collectée"), ("0 €", "pour toujours")],
-        "show_kicker": "Une app, quatre façons d'écouter",
-        "steps": [
-            ("radios", "01", "Les radios du monde entier.", "Cherche par nom, ville ou style. Le titre en cours s'affiche avec sa pochette, et un geste suffit pour le retrouver dans Spotify ou Apple Music.",
-             ["Plus de 50 000 stations", "Favoris en vignettes, liste ou grille", "Une sélection prête dès le premier lancement"]),
-            ("podcasts", "02", "Tes podcasts, là où tu t'étais arrêté.", "Abonne-toi depuis l'annuaire Apple Podcasts ou un fichier OPML. Player retient ta position, même d'un appareil à l'autre.",
-             ["Chapitres et vitesse de 0,75× à 2×", "Silences raccourcis, voix renforcée", "Téléchargement pour l'écoute hors ligne"]),
-            ("albums", "03", "Ta musique, où qu'elle soit.<span class=\"h3-sub\">Sur ton poste, sur ton cloud…</span>", "Un dossier sur ton appareil, iCloud Drive, OneDrive, Google Drive, Nextcloud, Plex, Navidrome ou Bandcamp : Player réunit ta bibliothèque et la joue sans blanc entre les morceaux.",
-             ["Qualité affichée : FLAC, bits, kHz", "Pochettes et crédits retrouvés tout seuls", "Albums écoutables hors ligne"]),
-            ("ecoutes", "04", "Tes écoutes, rien qu'à toi.", "Ton temps d'écoute de l'année, et chaque titre entendu à la radio, avec l'heure et la station. Un geste suffit pour le retrouver dans Spotify ou Apple Music.",
-             ["Ton année en musique", "Le journal des titres entendus", "Gardé sur ton appareil, jamais envoyé"]),
+        "nav": {"features": "Fonctions", "themes": "Thèmes", "privacy": "Vie privée", "support": "Assistance", "download": "Télécharger"},
+        "skip": "Aller au contenu", "nav_label": "Navigation principale", "menu": "Menu", "top": "Revenir en haut", "lang_label": "Langue",
+        "title": "Player : tes radios, tes podcasts et ta musique dans une seule app",
+        "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.",
+        "eyebrow": "Radios, podcasts et albums",
+        "h1": "Toute ta musique.<br><em>Une seule app.</em>",
+        "lead": "Plus de 50 000 radios du monde entier, tes podcasts et ta propre musique, réunis dans une app gratuite, sans abonnement, sans publicité et sans pistage.",
+        "dl": "Télécharger Player", "dl_for": "Télécharger pour {os}", "dl_all": "Toutes les plateformes",
+        "dl_note": "Mac, Windows, Linux et Android. iPhone et iPad bientôt sur l'App Store.",
+        "dl_ios": "Bientôt sur iPhone et iPad",
+        "hero_alts": ["Le grand lecteur de Player sous Windows 11, avec la pochette de la radio en cours", "Le mini lecteur de Player, avec un podcast en cours et la qualité du flux",
+                      "Player sur iPhone : les radios favorites et les catégories"],
+        "facts": [("50 000+", "radios du monde entier"), ("0 €", "ni abonnement, ni achat intégré"), ("0", "publicité, traceur ou compte"), ("GPL v3", "un code libre et public")],
+        "features": [
+            {"key": "radios", "label": "Radio", "h2": "Le monde entier, en direct.",
+             "p": "Cherche une station par nom, ville ou style parmi plus de 50 000. Le titre en cours s'affiche avec sa pochette, et un clic suffit pour le retrouver dans Spotify ou Apple Music.",
+             "items": ["Une sélection prête dès le premier lancement", "Favoris en liste ou en grille, à réorganiser", "Logo de la station et qualité du flux"],
+             "alts": ["Player sur Mac : les radios classées par catégorie", "Player sur iPhone : les radios favorites"]},
+            {"key": "podcasts", "label": "Podcasts", "h2": "Tes podcasts, à ton rythme.",
+             "p": "Abonne-toi depuis l'annuaire Apple Podcasts ou importe ton fichier OPML. Player retient où tu en es dans chaque épisode et te le propose dans Reprendre.",
+             "items": ["Chapitres et vitesse de lecture", "Épisodes téléchargés pour l'écoute hors ligne", "Alertes de nouveaux épisodes"],
+             "alts": ["Player sur iPhone : les podcasts à reprendre et les abonnements", "Le mini lecteur avec un épisode de podcast en cours"]},
+            {"key": "albums", "label": "Albums", "h2": "Ta musique, où qu'elle soit.", "sub": "Sur ton poste, sur ton cloud...",
+             "p": "Un dossier de ton appareil, iCloud Drive, OneDrive, Google Drive, Nextcloud, un serveur Navidrome ou Subsonic, tes achats Bandcamp. Player réunit ta bibliothèque, affiche la qualité réelle de chaque fichier et enchaîne les morceaux sans blanc.",
+             "items": ["FLAC, bits et kHz affichés", "Pochettes et crédits retrouvés tout seuls", "Albums écoutables hors ligne"],
+             "note": "Plex : sur Mac, iPhone et iPad. Sous Windows, Linux et Android, les clouds passent par leur dossier synchronisé.",
+             "alts": ["Player sur iPhone : les albums classés par style"]},
+            {"key": "ecoutes", "label": "Mes écoutes", "h2": "Tes écoutes, rien qu'à toi.",
+             "p": "Ton temps d'écoute de l'année et le journal de chaque titre entendu à la radio, avec l'heure et la station. De quoi retrouver enfin ce morceau entendu ce matin.",
+             "items": ["Ton année en musique", "Le journal des titres entendus", "Les artistes que tu suis"],
+             "quote": "Les statistiques d'écoute sont destinées à l'utilisateur et ne sont pas transmises à des fins commerciales.",
+             "alts": ["Player sous Linux : l'écran Mes écoutes", "Player sur iPhone : l'écran Mes écoutes"]},
+            {"key": "reveil", "label": "Réveil et minuteur", "h2": "Du réveil à l'endormissement.",
+             "p": "Le matin, ta radio préférée te réveille, les jours que tu choisis, avec un volume qui monte doucement. Le soir, le minuteur arrête la lecture au bout du temps choisi ou à la fin du morceau.",
+             "items": ["Heure, jours, station et volume progressif", "Minuteur de 5 minutes à 2 heures", "Sur Mac, Player doit rester ouvert pour sonner"],
+             "alts": ["Player sur Mac : le réglage du réveil en musique"]},
         ],
-        "phone_alts": {"radios": "Player sur iPhone : les radios favorites et les radios classées par catégorie", "podcasts": "Player sur iPhone : les podcasts à reprendre et les abonnements",
-                       "albums": "Player sur iPhone : les albums classés par style", "ecoutes": "Player sur iPhone : l'écran Mes écoutes avec le temps d'écoute de l'année"},
-        "desk_kicker": "Sur ton bureau",
-        "desk_h2": "Aussi beau sur grand écran.",
-        "desk_sub": "Sur Mac, Windows et Linux, Player prend toute la place qu'il faut : barre latérale, mini lecteur toujours au premier plan, raccourcis clavier.",
-        "desk_tabs": ["Radios", "Mes écoutes", "Réveil"],
-        "desk_alts": ["Player sur Mac : les radios classées par catégorie, avec la barre de lecture", "Player sous Linux : l'écran Mes écoutes", "Player sur Mac : le réglage du réveil en musique"],
-        "life_kicker": "Dans ta journée",
-        "life_h2": "Player t'accompagne,<br>du réveil à la nuit.",
+        "extras_h2": "Et tous les petits plus.",
+        "extras": [("eq", "Égaliseur", "Avec ses préréglages.", "Partout"), ("lyrics", "Paroles synchronisées", "Ligne par ligne.", "Partout"),
+                   ("mini", "Mini lecteur", "Toujours au premier plan.", "Mac, Windows, Linux"), ("wifi_off", "Hors ligne", "Albums et épisodes téléchargés.", "Partout"),
+                   ("airplay", "AirPlay et Chromecast", "Le son sur tes enceintes.", "Mac"), ("widget", "Widgets et Siri", "Sur l'écran d'accueil.", "iPhone, iPad")],
+        "themes_label": "Thèmes", "themes_h2": "Change de décor.",
+        "themes_sub": "Six thèmes pour le grand lecteur, en clair ou en sombre, avec la couleur d'accent de ton choix. Sur Mac, Windows, Linux et Android.",
+        "skins": {"standard": ("Player", "Le style d'origine, aux couleurs de la pochette."),
+                  "retro": ("Rétro 2000", "Afficheur vert, spectre et liste de lecture, comme les lecteurs MP3 des années 2000."),
+                  "hifi": ("Hi‑fi 80", "Façade alu, vumètres à aiguille et afficheur bleu."),
+                  "cassette": ("Cassette", "Une cassette dont les bobines tournent pendant l'écoute."),
+                  "vinyl": ("Vinyle", "Une platine, un disque qui tourne et son bras de lecture."),
+                  "neon": ("Néon", "Sombre, rose et bleu électrique.")},
+        "skin_alt": "Le grand lecteur de Player avec le thème {name}",
+        "themes_note": "Captures de la version Linux. Les thèmes vont encore s'améliorer au fil des versions.",
+        "day_label": "Dans ta journée", "day_h2": "Du matin au soir,<br>toujours là.",
         "scenes": [
-            ("matin", "7 h 00", "Réveil en douceur, avec ta radio", "Le réveil sonne avec ta station préférée, même quand l'app est fermée.", "Réveil · 7:00", "Ondes Jazz démarre en douceur"),
-            ("bureau", "10 h 30", "La musique au bureau", "Le mini lecteur reste dans un coin de l'écran pendant que tu travailles.", "En direct", "Littoral FM · Pop"),
-            ("trajet", "18 h 15", "Tes podcasts en route", "L'épisode reprend là où tu l'avais laissé, même sans réseau.", "Reprise à 24:12", "Les coulisses du son"),
-            ("soir", "23 h 00", "Bonne nuit en musique", "Le minuteur baisse le son doucement, puis tout s'arrête.", "Minuteur · 30 min", "Fondu en fin de minuteur"),
+            ("matin", "7 h 00", "Réveil en musique", "Ta station préférée te réveille, le volume monte en douceur.", "iphone-radios.jpg", "Player sur iPhone : les radios favorites"),
+            ("bureau", "10 h 30", "Concentré au bureau", "Le mini lecteur reste dans un coin de l'écran pendant que tu travailles.", "mini-player.webp", "Le mini lecteur de Player"),
+            ("trajet", "18 h 15", "Un podcast pour la route", "Les épisodes téléchargés s'écoutent même sans réseau.", "iphone-podcasts.jpg", "Player sur iPhone : les podcasts"),
+            ("soir", "23 h 00", "Bonne nuit", "Le minuteur coupe le son au bout du temps choisi.", "mini-cassette.jpg", "Le mini lecteur avec le thème Cassette"),
         ],
-        "photo_alts": {"matin": "Une personne se réveille et regarde Player sur son iPhone", "bureau": "Une personne travaille sur son ordinateur avec Player ouvert",
-                       "trajet": "Une personne écoute un podcast avec des écouteurs dans les transports", "soir": "Une personne s'endort avec de la musique"},
-        "themes_kicker": "Thèmes",
-        "themes_h2": "Choisis ton ambiance.",
-        "themes_sub": "Sobre et élégant au quotidien, Néon pour les soirées, Cassette pour la nostalgie. Et la couleur d'accent que tu préfères.",
-        "themes_alts": ["Le grand lecteur en thème Néon", "Le grand lecteur en thème Cassette"],
-        "more_kicker": "Et tout le reste",
-        "more_h2": "Pensé dans les moindres détails.",
-        "cards": [
-            ("alarm", "Réveil en musique", "Il sonne même quand Player est fermé (iOS 26 et plus), avec ta radio, les jours que tu choisis et un volume progressif.", True),
-            ("heart", "Mes écoutes", "Ton temps d'écoute et le journal des titres entendus, gardés sur ton appareil.", True),
-            ("timer", "Minuteur", "Endors-toi en musique, le son baisse en douceur.", False),
-            ("widget", "Widgets", "Sur l'écran d'accueil et l'écran verrouillé.", False),
-            ("siri", "Siri et Raccourcis", "« Dis Siri, écoute Ondes Jazz dans Player. »", False),
-            ("airplay", "AirPlay", "Envoie le son vers tes enceintes et ta télé.", False),
-            ("lyrics", "Paroles synchronisées", "Suis les paroles ligne par ligne.", False),
-            ("eq", "Égaliseur", "Règle le son à ton goût, préréglages compris.", False),
-        ],
-        "priv_kicker": "Vie privée",
-        "priv_h2": "Ce que tu écoutes ne regarde que toi.",
-        "zero_label": "donnée collectée",
-        "priv_list": ["Pas de compte à créer", "Pas de publicité, pas de pistage, pas de statistiques", "Pas de serveur : tout reste sur ton appareil",
-                      "Tes identifiants restent dans le trousseau de ton système", "Synchro par ton propre iCloud, si tu le veux"],
+        "photo_alts": {"matin": "Une personne se réveille et regarde son téléphone", "bureau": "Une personne travaille sur son ordinateur avec un casque, souriante",
+                       "trajet": "Une personne écoute avec des écouteurs dans le train", "soir": "Une personne s'endort en musique"},
+        "priv_label": "Vie privée", "priv_h2": "Ce que tu écoutes ne regarde que toi.",
+        "priv_p": "Player n'a pas de serveur et n'envoie rien à son éditeur. Pas de compte, pas de publicité, pas de mesure d'audience.",
+        "priv_list": ["Gratuit, sans abonnement ni achat intégré", "Aucun compte à créer", "Aucune publicité, aucun traceur",
+                      "Tes identifiants de serveur restent dans le trousseau de ton système", "Tes écoutes restent sur l'appareil où tu les as faites"],
         "priv_link": "Lire la politique de confidentialité",
-        "plat_kicker": "Partout",
-        "plat_h2": "Sur tous tes appareils.",
-        "plat_sub": "Une seule app, la même expérience, du téléphone au PC.",
-        "platforms": [("phone", "iPhone", "App Store, bientôt"), ("tablet", "iPad", "App Store, bientôt"), ("laptop", "Mac", "Téléchargement direct"),
-                      ("windows", "Windows", "Microsoft Store"), ("linux", "Linux", "Snap Store, .deb, .rpm"), ("android", "Android", "Fichier APK")],
-        "oss_h3": "Libre et ouvert.",
-        "oss_p": "Player est un logiciel libre sous licence GNU GPL v3. Tout son code est public : tu peux le lire, le vérifier, l'améliorer.",
+        "dl_label": "Télécharger", "dl_h2": "Choisis ta plateforme.",
+        "dl_sub": "Player est gratuit partout. Il est encore en bêta et s'améliore à chaque version.",
+        "dl_detected": "Ton appareil",
+        "platforms": {
+            "windows": ("Windows", "Windows 10 et 11", "Microsoft Store", [("Version portable (.zip)", "WIN_ZIP")]),
+            "mac": ("Mac", "macOS 14 ou plus", "Télécharger pour Mac (.zip)", [("Aide à l'installation", "MAC_HELP")]),
+            "linux": ("Linux", "Ubuntu, Mint, Fedora, Debian...", "Snap Store", "LINUX"),
+            "android": ("Android", "Fichier APK à installer", "Télécharger l'APK", []),
+            "ios": ("iPhone et iPad", "En préparation pour l'App Store", "", []),
+        },
+        "mac_note": "L'app n'est pas encore signée par Apple : au premier lancement, autorise-la dans Réglages Système › Confidentialité et sécurité.",
+        "ios_soon": "Bientôt sur l'App Store",
+        "all_versions": "Toutes les versions et le code source sur GitHub",
+        "kofi_label": "Soutenir Player", "kofi_h2": "Gratuit pour tous,<br>grâce à toi.",
+        "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.",
+        "kofi_btn": "Offrir un café sur Ko-fi", "kofi_note": "Sans compte, en quelques secondes. Merci ❤️",
+        "kofi_alt": "Un groupe d'amis écoute de la musique autour d'une guitare lors d'un pique-nique",
+        "oss_h3": "Libre et ouvert.", "oss_p": "Player est un logiciel libre sous licence GNU GPL v3. Tout son code est public : tu peux le lire, le vérifier, l'améliorer.",
         "oss_btn": "Voir le code sur GitHub",
-        "final_h2": "Prêt à écouter ?",
-        "final_p": "Gratuit, sans compte, sans publicité. Pour toujours.",
-        "footer_tag": "Tes radios, tes podcasts et tes albums dans une seule app.",
+        "final_h2": "Prêt à écouter ?", "final_p": "Gratuit, sans compte, sans publicité.",
+        "footer_tag": "Tes radios, tes podcasts et ta musique dans une seule app.",
         "f_app": "Player", "f_help": "Aide", "f_more": "Utopiaz",
         "f_links": {"features": "Fonctions", "download": "Télécharger", "source": "Code source", "support": "Assistance", "privacy": "Confidentialité",
                     "legal": "Mentions légales", "discord": "Discord", "kofi": "Soutenir Player", "blog": "utopiaz.net"},
         "f_copy": "© 2026 Utopiaz. Logiciel libre sous licence GNU GPL v3.",
-        "f_apple": "Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc.",
+        "f_apple": "Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Windows et Microsoft Store sont des marques de Microsoft.",
         "placeholder": "[nom légal à compléter]",
+        "local_folder": "Dossier local", "sources_label": "Sources de musique prises en charge",
     },
     "en": {
-        "lang": "en", "other": "fr", "other_label": "FR", "other_name": "Français",
+        "lang": "en", "other": "fr",
         "paths": {"home": "/en/", "privacy": "/en/privacy/", "support": "/en/support/", "legal": "/en/legal/", "404": "/404.html"},
-        "nav": {"features": "Features", "privacy": "Privacy", "support": "Support", "download": "Download"},
-        "skip": "Skip to content", "nav_label": "Main navigation",
-        "menu": "Menu",
-        "title": "Player: your radio stations, podcasts and albums in one app",
-        "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no account, no ads and no tracking. iPhone, iPad, Mac, Windows, Linux and Android.",
-        "eyebrow": "Radio · Podcasts · Albums",
-        "h1": "All your music.<br><span class=\"grad\">One app.</span>",
-        "lead": "Your radio stations, podcasts and albums, together in one native, fast and respectful app.",
-        "appstore": "Coming soon to the App Store", "appstore_live": "Download on the App Store", "soon": "Soon",
-        "others": "All platforms", "local_folder": "Local folder", "sources_label": "Supported music sources", "on": "Get it on", "on_soon": "Coming soon to", "top": "Back to top", "lang_label": "Language",
-        "kofi_kicker": "Support Player", "kofi_h2": "Free for everyone,<br>thanks to you.", "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.", "kofi_btn": "Buy a coffee on Ko-fi", "kofi_note": "No account needed, takes seconds. Thank you ❤️", "kofi_alt": "A group of friends listens to music around a guitar at a picnic",
-        "pills": ["Free", "No account", "No ads", "No tracking", "Open source"],
-        "statement": "More than 50,000 stations from around the world, your favorite podcasts and all your music. In one place, in your pocket and on your desk.",
-        "figures": [("50,000+", "stations worldwide"), ("6", "platforms"), ("0", "data collected"), ("$0", "forever")],
-        "show_kicker": "One app, four ways to listen",
-        "steps": [
-            ("radios", "01", "Radio from all over the world.", "Search by name, city or style. The current song shows up with its artwork, and one tap finds it in Spotify or Apple Music.",
-             ["More than 50,000 stations", "Favorites as tiles, list or grid", "A selection ready on first launch"]),
-            ("podcasts", "02", "Your podcasts, right where you left off.", "Subscribe from the Apple Podcasts directory or an OPML file. Player remembers your position, even across devices.",
-             ["Chapters and speed from 0.75× to 2×", "Shortened silences, voice boost", "Downloads for offline listening"]),
-            ("albums", "03", "Your music, wherever it lives.<span class=\"h3-sub\">On your computer, in your cloud…</span>", "A folder on your device, iCloud Drive, OneDrive, Google Drive, Nextcloud, Plex, Navidrome or Bandcamp: Player gathers your library and plays it gapless.",
-             ["Quality shown: FLAC, bits, kHz", "Artwork and credits found for you", "Albums available offline"]),
-            ("ecoutes", "04", "Your listening, yours alone.", "Your listening time for the year, and every song heard on the radio, with the time and the station. One tap finds it in Spotify or Apple Music.",
-             ["Your year in music", "A log of the songs you heard", "Kept on your device, never sent"]),
+        "nav": {"features": "Features", "themes": "Themes", "privacy": "Privacy", "support": "Support", "download": "Download"},
+        "skip": "Skip to content", "nav_label": "Main navigation", "menu": "Menu", "top": "Back to top", "lang_label": "Language",
+        "title": "Player: your radio stations, podcasts and music in one app",
+        "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no subscription, no ads and no tracking. Mac, Windows, Linux and Android.",
+        "eyebrow": "Radio, podcasts and albums",
+        "h1": "All your music.<br><em>One app.</em>",
+        "lead": "More than 50,000 stations from around the world, your podcasts and your own music, together in one free app, with no subscription, no ads and no tracking.",
+        "dl": "Download Player", "dl_for": "Download for {os}", "dl_all": "All platforms",
+        "dl_note": "Mac, Windows, Linux and Android. iPhone and iPad coming soon to the App Store.",
+        "dl_ios": "Coming soon to iPhone and iPad",
+        "hero_alts": ["Player's large player on Windows 11, with the artwork of the station playing", "Player's mini player, with a podcast playing and the stream quality",
+                      "Player on iPhone: favorite stations and categories"],
+        "facts": [("50,000+", "stations from around the world"), ("$0", "no subscription, no in-app purchase"), ("0", "ads, trackers or accounts"), ("GPL v3", "free and public code")],
+        "features": [
+            {"key": "radios", "label": "Radio", "h2": "The whole world, live.",
+             "p": "Search more than 50,000 stations by name, city or style. The current song shows up with its artwork, and one click finds it in Spotify or Apple Music.",
+             "items": ["A selection ready on first launch", "Favorites as a list or a grid, in your order", "Station logo and stream quality"],
+             "alts": ["Player on Mac: stations sorted by category", "Player on iPhone: favorite stations"]},
+            {"key": "podcasts", "label": "Podcasts", "h2": "Your podcasts, at your pace.",
+             "p": "Subscribe from the Apple Podcasts directory or import your OPML file. Player remembers where you are in each episode and offers it in Resume.",
+             "items": ["Chapters and playback speed", "Downloaded episodes for offline listening", "New episode alerts"],
+             "alts": ["Player on iPhone: podcasts to resume and subscriptions", "The mini player with a podcast episode playing"]},
+            {"key": "albums", "label": "Albums", "h2": "Your music, wherever it lives.", "sub": "On your computer, in your cloud...",
+             "p": "A folder on your device, iCloud Drive, OneDrive, Google Drive, Nextcloud, a Navidrome or Subsonic server, your Bandcamp purchases. Player gathers your library, shows the real quality of every file and plays it gapless.",
+             "items": ["FLAC, bits and kHz shown", "Artwork and credits found for you", "Albums available offline"],
+             "note": "Plex: on Mac, iPhone and iPad. On Windows, Linux and Android, clouds go through their synced folder.",
+             "alts": ["Player on iPhone: albums sorted by style"]},
+            {"key": "ecoutes", "label": "My Listening", "h2": "Your listening, yours alone.",
+             "p": "Your listening time for the year and a log of every song heard on the radio, with the time and the station. At last, a way to find that song you heard this morning.",
+             "items": ["Your year in music", "A log of the songs you heard", "The artists you follow"],
+             "quote": "Listening statistics are meant for you and are not shared for commercial purposes.",
+             "alts": ["Player on Linux: the My Listening screen", "Player on iPhone: the My Listening screen"]},
+            {"key": "reveil", "label": "Alarm and sleep timer", "h2": "From waking up to drifting off.",
+             "p": "In the morning, your favorite station wakes you up on the days you pick, with a gentle volume ramp. At night, the sleep timer stops playback after the time you chose or at the end of the song.",
+             "items": ["Time, days, station and volume ramp", "Sleep timer from 5 minutes to 2 hours", "On Mac, Player must stay open to ring"],
+             "alts": ["Player on Mac: setting the music alarm"]},
         ],
-        "phone_alts": {"radios": "Player on iPhone: favorite stations and stations sorted by category", "podcasts": "Player on iPhone: podcasts to resume and subscriptions",
-                       "albums": "Player on iPhone: albums sorted by style", "ecoutes": "Player on iPhone: the My Listening screen with the year's listening time"},
-        "desk_kicker": "On your desk",
-        "desk_h2": "Just as beautiful on a big screen.",
-        "desk_sub": "On Mac, Windows and Linux, Player uses all the room it needs: a sidebar, a mini player that stays on top, keyboard shortcuts.",
-        "desk_tabs": ["Radio", "My Listening", "Alarm"],
-        "desk_alts": ["Player on Mac: stations sorted by category, with the playback bar", "Player on Linux: the My Listening screen", "Player on Mac: setting the music alarm"],
-        "life_kicker": "Through your day",
-        "life_h2": "Player is with you,<br>from morning to night.",
+        "extras_h2": "And all the little extras.",
+        "extras": [("eq", "Equalizer", "With presets.", "Everywhere"), ("lyrics", "Synced lyrics", "Line by line.", "Everywhere"),
+                   ("mini", "Mini player", "Always on top.", "Mac, Windows, Linux"), ("wifi_off", "Offline", "Downloaded albums and episodes.", "Everywhere"),
+                   ("airplay", "AirPlay and Chromecast", "Sound on your speakers.", "Mac"), ("widget", "Widgets and Siri", "On the Home Screen.", "iPhone, iPad")],
+        "themes_label": "Themes", "themes_h2": "Change the scenery.",
+        "themes_sub": "Six themes for the large player, light or dark, with the accent color of your choice. On Mac, Windows, Linux and Android.",
+        "skins": {"standard": ("Player", "The original style, in the colors of the artwork."),
+                  "retro": ("Retro 2000", "Green display, spectrum and playlist, like the MP3 players of the 2000s."),
+                  "hifi": ("Hi‑fi 80", "Brushed aluminium, needle VU meters and a blue display."),
+                  "cassette": ("Cassette", "A cassette whose reels turn while you listen."),
+                  "vinyl": ("Vinyl", "A turntable, a spinning record and its tonearm."),
+                  "neon": ("Neon", "Dark, pink and electric blue.")},
+        "skin_alt": "Player's large player with the {name} theme",
+        "themes_note": "Screenshots from the Linux version. The themes will keep getting better with each release.",
+        "day_label": "Through your day", "day_h2": "From morning to night,<br>always there.",
         "scenes": [
-            ("matin", "7:00 AM", "Wake up to your station", "The alarm plays your favorite station, even when the app is closed.", "Alarm · 7:00", "Jazz Waves fades in"),
-            ("bureau", "10:30 AM", "Focused at work", "The mini player sits in a corner of your screen while you work.", "Live", "Coastline FM · Pop"),
-            ("trajet", "6:15 PM", "Podcasts on the go", "Your episode picks up where you left it, even offline.", "Resume at 24:12", "Behind the Sound"),
-            ("soir", "11:00 PM", "Fall asleep to music", "The sleep timer gently lowers the volume, then everything stops.", "Sleep timer · 30 min", "Fades out at the end"),
+            ("matin", "7:00 AM", "Wake up to music", "Your favorite station wakes you up as the volume gently rises.", "iphone-radios.jpg", "Player on iPhone: favorite stations"),
+            ("bureau", "10:30 AM", "Focused at work", "The mini player sits in a corner of your screen while you work.", "mini-player.webp", "Player's mini player"),
+            ("trajet", "6:15 PM", "A podcast for the road", "Downloaded episodes play even without a connection.", "iphone-podcasts.jpg", "Player on iPhone: podcasts"),
+            ("soir", "11:00 PM", "Good night", "The sleep timer stops the sound after the time you chose.", "mini-cassette.jpg", "The mini player with the Cassette theme"),
         ],
-        "photo_alts": {"matin": "A person wakes up and looks at Player on their iPhone", "bureau": "A person works on their computer with Player open",
-                       "trajet": "A person listens to a podcast with earbuds while commuting", "soir": "A person falls asleep to music"},
-        "themes_kicker": "Themes",
-        "themes_h2": "Set the mood.",
-        "themes_sub": "Clean and elegant every day, Neon for late nights, Cassette for nostalgia. And the accent color you like best.",
-        "themes_alts": ["The large player with the Neon theme", "The large player with the Cassette theme"],
-        "more_kicker": "And everything else",
-        "more_h2": "Thought through, down to the details.",
-        "cards": [
-            ("alarm", "Music alarm", "It rings even when Player is closed (iOS 26 and later), with your station, on the days you pick, with a gentle volume ramp.", True),
-            ("heart", "My Listening", "Your listening time and a log of the songs you heard, kept on your device.", True),
-            ("timer", "Sleep timer", "Drift off to music as the sound fades out.", False),
-            ("widget", "Widgets", "On the Home Screen and the Lock Screen.", False),
-            ("siri", "Siri and Shortcuts", "\"Hey Siri, play Jazz Waves in Player.\"", False),
-            ("airplay", "AirPlay", "Send the sound to your speakers and TV.", False),
-            ("lyrics", "Synced lyrics", "Follow the words line by line.", False),
-            ("eq", "Equalizer", "Tune the sound your way, presets included.", False),
-        ],
-        "priv_kicker": "Privacy",
-        "priv_h2": "What you listen to is nobody's business.",
-        "zero_label": "data collected",
-        "priv_list": ["No account to create", "No ads, no tracking, no analytics", "No server: everything stays on your device",
-                      "Your credentials stay in your system's keychain", "Sync through your own iCloud, if you want"],
+        "photo_alts": {"matin": "A person wakes up and looks at their phone", "bureau": "A person works at their computer with headphones, smiling",
+                       "trajet": "A person listens with earbuds on the train", "soir": "A person falls asleep to music"},
+        "priv_label": "Privacy", "priv_h2": "What you listen to is nobody's business.",
+        "priv_p": "Player has no server and sends nothing to its publisher. No account, no ads, no audience measurement.",
+        "priv_list": ["Free, no subscription, no in-app purchase", "No account to create", "No ads, no trackers",
+                      "Your server credentials stay in your system's keychain", "Your listening stays on the device where it happened"],
         "priv_link": "Read the privacy policy",
-        "plat_kicker": "Everywhere",
-        "plat_h2": "On all your devices.",
-        "plat_sub": "One app, the same experience, from phone to PC.",
-        "platforms": [("phone", "iPhone", "App Store, soon"), ("tablet", "iPad", "App Store, soon"), ("laptop", "Mac", "Direct download"),
-                      ("windows", "Windows", "Microsoft Store"), ("linux", "Linux", "Snap Store, .deb, .rpm"), ("android", "Android", "APK file")],
-        "oss_h3": "Free and open.",
-        "oss_p": "Player is free software under the GNU GPL v3. All of its code is public: you can read it, check it, improve it.",
+        "dl_label": "Download", "dl_h2": "Pick your platform.",
+        "dl_sub": "Player is free everywhere. It is still in beta and gets better with every release.",
+        "dl_detected": "Your device",
+        "platforms": {
+            "windows": ("Windows", "Windows 10 and 11", "Microsoft Store", [("Portable version (.zip)", "WIN_ZIP")]),
+            "mac": ("Mac", "macOS 14 or later", "Download for Mac (.zip)", [("Installation help", "MAC_HELP")]),
+            "linux": ("Linux", "Ubuntu, Mint, Fedora, Debian...", "Snap Store", "LINUX"),
+            "android": ("Android", "APK file to install", "Download the APK", []),
+            "ios": ("iPhone and iPad", "Getting ready for the App Store", "", []),
+        },
+        "mac_note": "The app is not signed by Apple yet: on first launch, allow it in System Settings › Privacy & Security.",
+        "ios_soon": "Coming soon to the App Store",
+        "all_versions": "All releases and the source code on GitHub",
+        "kofi_label": "Support Player", "kofi_h2": "Free for everyone,<br>thanks to you.",
+        "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.",
+        "kofi_btn": "Buy a coffee on Ko-fi", "kofi_note": "No account needed, takes seconds. Thank you ❤️",
+        "kofi_alt": "A group of friends listens to music around a guitar at a picnic",
+        "oss_h3": "Free and open.", "oss_p": "Player is free software under the GNU GPL v3. All of its code is public: you can read it, check it, improve it.",
         "oss_btn": "See the code on GitHub",
-        "final_h2": "Ready to listen?",
-        "final_p": "Free, no account, no ads. Forever.",
-        "footer_tag": "Your radio stations, podcasts and albums in one app.",
+        "final_h2": "Ready to listen?", "final_p": "Free, no account, no ads.",
+        "footer_tag": "Your radio stations, podcasts and music in one app.",
         "f_app": "Player", "f_help": "Help", "f_more": "Utopiaz",
         "f_links": {"features": "Features", "download": "Download", "source": "Source code", "support": "Support", "privacy": "Privacy",
                     "legal": "Legal notice", "discord": "Discord", "kofi": "Support Player", "blog": "utopiaz.net"},
         "f_copy": "© 2026 Utopiaz. Free software under the GNU GPL v3.",
-        "f_apple": "Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc.",
+        "f_apple": "Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Windows and Microsoft Store are trademarks of Microsoft.",
         "placeholder": "[legal name to fill in]",
+        "local_folder": "Local folder", "sources_label": "Supported music sources",
     },
 }
+LINKS = {"WIN_ZIP": WIN_ZIP, "MAC_HELP": MAC_HELP}
+PRIMARY = {"windows": MS_STORE, "mac": MAC_DOWNLOAD, "linux": SNAP_STORE, "android": APK, "ios": APP_STORE}
+PLATFORM_ICON = {"windows": "windows", "mac": "laptop", "linux": "linux", "android": "android", "ios": "phone"}
 
 
 def legal_name(t):
@@ -297,19 +341,11 @@ def head(t, title, desc, key):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/open-sauce-two-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/open-sauce-two-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>"""
-
-
-def store_buttons(t):
-    def b(href, ic, small, big, extra=""):
-        tag = f'<a class="btn btn-primary btn-store" href="{href}"{extra}>' if href else '<span class="btn btn-primary btn-store is-soon">'
-        end = "</a>" if href else "</span>"
-        return f'{tag}{icon(ic)}<span><small>{small}</small>{big}</span>{end}'
-    return (b(MS_STORE, "msstore", t["on"], "Microsoft Store")
-            + b(SNAP_STORE, "snap", t["on"], "Snap Store")
-            + b(APP_STORE, "apple", t["on"] if APP_STORE else t["on_soon"], "App Store"))
 
 
 FLAGS = {
@@ -328,21 +364,21 @@ def lang_switch(t, key):
 
 
 def header(t, key):
-    n = t["nav"]
-    p = t["paths"]
+    n, p = t["nav"], t["paths"]
     home = p["home"]
     cur = lambda k: ' aria-current="page"' if k == key else ""
     return f"""<a class="skip" href="#contenu">{t['skip']}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{home}"><img src="/assets/img/favicon-64.png" alt="" width="30" height="30">Player</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="{t['menu']}"><span></span><span></span><span></span></button>
+    <a class="brand" href="{home}"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28">Player</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="{t['menu']}"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="{t['nav_label']}">
       <a href="{home}#fonctions">{n['features']}</a>
+      <a href="{home}#themes">{n['themes']}</a>
       <a href="{p['privacy']}"{cur('privacy')}>{n['privacy']}</a>
       <a href="{p['support']}"{cur('support')}>{n['support']}</a>
       {lang_switch(t, key)}
-      <a class="btn btn-primary btn-small" href="{home}#plateformes">{n['download']}</a>
+      <a class="btn btn-primary btn-small" href="{home}#telecharger">{n['download']}</a>
     </nav>
   </div>
 </header>"""
@@ -353,19 +389,19 @@ def footer(t):
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">
-      <a class="brand" href="{p['home']}"><img src="/assets/img/favicon-64.png" alt="" width="30" height="30">Player</a>
+      <a class="brand" href="{p['home']}"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28">Player</a>
       <p>{t['footer_tag']}</p>
     </div>
     <div>
-      <h4>{t['f_app']}</h4>
+      <h2>{t['f_app']}</h2>
       <ul>
         <li><a href="{p['home']}#fonctions">{f['features']}</a></li>
-        <li><a href="{p['home']}#plateformes">{f['download']}</a></li>
+        <li><a href="{p['home']}#telecharger">{f['download']}</a></li>
         <li><a href="{GITHUB}">{f['source']}</a></li>
       </ul>
     </div>
     <div>
-      <h4>{t['f_help']}</h4>
+      <h2>{t['f_help']}</h2>
       <ul>
         <li><a href="{p['support']}">{f['support']}</a></li>
         <li><a href="{p['privacy']}">{f['privacy']}</a></li>
@@ -373,7 +409,7 @@ def footer(t):
       </ul>
     </div>
     <div>
-      <h4>{t['f_more']}</h4>
+      <h2>{t['f_more']}</h2>
       <ul>
         <li><a href="{DISCORD}">{f['discord']}</a></li>
         <li><a href="{KOFI}">{f['kofi']}</a></li>
@@ -392,184 +428,222 @@ def footer(t):
 # ---------------------------------------------------------------------------
 # Home page
 # ---------------------------------------------------------------------------
-def phone_html(t):
-    alts = t["phone_alts"]
-    screens = "".join(
-        f'<div class="app app-{k}"><img src="/assets/shots/iphone-{k}.jpg" alt="{escape(alts[k])}" width="642" height="1334" loading="lazy"></div>'
-        for k in ("radios", "podcasts", "albums", "ecoutes"))
-    return f"""<div class="phone" data-phone data-screen="radios">
-  <div class="screen">
-    <div class="island"></div>
-    <div class="status" aria-hidden="true"><span data-clock>9:41</span><i>●●● ▮</i></div>
-    {screens}
-  </div>
-</div>"""
+def phone(src, alt, cls="", lazy=True):
+    """A real iPhone screenshot in a thin device frame (the screenshot already holds the status bar)."""
+    load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return f'<div class="phone {cls}"><img src="/assets/shots/{src}" alt="{escape(alt)}" width="642" height="1334"{load}></div>'
+
+
+def window(src, alt, w, h, cls="", lazy=True):
+    load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return f'<div class="window {cls}"><img src="/assets/shots/{src}" alt="{escape(alt)}" width="{w}" height="{h}"{load}></div>'
+
+
+def download_button(t, cls=""):
+    """Generic button; site.js swaps the label and link for the visitor's system (data-os-links)."""
+    oses = {"windows": ("Windows", MS_STORE), "mac": ("Mac", MAC_DOWNLOAD), "linux": ("Linux", SNAP_STORE), "android": ("Android", APK)}
+    data = ";".join(f"{k}|{t['dl_for'].format(os=n)}|{u}" for k, (n, u) in oses.items())
+    data += f";ios|{t['dl_ios']}|#telecharger"
+    return (f'<a class="btn btn-primary btn-large {cls}" href="#telecharger" data-os-links="{escape(data)}">'
+            f'{icon("download")}<span data-os-label>{t["dl"]}</span></a>')
+
+
+def feature_media(t, f):
+    k, a = f["key"], f["alts"]
+    if k == "radios":
+        return window("mac-radios.jpg", a[0], 1400, 908, "w-main") + phone("iphone-radios.jpg", a[1], "p-side")
+    if k == "podcasts":
+        return phone("iphone-podcasts.jpg", a[0], "p-main") + window("mini-player.webp", a[1], 420, 112, "w-mini")
+    if k == "albums":
+        return phone("iphone-albums.jpg", a[0], "p-main") + sources_row(t)
+    if k == "ecoutes":
+        return window("linux-mes-ecoutes.jpg", a[0], 1190, 853, "w-main") + phone("iphone-ecoutes.jpg", a[1], "p-side")
+    return window("mac-reveil.jpg", a[0], 1400, 910, "w-main")
 
 
 def home(t):
-    lang = t["lang"]
-    steps = ""
-    for key, num, h3, p, items in t["steps"]:
-        lis = "".join(f"<li>{escape(i)}</li>" for i in items)
-        extra = sources_row(t) if key == "albums" else ""
-        steps += f'<article class="step" data-step="{key}"><div class="num">{num}</div><h3>{h3}</h3><p>{p}</p><ul>{lis}</ul>{extra}</article>\n'
-    figures = "".join(f'<div class="figure" data-reveal style="--d:{i*0.1}s"><b class="{"r" if i == 2 else ""}">{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(t["figures"]))
-    cards = ""
-    for i, (ic, h, p, wide) in enumerate(t["cards"]):
-        cards += f'<div class="card{" wide" if wide else ""}" data-reveal style="--d:{(i%4)*0.08}s"><div class="ico">{icon(ic)}</div><h3>{h}</h3><p>{p}</p></div>'
-    priv = "".join(f"<li>{x}</li>" for x in t["priv_list"])
-    plats = ""
-    for i, (ic, name, sub) in enumerate(t["platforms"]):
-        href = {"Mac": MAC_DOWNLOAD, "Windows": MS_STORE, "Linux": SNAP_STORE, "Android": OTHER_DOWNLOAD}.get(name, APP_STORE or "#plateformes")
-        plats += f'<a class="platform" href="{href}" data-reveal style="--d:{i*0.06}s">{icon(ic)}<b>{name}</b><span>{sub}</span></a>'
-    pills = "".join(f"<li>{p}</li>" for p in t["pills"])
-    shots = ["mac-radios.jpg", "linux-mes-ecoutes.jpg", "mac-reveil.jpg"]
-    desk_imgs = "".join(f'<img src="/assets/shots/{s}" alt="{escape(a)}" loading="lazy" width="1400" height="900" class="{"on" if i == 0 else ""}" data-shot="{i}">' for i, (s, a) in enumerate(zip(shots, t["desk_alts"])))
-    desk_tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-tab="{i}">{x}</button>' for i, x in enumerate(t["desk_tabs"]))
+    facts = "".join(f'<li data-reveal style="--d:{i*0.08}s"><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["facts"]))
+    feats = ""
+    for i, f in enumerate(t["features"]):
+        lis = "".join(f"<li>{icon('check')}{escape(x)}</li>" for x in f["items"])
+        sub = f'<span class="h2-sub">{f["sub"]}</span>' if f.get("sub") else ""
+        note = f'<p class="note">{f["note"]}</p>' if f.get("note") else ""
+        quote = f'<p class="pledge">{f["quote"]}</p>' if f.get("quote") else ""
+        feats += f"""<article class="feature f-{f['key']}{' flip' if i % 2 else ''}" id="f-{f['key']}">
+  <div class="feature-text" data-reveal>
+    <p class="label">{f['label']}</p>
+    <h2>{f['h2']}{sub}</h2>
+    <p>{f['p']}</p>
+    <ul class="ticks">{lis}</ul>{quote}{note}
+  </div>
+  <div class="feature-media media-{f['key']}" data-reveal style="--d:.1s">{feature_media(t, f)}</div>
+</article>
+"""
+    extras = "".join(f'<li>{icon(ic)}<div><b>{h}</b><span>{p}</span></div><small>{where}</small></li>' for ic, h, p, where in t["extras"])
+    # Themes gallery: only skins with a real screenshot in assets/shots are shown.
+    tabs, panes = "", ""
+    shown = [s for s in SKINS if (ROOT / "assets/shots" / f"skin-{s}.webp").exists()]
+    for i, s in enumerate(shown):
+        name, desc = t["skins"][s]
+        on = i == 0
+        tabs += (f'<button type="button" role="tab" id="tab-{s}" aria-controls="skin-{s}" aria-selected="{"true" if on else "false"}" '
+                 f'tabindex="{0 if on else -1}"><b>{name}</b><span>{desc}</span></button>')
+        w, h = webp_size(ROOT / "assets/shots" / f"skin-{s}.webp")
+        panes += (f'<figure class="skin{" on" if on else ""}" role="tabpanel" id="skin-{s}" aria-labelledby="tab-{s}"{"" if on else " hidden"}>'
+                  f'<img src="/assets/shots/skin-{s}.webp" alt="{escape(t["skin_alt"].format(name=name))}" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>')
     scenes = ""
-    for i, (k, time, h, p, chip_a, chip_b) in enumerate(t["scenes"]):
-        scenes += f"""<figure class="scene scene-{k}" data-reveal style="--d:{(i%2)*0.1}s">
-  <img src="/assets/photos/{k}.jpg" alt="{escape(t['photo_alts'][k])}" loading="lazy" onerror="this.remove()">
-  <div class="scene-glass"><span class="dot"></span><div><b>{chip_a}</b><span>{chip_b}</span></div></div>
+    for i, (k, time, h, p, shot, shot_alt) in enumerate(t["scenes"]):
+        kind = "inset-phone" if shot.startswith("iphone") else "inset-window"
+        scenes += f"""<figure class="scene" data-reveal style="--d:{(i % 2)*0.08}s">
+  <div class="scene-visual"><div class="scene-photo"><img src="/assets/photos/{k}.jpg" alt="{escape(t['photo_alts'][k])}" loading="lazy" decoding="async" width="1600" height="1067"></div>
+  <img class="scene-inset {kind}" src="/assets/shots/{shot}" alt="{escape(shot_alt)}" loading="lazy" decoding="async"></div>
   <figcaption><span class="time">{time}</span><h3>{h}</h3><p>{p}</p></figcaption>
 </figure>"""
-    th = t["themes_alts"]
+    priv = "".join(f"<li>{icon('check')}{x}</li>" for x in t["priv_list"])
+    plats = ""
+    for k, (name, req, primary, extra) in t["platforms"].items():
+        if k == "ios":
+            action = f'<span class="btn btn-soon" aria-disabled="true">{icon("apple")}{t["ios_soon"]}</span>'
+        else:
+            ic = {"windows": "msstore", "linux": "snap"}.get(k, "download")
+            action = f'<a class="btn btn-primary" href="{PRIMARY[k]}">{icon(ic)}{primary}</a>'
+        if extra == "LINUX":
+            links = "".join(f'<a href="{u}">{n}</a>' for n, u in LINUX_FILES)
+        else:
+            links = "".join(f'<a href="{LINKS[code]}">{n}</a>' for n, code in extra)
+        note = f'<p class="small">{t["mac_note"]}</p>' if k == "mac" else ""
+        plats += f"""<li class="platform" data-os="{k}">
+  <div class="platform-head">{icon(PLATFORM_ICON[k])}<div><h3>{name}</h3><span>{req}</span></div><em class="detected">{t['dl_detected']}</em></div>
+  {action}{f'<p class="alt-links">{links}</p>' if links else ''}{note}
+</li>"""
     body = f"""<body class="home">
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="backdrop" aria-hidden="true"></div>
 {header(t, 'home')}
 <main id="contenu">
   <section class="hero">
-    <div class="wrap">
-      <img class="hero-icon" src="/assets/img/icon-512.png" alt="" width="96" height="96">
-      <div class="eyebrow">{t['eyebrow']}</div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap hero-text">
+      <p class="eyebrow"><img src="/assets/img/icon-512.png" alt="" width="28" height="28">{t['eyebrow']}</p>
       <h1>{t['h1']}</h1>
       <p class="lead">{t['lead']}</p>
-      <div class="cta">{store_buttons(t)}</div>
-      <a class="more-link" href="#plateformes">{t['others']} →</a>
-      <ul class="pills">{pills}</ul>
+      <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
+      <p class="cta-note">{t['dl_note']}</p>
     </div>
-    <span class="scroll-hint" aria-hidden="true"></span>
-  </section>
-
-  <section class="statement">
-    <div class="wrap">
-      <p data-words>{t['statement']}</p>
-      <div class="figures">{figures}</div>
+    <div class="wrap hero-stage" data-parallax>
+      {window("windows-player.webp", t["hero_alts"][0], 1167, 739, "w-hero", lazy=False)}
+      {window("mini-player.webp", t["hero_alts"][1], 420, 112, "w-mini-hero", lazy=False)}
+      {phone("iphone-radios.jpg", t["hero_alts"][2], "p-hero", lazy=False)}
     </div>
   </section>
 
-  <section class="section" id="fonctions">
+  <section class="facts" aria-label="Player">
+    <ul class="wrap">{facts}</ul>
+  </section>
+
+  <section class="features" id="fonctions">
     <div class="wrap">
-      <div class="kicker" data-reveal>{t['show_kicker']}</div>
-      <div class="showcase">
-        <div class="steps">
-{steps}        </div>
-        <div class="phone-col">{phone_html(t)}</div>
+{feats}    </div>
+  </section>
+
+  <section class="extras">
+    <div class="wrap">
+      <h2 data-reveal>{t['extras_h2']}</h2>
+      <ul class="extras-list" data-reveal>{extras}</ul>
+    </div>
+  </section>
+
+  <section class="themes" id="themes">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="label">{t['themes_label']}</p>
+        <h2>{t['themes_h2']}</h2>
+        <p class="sub">{t['themes_sub']}</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section desk">
-    <div class="wrap center">
-      <div class="kicker" data-reveal>{t['desk_kicker']}</div>
-      <h2 data-reveal>{t['desk_h2']}</h2>
-      <p class="sub" data-reveal>{t['desk_sub']}</p>
-      <div class="tabs" role="tablist" data-reveal>{desk_tabs}</div>
-      <div class="laptop" data-reveal data-tilt>
-        <div class="laptop-screen">{desk_imgs}</div>
-        <div class="laptop-base"></div>
+      <div class="gallery" data-gallery>
+        <div class="gallery-tabs" role="tablist" aria-label="{t['themes_label']}">{tabs}</div>
+        <div class="gallery-stage">{panes}</div>
       </div>
+      <p class="gallery-note">{t['themes_note']}</p>
     </div>
   </section>
 
-  <section class="section life">
+  <section class="day">
     <div class="wrap">
-      <div class="kicker" data-reveal>{t['life_kicker']}</div>
-      <h2 data-reveal>{t['life_h2']}</h2>
+      <div class="section-head" data-reveal>
+        <p class="label">{t['day_label']}</p>
+        <h2>{t['day_h2']}</h2>
+      </div>
       <div class="scenes">{scenes}</div>
     </div>
   </section>
 
-  <section class="section themes">
-    <div class="wrap themes-grid">
-      <div>
-        <div class="kicker" data-reveal>{t['themes_kicker']}</div>
-        <h2 data-reveal>{t['themes_h2']}</h2>
-        <p class="sub" data-reveal>{t['themes_sub']}</p>
-        <div class="accents" data-reveal aria-hidden="true"><i style="--c:#f0435e"></i><i style="--c:#35d0e6"></i><i style="--c:#4c8dff"></i><i style="--c:#34c77b"></i><i style="--c:#ffb340"></i><i style="--c:#a78bfa"></i></div>
+  <section class="privacy" id="vie-privee">
+    <div class="wrap privacy-grid">
+      <div data-reveal>
+        <p class="label">{t['priv_label']}</p>
+        <h2>{t['priv_h2']}</h2>
+        <p class="sub">{t['priv_p']}</p>
+        <a class="link" href="{t['paths']['privacy']}">{t['priv_link']}</a>
       </div>
-      <div class="theme-shots">
-        <img src="/assets/shots/theme-neon.jpg" alt="{th[0]}" loading="lazy" width="900" height="1043" data-reveal>
-        <img src="/assets/shots/theme-cassette.jpg" alt="{th[1]}" loading="lazy" width="900" height="1001" data-reveal style="--d:.15s">
-      </div>
+      <ul class="ticks big" data-reveal style="--d:.1s">{priv}</ul>
     </div>
   </section>
 
-  <section class="section">
+  <section class="download" id="telecharger">
     <div class="wrap">
-      <div class="kicker" data-reveal>{t['more_kicker']}</div>
-      <h2 data-reveal>{t['more_h2']}</h2>
-      <div class="grid">{cards}</div>
-    </div>
-  </section>
-
-  <section class="section" id="vie-privee">
-    <div class="wrap privacy-block">
-      <div data-reveal><div class="zero">0</div><div class="zero-label">{t['zero_label']}</div></div>
-      <div>
-        <div class="kicker" data-reveal>{t['priv_kicker']}</div>
-        <h2 data-reveal>{t['priv_h2']}</h2>
-        <ul class="checks" data-reveal>{priv}</ul>
-        <a class="link-arrow" href="{t['paths']['privacy']}">{t['priv_link']} →</a>
+      <div class="section-head" data-reveal>
+        <p class="label">{t['dl_label']}</p>
+        <h2>{t['dl_h2']}</h2>
+        <p class="sub">{t['dl_sub']}</p>
       </div>
+      <ul class="platforms" data-reveal>{plats}</ul>
+      <p class="all-versions"><a class="link" href="{RELEASES}">{t['all_versions']}</a></p>
     </div>
   </section>
 
-  <section class="section" id="plateformes">
-    <div class="wrap center">
-      <div class="kicker" data-reveal>{t['plat_kicker']}</div>
-      <h2 data-reveal>{t['plat_h2']}</h2>
-      <p class="sub" data-reveal>{t['plat_sub']}</p>
-      <div class="platforms">{plats}</div>
-      <div class="oss" data-reveal style="text-align:left">
-        <div><h3>{t['oss_h3']}</h3><p>{t['oss_p']}</p></div>
-        <a class="btn btn-ghost" href="{GITHUB}">{icon('code')}{t['oss_btn']}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section kofi" id="soutenir">
+  <section class="support-block" id="soutenir">
     <div class="wrap">
       <figure class="kofi-card" data-reveal>
-        <img src="/assets/photos/groupe.jpg" alt="{escape(t['kofi_alt'])}" loading="lazy" onerror="this.remove()">
+        <img src="/assets/photos/groupe.jpg" alt="{escape(t['kofi_alt'])}" loading="lazy" decoding="async" width="1600" height="1067">
         <figcaption>
-          <div class="kicker">{t['kofi_kicker']}</div>
+          <p class="label">{t['kofi_label']}</p>
           <h2>{t['kofi_h2']}</h2>
           <p>{t['kofi_p']}</p>
           <a class="btn btn-kofi" href="{KOFI}">{icon('coffee')}{t['kofi_btn']}</a>
           <small>{t['kofi_note']}</small>
         </figcaption>
       </figure>
+      <div class="oss" data-reveal>
+        <div><h3>{t['oss_h3']}</h3><p>{t['oss_p']}</p></div>
+        <a class="btn btn-ghost" href="{GITHUB}">{icon('code')}{t['oss_btn']}</a>
+      </div>
     </div>
   </section>
 
   <section class="final">
     <div class="wrap">
-      <img src="/assets/img/icon-512.png" alt="" width="120" height="120" data-reveal>
-      <h2 data-reveal>{t['final_h2']}</h2>
-      <p data-reveal>{t['final_p']}</p>
-      <div class="cta" data-reveal>{store_buttons(t)}</div>
-      <a class="more-link" href="#plateformes" data-reveal>{t['others']} →</a>
+      <img src="/assets/img/icon-512.png" alt="" width="96" height="96" loading="lazy">
+      <h2>{t['final_h2']}</h2>
+      <p>{t['final_p']}</p>
+      <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
     </div>
   </section>
 </main>
-<script type="module" src="/assets/js/scene.min.js"></script>
 """
     return head(t, t["title"], t["desc"], "home") + "\n" + body + footer(t)
 
 
-# ---------------------------------------------------------------------------
+def webp_size(path):
+    """Width and height of a WebP file (VP8, VP8L or VP8X), standard library only."""
+    b = path.read_bytes()[:40]
+    kind = b[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
+    if kind == b"VP8L":
+        bits = int.from_bytes(b[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+
+
 # Privacy, support, legal
 # ---------------------------------------------------------------------------
 PRIVACY = {
@@ -662,7 +736,7 @@ SUPPORT = {
 <details><summary>Faut-il un compte ?</summary><p>Non. Des radios et des podcasts sont déjà là au premier lancement.</p></details>
 <details><summary>Une radio ne joue plus ?</summary><p>Les flux changent parfois d'adresse. Modifie-la ou cherche-la à nouveau dans l'annuaire.</p></details>
 <details><summary>Comment marche le réveil ?</summary><p>Sur iOS 26 et plus, il sonne même app fermée ; touche « Écouter la radio » pour lancer ta station. Sur iOS 17 à 25, une notification sonne à l'heure prévue : touche-la.</p></details>
-<details><summary>Où sont mes albums ?</summary><p>Ajoute un dossier (iCloud Drive, Fichiers, Nextcloud…) ou connecte Plex dans l'onglet Albums.</p></details>
+<details><summary>Où sont mes albums ?</summary><p>Ajoute un dossier (iCloud Drive, Fichiers, Nextcloud...) ou connecte Plex dans l'onglet Albums.</p></details>
 <details><summary>Pourquoi pas d'enregistrement des radios sur l'App Store ?</summary><p>Les règles d'Apple ne le permettent pas pour l'instant.</p></details>
 <details><summary>Player est-il vraiment gratuit ?</summary><p>Oui, sans publicité ni achat intégré. Si tu veux soutenir le projet, tu peux <a href="{KOFI}">offrir un café sur Ko-fi</a>.</p></details>
 <h2 id="confidentialite">Confidentialité</h2>
@@ -679,7 +753,7 @@ SUPPORT = {
 <details><summary>Do I need an account?</summary><p>No. Stations and podcasts are already there on first launch.</p></details>
 <details><summary>A station stopped playing?</summary><p>Stream addresses sometimes change. Edit it, or search for it again in the directory.</p></details>
 <details><summary>How does the alarm work?</summary><p>On iOS 26 and later it rings even when the app is closed; tap "Listen to the radio" to start your station. On iOS 17 to 25, a notification rings at the set time: tap it.</p></details>
-<details><summary>Where are my albums?</summary><p>Add a folder (iCloud Drive, Files, Nextcloud…) or connect Plex in the Albums tab.</p></details>
+<details><summary>Where are my albums?</summary><p>Add a folder (iCloud Drive, Files, Nextcloud...) or connect Plex in the Albums tab.</p></details>
 <details><summary>Why no radio recording on the App Store?</summary><p>Apple's rules don't allow it for now.</p></details>
 <details><summary>Is Player really free?</summary><p>Yes, with no ads and no in-app purchases. If you'd like to support the project, you can <a href="{KOFI}">buy a coffee on Ko-fi</a>.</p></details>
 <h2 id="privacy">Privacy</h2>

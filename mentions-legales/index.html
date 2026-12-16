@@ -20,6 +20,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/open-sauce-two-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/open-sauce-two-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -28,14 +30,15 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/favicon-64.png" alt="" width="30" height="30">Player</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="/"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28">Player</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="/#fonctions">Fonctions</a>
+      <a href="/#themes">Thèmes</a>
       <a href="/confidentialite/">Vie privée</a>
       <a href="/assistance/">Assistance</a>
       <span class="langs" role="group" aria-label="Langue"><a class="flag on" href="/mentions-legales/" hreflang="fr" lang="fr" title="Français" aria-label="Français" aria-current="true"><svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg></a><a class="flag" href="/en/legal/" hreflang="en" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><path d="M0 0h60v40H0z"/></clipPath><g clip-path="url(#uk)"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="12" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></g></svg></a></span>
-      <a class="btn btn-primary btn-small" href="/#plateformes">Télécharger</a>
+      <a class="btn btn-primary btn-small" href="/#telecharger">Télécharger</a>
     </nav>
   </div>
 </header>
@@ -60,19 +63,19 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">
-      <a class="brand" href="/"><img src="/assets/img/favicon-64.png" alt="" width="30" height="30">Player</a>
-      <p>Tes radios, tes podcasts et tes albums dans une seule app.</p>
+      <a class="brand" href="/"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28">Player</a>
+      <p>Tes radios, tes podcasts et ta musique dans une seule app.</p>
     </div>
     <div>
-      <h4>Player</h4>
+      <h2>Player</h2>
       <ul>
         <li><a href="/#fonctions">Fonctions</a></li>
-        <li><a href="/#plateformes">Télécharger</a></li>
+        <li><a href="/#telecharger">Télécharger</a></li>
         <li><a href="https://github.com/olivier-utopiaz/player">Code source</a></li>
       </ul>
     </div>
     <div>
-      <h4>Aide</h4>
+      <h2>Aide</h2>
       <ul>
         <li><a href="/assistance/">Assistance</a></li>
         <li><a href="/confidentialite/">Confidentialité</a></li>
@@ -80,14 +83,14 @@
       </ul>
     </div>
     <div>
-      <h4>Utopiaz</h4>
+      <h2>Utopiaz</h2>
       <ul>
         <li><a href="https://discord.gg/ZUdKePDbz9">Discord</a></li>
         <li><a href="https://ko-fi.com/utopiazlelab">Soutenir Player</a></li>
         <li><a href="https://utopiaz.net">utopiaz.net</a></li>
       </ul>
     </div>
-    <div class="legal"><span>© 2026 Utopiaz. Logiciel libre sous licence GNU GPL v3.</span><span>Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc.</span></div>
+    <div class="legal"><span>© 2026 Utopiaz. Logiciel libre sous licence GNU GPL v3.</span><span>Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Windows et Microsoft Store sont des marques de Microsoft.</span></div>
   </div>
 </footer>
 <a class="vinyl-top" href="#contenu" aria-label="Revenir en haut" title="Revenir en haut"><span class="vinyl-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
