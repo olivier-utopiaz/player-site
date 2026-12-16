@@ -108,10 +108,10 @@ T = {
         "life_kicker": "Dans ta journée",
         "life_h2": "Player t'accompagne,<br>du réveil à la nuit.",
         "scenes": [
-            ("matin", "7 h 00", "Réveillé par ta radio", "Le réveil sonne avec ta station préférée, même quand l'app est fermée.", "Réveil · 7:00", "Ondes Jazz démarre en douceur"),
-            ("bureau", "10 h 30", "Concentré au bureau", "Le mini lecteur reste dans un coin de l'écran pendant que tu travailles.", "En direct", "Littoral FM · Pop"),
+            ("matin", "7 h 00", "Réveil en douceur, avec ta radio", "Le réveil sonne avec ta station préférée, même quand l'app est fermée.", "Réveil · 7:00", "Ondes Jazz démarre en douceur"),
+            ("bureau", "10 h 30", "La musique au bureau", "Le mini lecteur reste dans un coin de l'écran pendant que tu travailles.", "En direct", "Littoral FM · Pop"),
             ("trajet", "18 h 15", "Tes podcasts en route", "L'épisode reprend là où tu l'avais laissé, même sans réseau.", "Reprise à 24:12", "Les coulisses du son"),
-            ("soir", "23 h 00", "Endormi en musique", "Le minuteur baisse le son doucement, puis tout s'arrête.", "Minuteur · 30 min", "Fondu en fin de minuteur"),
+            ("soir", "23 h 00", "Bonne nuit en musique", "Le minuteur baisse le son doucement, puis tout s'arrête.", "Minuteur · 30 min", "Fondu en fin de minuteur"),
         ],
         "photo_alts": {"matin": "Une personne se réveille et regarde Player sur son iPhone", "bureau": "Une personne travaille sur son ordinateur avec Player ouvert",
                        "trajet": "Une personne écoute un podcast avec des écouteurs dans les transports", "soir": "Une personne s'endort avec de la musique"},
@@ -682,7 +682,8 @@ LEGAL = {
 <h2>Propriété intellectuelle</h2>
 <p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
 <h2>Crédits</h2>
-<p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site.</p>""",
+<p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site.</p>
+<p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash).</p>""",
     "en": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Legal notice</h1>
 <p class="updated">Last updated: {UPDATED['en']}</p>
@@ -695,7 +696,8 @@ LEGAL = {
 <h2>Intellectual property</h2>
 <p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
 <h2>Credits</h2>
-<p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site.</p>""",
+<p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site.</p>
+<p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license).</p>""",
 }
 
 PAGE_TITLES = {

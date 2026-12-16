@@ -342,7 +342,7 @@ details p { margin: 0 0 18px; }
 .scene h3 { font-size: clamp(26px, 2.8vw, 36px); margin: 8px 0 8px; }
 .scene p { color: #c9cdd9; margin: 0; max-width: 420px; }
 .scene-glass { position: absolute; top: 28px; left: 28px; display: flex; gap: 12px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 18px; background: rgba(33,37,50,.55); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 40px -10px rgba(0,0,0,.5); animation: float 6s ease-in-out infinite; }
-.scene:nth-child(2) .scene-glass { left: auto; right: 28px; animation-delay: -2s; }
+.scene:nth-child(2) .scene-glass { animation-delay: -2s; }
 .scene:nth-child(3) .scene-glass { animation-delay: -4s; }
 .scene-glass .dot { width: 36px; height: 36px; border-radius: 10px; background: url("/assets/img/favicon-64.png") center / cover; flex: none; }
 .scene-glass b { display: block; font-size: 14px; }
