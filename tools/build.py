@@ -429,9 +429,19 @@ def footer(t):
 # Home page
 # ---------------------------------------------------------------------------
 def phone(src, alt, cls="", lazy=True):
-    """A real iPhone screenshot in a thin device frame (the screenshot already holds the status bar)."""
+    """A real iPhone screenshot in a drawn iPhone: titanium edge, black bezel, status bar and Dynamic Island.
+    The screenshots start below the status bar, so the bar is drawn here (time and icons only)."""
     load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'<div class="phone {cls}"><img src="/assets/shots/{src}" alt="{escape(alt)}" width="642" height="1334"{load}></div>'
+    return (f'<div class="phone {cls}"><div class="device"><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i>'
+            f'<div class="screen"><div class="statusbar" aria-hidden="true"><b>9:41</b><i class="island"></i>{STATUS_ICONS}</div>'
+            f'<img src="/assets/shots/{src}" alt="{escape(alt)}" width="642" height="1334"{load}></div></div></div>')
+
+
+STATUS_ICONS = ('<svg viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/>'
+                '<rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/>'
+                '<path d="M29 2.2a10 10 0 0 1 7 2.8l1.3-1.3A11.8 11.8 0 0 0 29 .4a11.8 11.8 0 0 0-8.3 3.3L22 5a10 10 0 0 1 7-2.8Zm0 3.6a6.4 6.4 0 0 1 4.5 1.8l1.3-1.3A8.2 8.2 0 0 0 29 4a8.2 8.2 0 0 0-5.8 2.3l1.3 1.3A6.4 6.4 0 0 1 29 5.8Zm0 3.6c.8 0 1.5.3 2 .8L29 12l-2-1.8c.5-.5 1.2-.8 2-.8Z"/>'
+                '<rect x="42" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="44" y="3" width="15" height="6" rx="1.6"/>'
+                '<path d="M64.2 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" opacity=".45"/></g></svg>')
 
 
 def window(src, alt, w, h, cls="", lazy=True):

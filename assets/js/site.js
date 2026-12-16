@@ -99,6 +99,30 @@
       }
     });
 
+    // FAQ: open and close the answers smoothly (native <details>, so it still works without JS).
+    document.querySelectorAll("details").forEach(d => {
+      const summary = d.querySelector("summary");
+      const body = document.createElement("div");
+      body.className = "details-body";
+      while (summary.nextSibling) body.appendChild(summary.nextSibling);
+      d.appendChild(body);
+      if (reduce || !body.animate) return;
+      let anim = null;
+      summary.addEventListener("click", e => {
+        e.preventDefault();
+        const opening = !d.open || d.dataset.closing === "1";
+        const from = body.getBoundingClientRect().height;
+        anim && anim.cancel();
+        if (opening) { d.open = true; delete d.dataset.closing; }
+        else d.dataset.closing = "1";
+        const to = opening ? body.scrollHeight : 0;
+        anim = body.animate(
+          [{ height: from + "px", opacity: opening ? 0.4 : 1 }, { height: to + "px", opacity: opening ? 1 : 0 }],
+          { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" });
+        anim.onfinish = () => { anim = null; if (!opening) { d.open = false; delete d.dataset.closing; } };
+      });
+    });
+
     // Vinyl back-to-top.
     vinyl && vinyl.addEventListener("click", e => {
       e.preventDefault();
