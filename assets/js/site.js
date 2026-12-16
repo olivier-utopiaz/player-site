@@ -94,3 +94,18 @@
   tabs.forEach((t) => t.addEventListener('click', () => { auto = false; clearInterval(timer); show(Number(t.dataset.tab)); }));
   if (auto) timer = setInterval(() => show((current + 1) % tabs.length), 4500);
 })();
+
+// Vinyl back-to-top button: shows after one screen of scrolling.
+(() => {
+  const btn = document.querySelector('.vinyl-top');
+  if (!btn) return;
+  const toggle = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector('.brand')?.focus({ preventScroll: true });
+  });
+})();

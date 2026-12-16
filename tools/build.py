@@ -23,6 +23,8 @@ GITHUB = "https://github.com/olivier-utopiaz/player"
 DISCORD = "https://discord.gg/ZUdKePDbz9"
 KOFI = "https://ko-fi.com/utopiazlelab"
 APP_STORE = ""             # App Store link once the app is live; empty = "coming soon"
+MS_STORE = "https://apps.microsoft.com/detail/9MWGK5K09JQR"
+SNAP_STORE = "https://snapcraft.io/utopiaz-player"
 MAC_DOWNLOAD = GITHUB + "/releases/latest"
 OTHER_DOWNLOAD = GITHUB + "/releases/tag/android-windows-beta"
 SITE = "https://player.utopiaz.net"
@@ -48,6 +50,9 @@ ICONS = {
     "android": '<path d="M5 16V10a7 7 0 0 1 14 0v6H5ZM8 4 6.5 2M16 4l1.5-2M9 8h.01M15 8h.01M8 16v4M16 16v4"/>',
     "code": '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "msstore": '<path fill="currentColor" stroke="none" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/>',
+    "snap": '<path fill="currentColor" stroke="none" d="M3 2.5 13.2 7 9.4 11zM13.9 7.6l7.1 3.1-11.6 11.8zM9 11.8l-1.6 1.6L3 2.9z"/>',
+    "coffee": '<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v2M10 2v2M14 2v2"/>',
     "apple": '<path fill="currentColor" stroke="none" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.3 3-2.5 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.6-1-2.4-4.2ZM14 5c.7-.8 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/>',
 }
 
@@ -73,7 +78,8 @@ T = {
         "h1": "Toute ta musique.<br><span class=\"grad\">Une seule app.</span>",
         "lead": "Tes radios, tes podcasts et tes albums, réunis dans une app native, rapide et respectueuse.",
         "appstore": "Bientôt sur l'App Store", "appstore_live": "Télécharger dans l'App Store", "soon": "Bientôt",
-        "others": "Autres plateformes",
+        "others": "Toutes les plateformes", "on": "Disponible sur", "on_soon": "Bientôt sur", "top": "Revenir en haut", "lang_label": "Langue",
+        "kofi_kicker": "Soutenir Player", "kofi_h2": "Gratuit pour tous,<br>grâce à toi.", "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.", "kofi_btn": "Offrir un café sur Ko-fi", "kofi_note": "Sans compte, en quelques secondes. Merci ❤️", "kofi_alt": "Un groupe d'amis écoute de la musique autour d'une guitare lors d'un pique-nique",
         "pills": ["Gratuit", "Sans compte", "Sans publicité", "Sans pistage", "Logiciel libre"],
         "statement": "Plus de 50 000 radios du monde entier, tes podcasts préférés et toute ta musique. Au même endroit, dans ta poche comme sur ton bureau.",
         "figures": [("50 000+", "radios dans le monde"), ("6", "plateformes"), ("0", "donnée collectée"), ("0 €", "pour toujours")],
@@ -131,7 +137,7 @@ T = {
         "plat_h2": "Sur tous tes appareils.",
         "plat_sub": "Une seule app, la même expérience, du téléphone au PC.",
         "platforms": [("phone", "iPhone", "App Store, bientôt"), ("tablet", "iPad", "App Store, bientôt"), ("laptop", "Mac", "Téléchargement direct"),
-                      ("windows", "Windows", "Téléchargement direct"), ("linux", "Linux", ".deb, .rpm, AppImage"), ("android", "Android", "Fichier APK")],
+                      ("windows", "Windows", "Microsoft Store"), ("linux", "Linux", "Snap Store, .deb, .rpm"), ("android", "Android", "Fichier APK")],
         "oss_h3": "Libre et ouvert.",
         "oss_p": "Player est un logiciel libre sous licence GNU GPL v3. Tout son code est public : tu peux le lire, le vérifier, l'améliorer.",
         "oss_btn": "Voir le code sur GitHub",
@@ -157,7 +163,8 @@ T = {
         "h1": "All your music.<br><span class=\"grad\">One app.</span>",
         "lead": "Your radio stations, podcasts and albums, together in one native, fast and respectful app.",
         "appstore": "Coming soon to the App Store", "appstore_live": "Download on the App Store", "soon": "Soon",
-        "others": "Other platforms",
+        "others": "All platforms", "on": "Get it on", "on_soon": "Coming soon to", "top": "Back to top", "lang_label": "Language",
+        "kofi_kicker": "Support Player", "kofi_h2": "Free for everyone,<br>thanks to you.", "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.", "kofi_btn": "Buy a coffee on Ko-fi", "kofi_note": "No account needed, takes seconds. Thank you ❤️", "kofi_alt": "A group of friends listens to music around a guitar at a picnic",
         "pills": ["Free", "No account", "No ads", "No tracking", "Open source"],
         "statement": "More than 50,000 stations from around the world, your favorite podcasts and all your music. In one place, in your pocket and on your desk.",
         "figures": [("50,000+", "stations worldwide"), ("6", "platforms"), ("0", "data collected"), ("$0", "forever")],
@@ -215,7 +222,7 @@ T = {
         "plat_h2": "On all your devices.",
         "plat_sub": "One app, the same experience, from phone to PC.",
         "platforms": [("phone", "iPhone", "App Store, soon"), ("tablet", "iPad", "App Store, soon"), ("laptop", "Mac", "Direct download"),
-                      ("windows", "Windows", "Direct download"), ("linux", "Linux", ".deb, .rpm, AppImage"), ("android", "Android", "APK file")],
+                      ("windows", "Windows", "Microsoft Store"), ("linux", "Linux", "Snap Store, .deb, .rpm"), ("android", "Android", "APK file")],
         "oss_h3": "Free and open.",
         "oss_p": "Player is free software under the GNU GPL v3. All of its code is public: you can read it, check it, improve it.",
         "oss_btn": "See the code on GitHub",
@@ -268,10 +275,29 @@ def head(t, title, desc, key):
 </head>"""
 
 
-def appstore_button(t, cls="btn btn-primary"):
-    if APP_STORE:
-        return f'<a class="{cls}" href="{APP_STORE}">{icon("apple")}{t["appstore_live"]}</a>'
-    return f'<a class="{cls}" href="{t["paths"]["home"]}#plateformes" aria-label="{escape(t["appstore"])}">{icon("apple")}{t["appstore"]}</a>'
+def store_buttons(t):
+    def b(href, ic, small, big, extra=""):
+        tag = f'<a class="btn btn-primary btn-store" href="{href}"{extra}>' if href else '<span class="btn btn-primary btn-store is-soon">'
+        end = "</a>" if href else "</span>"
+        return f'{tag}{icon(ic)}<span><small>{small}</small>{big}</span>{end}'
+    return (b(MS_STORE, "msstore", t["on"], "Microsoft Store")
+            + b(SNAP_STORE, "snap", t["on"], "Snap Store")
+            + b(APP_STORE, "apple", t["on"] if APP_STORE else t["on_soon"], "App Store"))
+
+
+FLAGS = {
+    "fr": '<svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#0055a4" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ef4135" d="M2 0h1v2H2z"/></svg>',
+    "en": '<svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><path d="M0 0h60v40H0z"/></clipPath><g clip-path="url(#uk)"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="12" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></g></svg>',
+}
+
+
+def lang_switch(t, key):
+    out = []
+    for code, name in (("fr", "Français"), ("en", "English")):
+        active = code == t["lang"]
+        cur = ' aria-current="true"' if active else ""
+        out.append(f'<a class="flag{" on" if active else ""}" href="{T[code]["paths"][key]}" hreflang="{code}" lang="{code}" title="{name}" aria-label="{name}"{cur}>{FLAGS[code]}</a>')
+    return f'<span class="langs" role="group" aria-label="{t["lang_label"]}">{"".join(out)}</span>'
 
 
 def header(t, key):
@@ -279,7 +305,6 @@ def header(t, key):
     p = t["paths"]
     home = p["home"]
     cur = lambda k: ' aria-current="page"' if k == key else ""
-    other = T[t["other"]]["paths"][key]
     return f"""<a class="skip" href="#contenu">{t['skip']}</a>
 <header class="site-header">
   <div class="wrap">
@@ -289,7 +314,7 @@ def header(t, key):
       <a href="{home}#fonctions">{n['features']}</a>
       <a href="{p['privacy']}"{cur('privacy')}>{n['privacy']}</a>
       <a href="{p['support']}"{cur('support')}>{n['support']}</a>
-      <a class="lang" href="{other}" hreflang="{t['other']}" lang="{t['other']}" title="{t['other_name']}">{t['other_label']}</a>
+      {lang_switch(t, key)}
       <a class="btn btn-primary btn-small" href="{home}#plateformes">{n['download']}</a>
     </nav>
   </div>
@@ -331,6 +356,7 @@ def footer(t):
     <div class="legal"><span>{t['f_copy']}</span><span>{t['f_apple']}</span></div>
   </div>
 </footer>
+<a class="vinyl-top" href="#contenu" aria-label="{t['top']}" title="{t['top']}"><span class="vinyl-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </body>
 </html>
 """
@@ -366,7 +392,7 @@ def home(t):
     priv = "".join(f"<li>{x}</li>" for x in t["priv_list"])
     plats = ""
     for i, (ic, name, sub) in enumerate(t["platforms"]):
-        href = MAC_DOWNLOAD if name == "Mac" else (OTHER_DOWNLOAD if name in ("Windows", "Linux", "Android") else (APP_STORE or GITHUB))
+        href = {"Mac": MAC_DOWNLOAD, "Windows": MS_STORE, "Linux": SNAP_STORE, "Android": OTHER_DOWNLOAD}.get(name, APP_STORE or "#plateformes")
         plats += f'<a class="platform" href="{href}" data-reveal style="--d:{i*0.06}s">{icon(ic)}<b>{name}</b><span>{sub}</span></a>'
     pills = "".join(f"<li>{p}</li>" for p in t["pills"])
     shots = ["mac-radios.jpg", "linux-mes-ecoutes.jpg", "mac-reveil.jpg"]
@@ -391,7 +417,8 @@ def home(t):
       <div class="eyebrow">{t['eyebrow']}</div>
       <h1>{t['h1']}</h1>
       <p class="lead">{t['lead']}</p>
-      <div class="cta">{appstore_button(t)}<a class="btn btn-ghost" href="#plateformes">{t['others']}</a></div>
+      <div class="cta">{store_buttons(t)}</div>
+      <a class="more-link" href="#plateformes">{t['others']} →</a>
       <ul class="pills">{pills}</ul>
     </div>
     <span class="scroll-hint" aria-hidden="true"></span>
@@ -484,12 +511,28 @@ def home(t):
     </div>
   </section>
 
+  <section class="section kofi" id="soutenir">
+    <div class="wrap">
+      <figure class="kofi-card" data-reveal>
+        <img src="/assets/photos/groupe.jpg" alt="{escape(t['kofi_alt'])}" loading="lazy" onerror="this.remove()">
+        <figcaption>
+          <div class="kicker">{t['kofi_kicker']}</div>
+          <h2>{t['kofi_h2']}</h2>
+          <p>{t['kofi_p']}</p>
+          <a class="btn btn-kofi" href="{KOFI}">{icon('coffee')}{t['kofi_btn']}</a>
+          <small>{t['kofi_note']}</small>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="final">
     <div class="wrap">
       <img src="/assets/img/icon-512.png" alt="" width="120" height="120" data-reveal>
       <h2 data-reveal>{t['final_h2']}</h2>
       <p data-reveal>{t['final_p']}</p>
-      <div class="cta" data-reveal>{appstore_button(t)}<a class="btn btn-ghost" href="#plateformes">{t['others']}</a></div>
+      <div class="cta" data-reveal>{store_buttons(t)}</div>
+      <a class="more-link" href="#plateformes" data-reveal>{t['others']} →</a>
     </div>
   </section>
 </main>
