@@ -471,6 +471,18 @@ def feature_media(t, f):
     return window("mac-reveil.jpg", a[0], 1400, 910, "w-main")
 
 
+def equalizer(n=32):
+    """Decorative spectrum bars (aria-hidden). Pure CSS animation, deterministic values."""
+    bars = ""
+    for i in range(n):
+        x = i / (n - 1)
+        rest = 0.25 + 0.55 * (1 - x) ** 1.4 + 0.15 * ((i * 37) % 7) / 6  # lows taller, a bit of jitter
+        dur = 0.55 + ((i * 53) % 11) / 16
+        delay = -((i * 29) % 13) / 10
+        bars += f'<i style="--h:{min(rest, 1):.2f};--t:{dur:.2f}s;--dl:{delay:.2f}s"></i>'
+    return f'<div class="eq" aria-hidden="true">{bars}</div>'
+
+
 def home(t):
     facts = "".join(f'<li data-reveal style="--d:{i*0.08}s"><b data-count>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["facts"]))
     feats = ""
@@ -484,7 +496,7 @@ def home(t):
     <p class="label">{f['label']}</p>
     <h2>{f['h2']}{sub}</h2>
     <p>{f['p']}</p>
-    <ul class="ticks">{lis}</ul>{quote}{note}
+    <ul class="ticks">{lis}</ul>{quote}{note}{equalizer() if f['key'] == 'albums' else ''}
   </div>
   <div class="feature-media media-{f['key']}" data-scroll>{feature_media(t, f)}</div>
 </article>

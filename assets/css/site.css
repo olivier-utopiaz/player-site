@@ -443,3 +443,28 @@ details[data-closing="1"] summary::before { transform: none; }
 @media (max-width: 900px) { .gallery.autoplay:not(.paused) .gallery-tabs .tick::after { left: 14px; right: 14px; top: auto; bottom: 4px; width: auto; height: 2px; transform-origin: 0 50%; animation-name: tickx; } }
 @keyframes tickx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .skin.on img { animation: none; } }
+
+/* List lines: each line slides in after the previous one, its tick draws itself. */
+.js [data-reveal] .ticks li, .js .ticks[data-reveal] li { opacity: 0; translate: -18px 0; transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--d, 0s) + .35s + var(--i, 0) * .12s); }
+.js [data-reveal].in .ticks li, .js .ticks[data-reveal].in li { opacity: 1; translate: 0 0; }
+.js [data-reveal] .ticks svg path, .js .ticks[data-reveal] svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .5s var(--ease); transition-delay: calc(var(--d, 0s) + .55s + var(--i, 0) * .12s); }
+.js [data-reveal].in .ticks svg path, .js .ticks[data-reveal].in svg path { stroke-dashoffset: 0; }
+.ticks li:nth-child(2) { --i: 1; } .ticks li:nth-child(3) { --i: 2; } .ticks li:nth-child(4) { --i: 3; } .ticks li:nth-child(5) { --i: 4; } .ticks li:nth-child(6) { --i: 5; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .ticks li, .js .ticks[data-reveal] li { opacity: 1; translate: none; transition: none; }
+  .js [data-reveal] .ticks svg path, .js .ticks[data-reveal] svg path { stroke-dashoffset: 0; transition: none; }
+}
+
+/* Spectrum bars, in rhythm. Runs only while on screen (.playing set by site.js). */
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 34px; max-width: 420px; }
+.eq i { flex: 1; height: 100%; border-radius: 2px 2px 1px 1px; background: linear-gradient(to top, var(--red-deep), var(--red) 55%, var(--red-ink)); transform-origin: 50% 100%; transform: scaleY(var(--h)); opacity: .9; }
+.js .eq i { transform: scaleY(.06); transition: transform .9s var(--ease); }
+.js .eq.playing i { animation: eq var(--t) ease-in-out var(--dl) infinite alternate; }
+@keyframes eq {
+  0% { transform: scaleY(calc(var(--h) * .25)); }
+  30% { transform: scaleY(var(--h)); }
+  55% { transform: scaleY(calc(var(--h) * .55)); }
+  80% { transform: scaleY(calc(var(--h) * .9 + .08)); }
+  100% { transform: scaleY(calc(var(--h) * .35)); }
+}
+@media (prefers-reduced-motion: reduce) { .js .eq i, .js .eq.playing i { animation: none; transform: scaleY(var(--h)); transition: none; } }

@@ -42,6 +42,13 @@
       items.forEach(el => io.observe(el));
     }
 
+    // Spectrum bars only dance while visible (no work off screen, none with reduced motion).
+    const eqs = document.querySelectorAll(".eq");
+    if (!reduce && "IntersectionObserver" in window) {
+      const eio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("playing", e.isIntersecting)));
+      eqs.forEach(el => eio.observe(el));
+    }
+
     // Scroll-linked motion: each [data-scroll] element gets --p, from 0 (just entering the
     // screen) to 1 (settled). CSS turns it into transforms. Only visible elements are updated,
     // only on scroll, and nothing runs when motion is reduced.
