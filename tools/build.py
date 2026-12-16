@@ -517,10 +517,10 @@ def home(t):
   {action}{f'<p class="alt-links">{links}</p>' if links else ''}{note}
 </li>"""
     body = f"""<body class="home">
+<canvas id="scene" aria-hidden="true"></canvas>
 {header(t, 'home')}
 <main id="contenu">
   <section class="hero">
-    <canvas id="scene" aria-hidden="true"></canvas>
     <div class="wrap hero-text">
       <p class="eyebrow"><img src="/assets/img/icon-512.png" alt="" width="28" height="28">{t['eyebrow']}</p>
       <h1>{t['h1']}</h1>
