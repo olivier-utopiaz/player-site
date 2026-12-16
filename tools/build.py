@@ -81,25 +81,15 @@ T = {
         "steps": [
             ("radios", "01", "Les radios du monde entier.", "Cherche par nom, ville ou style. Le titre en cours s'affiche avec sa pochette, et un geste suffit pour le retrouver dans Spotify ou Apple Music.",
              ["Plus de 50 000 stations", "Favoris en vignettes, liste ou grille", "Une sélection prête dès le premier lancement"]),
-            ("player", "02", "Un lecteur qui donne envie.", "Grande pochette, titre en direct, égaliseur et qualité du flux affichée. Choisis ton thème : sobre, Néon, Cassette ou Rétro.",
-             ["Paroles synchronisées", "AirPlay, Centre de contrôle, écran verrouillé", "Minuteur avec fondu"]),
-            ("podcasts", "03", "Tes podcasts, là où tu t'étais arrêté.", "Abonne-toi depuis l'annuaire Apple Podcasts ou un fichier OPML. Player retient ta position, même d'un appareil à l'autre.",
+            ("podcasts", "02", "Tes podcasts, là où tu t'étais arrêté.", "Abonne-toi depuis l'annuaire Apple Podcasts ou un fichier OPML. Player retient ta position, même d'un appareil à l'autre.",
              ["Chapitres et vitesse de 0,75× à 2×", "Silences raccourcis, voix renforcée", "Téléchargement pour l'écoute hors ligne"]),
-            ("albums", "04", "Ta musique, où qu'elle soit.", "iCloud Drive, Nextcloud, Plex, Navidrome ou Bandcamp : Player réunit ta bibliothèque et la joue sans blanc entre les morceaux.",
+            ("albums", "03", "Ta musique, où qu'elle soit.", "iCloud Drive, Nextcloud, Plex, Navidrome ou Bandcamp : Player réunit ta bibliothèque et la joue sans blanc entre les morceaux.",
              ["Qualité affichée : FLAC, bits, kHz", "Pochettes et crédits retrouvés tout seuls", "Albums écoutables hors ligne"]),
+            ("ecoutes", "04", "Tes écoutes, rien qu'à toi.", "Ton temps d'écoute de l'année, et chaque titre entendu à la radio, avec l'heure et la station. Un geste suffit pour le retrouver dans Spotify ou Apple Music.",
+             ["Ton année en musique", "Le journal des titres entendus", "Gardé sur ton appareil, jamais envoyé"]),
         ],
-        "phone": {
-            "radios": "Radios", "search": "Radios, podcasts, albums…", "chips": ["Favoris", "Jazz", "Électro", "Infos"],
-            "tiles": [("Ondes Jazz", "Jazz", "g1", "OJ"), ("Littoral FM", "Pop", "g2", "LF"), ("Soleil Funk", "Funk & soul", "g3", "SF"),
-                      ("Nuit Électro", "Électro", "g4", "NE"), ("Horizon Info", "Actualité", "g5", "HI"), ("Vinyle 70", "Rock", "g6", "V7")],
-            "now": "Nuit bleue", "now_by": "Ondes Jazz",
-            "live": "DIRECT", "title": "Nuit bleue", "artist": "Léa Marin · Ondes Jazz",
-            "podcasts": "Podcasts", "speeds": ["0,75×", "1×", "1,5×", "2×"],
-            "eps": [("Les coulisses du son", "Épisode 42 · 38 min", 64, "g1"), ("Histoires de vinyles", "Nouveau · 52 min", 0, "g3"),
-                    ("Le monde en 10 minutes", "Hier · 10 min", 100, "g5"), ("Musiques du monde", "Épisode 7 · 45 min", 22, "g2")],
-            "album": "Lumières de ville", "album_by": "Les Satellites · 2025", "tracks": [("Aube", "3:42"), ("Boulevard", "4:05"), ("Néons", "3:18"), ("Dernier métro", "5:01"), ("Rives", "4:27")],
-            "sources": ["iCloud Drive", "Nextcloud", "Plex", "Navidrome"],
-        },
+        "phone_alts": {"radios": "Player sur iPhone : les radios favorites et les radios classées par catégorie", "podcasts": "Player sur iPhone : les podcasts à reprendre et les abonnements",
+                       "albums": "Player sur iPhone : les albums classés par style", "ecoutes": "Player sur iPhone : l'écran Mes écoutes avec le temps d'écoute de l'année"},
         "desk_kicker": "Sur ton bureau",
         "desk_h2": "Aussi beau sur grand écran.",
         "desk_sub": "Sur Mac, Windows et Linux, Player prend toute la place qu'il faut : barre latérale, mini lecteur toujours au premier plan, raccourcis clavier.",
@@ -175,25 +165,15 @@ T = {
         "steps": [
             ("radios", "01", "Radio from all over the world.", "Search by name, city or style. The current song shows up with its artwork, and one tap finds it in Spotify or Apple Music.",
              ["More than 50,000 stations", "Favorites as tiles, list or grid", "A selection ready on first launch"]),
-            ("player", "02", "A player you'll love to look at.", "Large artwork, live song titles, an equalizer and the stream quality on screen. Pick your theme: clean, Neon, Cassette or Retro.",
-             ["Synced lyrics", "AirPlay, Control Center, Lock Screen", "Sleep timer with fade"]),
-            ("podcasts", "03", "Your podcasts, right where you left off.", "Subscribe from the Apple Podcasts directory or an OPML file. Player remembers your position, even across devices.",
+            ("podcasts", "02", "Your podcasts, right where you left off.", "Subscribe from the Apple Podcasts directory or an OPML file. Player remembers your position, even across devices.",
              ["Chapters and speed from 0.75× to 2×", "Shortened silences, voice boost", "Downloads for offline listening"]),
-            ("albums", "04", "Your music, wherever it lives.", "iCloud Drive, Nextcloud, Plex, Navidrome or Bandcamp: Player gathers your library and plays it gapless.",
+            ("albums", "03", "Your music, wherever it lives.", "iCloud Drive, Nextcloud, Plex, Navidrome or Bandcamp: Player gathers your library and plays it gapless.",
              ["Quality shown: FLAC, bits, kHz", "Artwork and credits found for you", "Albums available offline"]),
+            ("ecoutes", "04", "Your listening, yours alone.", "Your listening time for the year, and every song heard on the radio, with the time and the station. One tap finds it in Spotify or Apple Music.",
+             ["Your year in music", "A log of the songs you heard", "Kept on your device, never sent"]),
         ],
-        "phone": {
-            "radios": "Radio", "search": "Stations, podcasts, albums…", "chips": ["Favorites", "Jazz", "Electro", "News"],
-            "tiles": [("Jazz Waves", "Jazz", "g1", "JW"), ("Coastline FM", "Pop", "g2", "CF"), ("Sunny Funk", "Funk & soul", "g3", "SF"),
-                      ("Electro Night", "Electro", "g4", "EN"), ("Horizon News", "News", "g5", "HN"), ("Vinyl 70", "Rock", "g6", "V7")],
-            "now": "Blue Night", "now_by": "Jazz Waves",
-            "live": "LIVE", "title": "Blue Night", "artist": "Lea Marin · Jazz Waves",
-            "podcasts": "Podcasts", "speeds": ["0.75×", "1×", "1.5×", "2×"],
-            "eps": [("Behind the Sound", "Episode 42 · 38 min", 64, "g1"), ("Vinyl Stories", "New · 52 min", 0, "g3"),
-                    ("The World in 10 Minutes", "Yesterday · 10 min", 100, "g5"), ("World Music", "Episode 7 · 45 min", 22, "g2")],
-            "album": "City Lights", "album_by": "The Satellites · 2025", "tracks": [("Dawn", "3:42"), ("Boulevard", "4:05"), ("Neon", "3:18"), ("Last Train", "5:01"), ("Shores", "4:27")],
-            "sources": ["iCloud Drive", "Nextcloud", "Plex", "Navidrome"],
-        },
+        "phone_alts": {"radios": "Player on iPhone: favorite stations and stations sorted by category", "podcasts": "Player on iPhone: podcasts to resume and subscriptions",
+                       "albums": "Player on iPhone: albums sorted by style", "ecoutes": "Player on iPhone: the My Listening screen with the year's listening time"},
         "desk_kicker": "On your desk",
         "desk_h2": "Just as beautiful on a big screen.",
         "desk_sub": "On Mac, Windows and Linux, Player uses all the room it needs: a sidebar, a mini player that stays on top, keyboard shortcuts.",
@@ -360,47 +340,15 @@ def footer(t):
 # Home page
 # ---------------------------------------------------------------------------
 def phone_html(t):
-    ph = t["phone"]
-    tiles = "".join(f'<div class="tile"><div class="art {g}">{ab}</div><b>{escape(n)}</b><span>{escape(s)}</span></div>' for n, s, g, ab in ph["tiles"])
-    chips = "".join(f"<b>{escape(c)}</b>" for c in ph["chips"])
-    bars = "<i></i>" * 18
-    eps = ""
-    for title, meta, prog, g in ph["eps"]:
-        tail = '<i class="new"></i>' if prog == 0 else ""
-        bar = f'<div class="prog"><i style="width:{prog}%"></i></div>' if prog else ""
-        eps += f'<div class="ep"><span class="art {g}"></span><div><b>{escape(title)}</b><span>{escape(meta)}</span>{bar}</div>{tail}</div>'
-    speeds = "".join(f'<b class="{"on" if i == 2 else ""}">{s}</b>' for i, s in enumerate(ph["speeds"]))
-    tracks = "".join(f'<div class="track{" on" if i == 2 else ""}"><em>{"<span class=eq><i></i><i></i><i></i></span>" if i == 2 else i + 1}</em>{escape(n)}<span>{d}</span></div>' for i, (n, d) in enumerate(ph["tracks"]))
-    sources = "".join(f"<b>{s}</b>" for s in ph["sources"])
-    return f"""<div class="phone" data-phone data-screen="radios" aria-hidden="true">
+    alts = t["phone_alts"]
+    screens = "".join(
+        f'<div class="app app-{k}"><img src="/assets/shots/iphone-{k}.jpg" alt="{escape(alts[k])}" width="642" height="1334" loading="lazy"></div>'
+        for k in ("radios", "podcasts", "albums", "ecoutes"))
+    return f"""<div class="phone" data-phone data-screen="radios">
   <div class="screen">
     <div class="island"></div>
-    <div class="status"><span data-clock>9:41</span><i>●●● ▮</i></div>
-    <div class="app app-radios">
-      <h4>{ph['radios']}</h4>
-      <div class="search">⌕ {ph['search']}</div>
-      <div class="chips">{chips}</div>
-      <div class="tiles">{tiles}</div>
-      <div class="mini"><span class="art g1"></span><div><b><span class="eq"><i></i><i></i><i></i></span>{ph['now']}</b><span>{ph['now_by']}</span></div><span class="play"></span></div>
-    </div>
-    <div class="app app-player">
-      <div class="cover"></div>
-      <h5><span class="live">{ph['live']}</span>{ph['title']}</h5>
-      <p class="who">{ph['artist']}</p>
-      <span class="quality">AAC · 320 kbit/s</span>
-      <div class="bars">{bars}</div>
-      <div class="controls"><i></i><b></b><i class="f"></i></div>
-    </div>
-    <div class="app app-podcasts">
-      <h4>{ph['podcasts']}</h4>
-      <div class="speed">{speeds}</div>
-      {eps}
-    </div>
-    <div class="app app-albums">
-      <div class="album-head"><span class="art g4"></span><div><b>{ph['album']}</b><span>{ph['album_by']}</span><span class="badge">FLAC · 24 bits · 96 kHz</span></div></div>
-      {tracks}
-      <div class="sources">{sources}</div>
-    </div>
+    <div class="status" aria-hidden="true"><span data-clock>9:41</span><i>●●● ▮</i></div>
+    {screens}
   </div>
 </div>"""
 
