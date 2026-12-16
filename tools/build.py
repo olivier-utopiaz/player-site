@@ -839,6 +839,12 @@ LEGAL = {
 <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. L'application Player ne collecte aucune donnée : voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
 <h2>Propriété intellectuelle</h2>
 <p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
+<h2 id="droits-auteur">Droits d'auteur et utilisation</h2>
+<p>Player est un lecteur audio. Il ne diffuse, n'héberge et ne redistribue aucun contenu : les radios et les podcasts sont lus directement depuis les flux publics mis en ligne par leurs éditeurs, et les albums lus sont ceux que vous possédez déjà sur votre appareil.</p>
+<p>Les droits d'auteur et droits voisins liés aux programmes écoutés relèvent de leurs éditeurs : ce sont les stations de radio et les créateurs de podcasts qui gèrent les autorisations nécessaires à leur diffusion (pour la musique, notamment auprès de la SACEM). Les noms, logos et marques des stations et des podcasts appartiennent à leurs titulaires respectifs et sont affichés uniquement pour identifier les sources ; leur présence dans Player n'implique aucun partenariat officiel.</p>
+<p>Player ne contourne aucune protection technique ni restriction géographique : si une source n'est pas disponible dans votre pays ou requiert une autorisation, elle reste inaccessible.</p>
+<p>La fonction d'enregistrement de la radio est destinée à un usage strictement personnel, dans le cadre de l'exception de copie privée prévue par le Code de la propriété intellectuelle (article L.122-5), à partir d'une source licite. Les enregistrements ne doivent être ni partagés, ni mis en ligne, ni diffusés publiquement.</p>
+<p>Player ne collecte aucune donnée personnelle : pas de compte, pas de publicité, pas de pistage. Vos écoutes restent sur votre appareil.</p>
 <h2>Crédits</h2>
 <p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site. Police : <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hébergée sur ce site.</p>
 <p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
@@ -853,6 +859,12 @@ LEGAL = {
 <p>This website sets no cookies and uses no analytics. The Player app collects no data: see the <a href="/en/privacy/">privacy policy</a>.</p>
 <h2>Intellectual property</h2>
 <p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
+<h2 id="copyright">Copyright and use</h2>
+<p>Player is an audio player. It does not broadcast, host or redistribute any content: radio stations and podcasts are played directly from the public streams and feeds published by their owners, and the albums you play are the ones you already have on your device.</p>
+<p>Copyright and related rights in the programmes you listen to belong to their publishers: radio stations and podcast creators handle the permissions needed to broadcast them (for music, in France notably with SACEM). Station and podcast names, logos and trademarks belong to their respective owners and are shown only to identify the sources; their presence in Player does not imply any official partnership.</p>
+<p>Player does not bypass any technical protection or geographic restriction: if a source is not available in your country or requires permission, it stays unavailable.</p>
+<p>The radio recording feature is for strictly personal use, under the private copying exception of the French Intellectual Property Code (article L.122-5), from a lawful source. Recordings must not be shared, uploaded or broadcast publicly.</p>
+<p>Player collects no personal data: no account, no ads, no tracking. Your listening stays on your device.</p>
 <h2>Credits</h2>
 <p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site. Typeface: <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hosted on this site.</p>
 <p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
@@ -863,8 +875,8 @@ PAGE_TITLES = {
                 "en": ("Privacy · Player", "Player collects no personal data: no account, no ads, no tracking.")},
     "support": {"fr": ("Assistance · Player", "Une question sur Player ? Écris-nous, signale un bug ou consulte les questions fréquentes."),
                 "en": ("Support · Player", "A question about Player? Write to us, report a bug or read the FAQ.")},
-    "legal": {"fr": ("Mentions légales · Player", "Éditeur, hébergement et crédits du site player.utopiaz.net."),
-              "en": ("Legal notice · Player", "Publisher, hosting and credits for player.utopiaz.net.")},
+    "legal": {"fr": ("Mentions légales · Player", "Éditeur, hébergement, droits d'auteur et crédits de Player et du site player.utopiaz.net."),
+              "en": ("Legal notice · Player", "Publisher, hosting, copyright and credits for Player and player.utopiaz.net.")},
 }
 
 
