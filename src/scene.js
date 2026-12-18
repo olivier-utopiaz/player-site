@@ -114,8 +114,12 @@ export function start(canvas, { reduce = false } = {}) {
     pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
 
+  // On wide screens the hero text sits on the left: the sphere moves right, behind the iPhone,
+  // so it never runs under the text. It slides back to the centre as it turns into waves.
+  let side = 0;
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
+    side = w >= 900 && w / h > 1.1 ? Math.tan(Math.PI / 8) * 6 * (w / h) * 0.5 : 0;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Keep the sphere fully visible on narrow (portrait) screens.
@@ -146,6 +150,7 @@ export function start(canvas, { reduce = false } = {}) {
     group.rotation.y = t * 0.08 + pointer.x * 0.25;
     group.rotation.x = morph * 1.05 + pointer.y * 0.12;
     group.position.y = morph * -0.4;
+    group.position.x = side * (1 - morph);
     renderer.render(scene, camera);
     raf = 0;
     schedule();

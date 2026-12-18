@@ -136,26 +136,65 @@ h2 { font-size: clamp(34px, 4.6vw, 60px); }
 .k3 { left: -.9cqw; top: 38.5%; height: 10.5%; }
 .k4 { right: -.9cqw; top: 29%; height: 16%; }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; padding: clamp(120px, 16vh, 170px) 0 0; overflow: hidden; isolation: isolate; }
+/* ---------- Hero: headline and the app on the left and right, then the tuning dial ---------- */
+.hero { position: relative; padding: clamp(104px, 13vh, 140px) 0 0; overflow: hidden; isolation: isolate; }
 html { background: var(--bg); }
 body.home { background: transparent; }
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 #scene.ready { opacity: 1; }
-.hero-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--secondary); font-weight: 500; font-size: 16px; margin-bottom: 26px; }
-.eyebrow img { border-radius: 7px; }
-h1 { font-size: clamp(48px, 8.4vw, 112px); letter-spacing: -.045em; line-height: .96; }
-h1 em { font-style: normal; color: var(--red); }
-.lead { color: #cdd2de; font-size: clamp(18px, 1.7vw, 21px); max-width: 680px; margin-top: 28px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
-.cta-note { color: var(--secondary); font-size: 14px; margin-top: 18px; }
-.hero-stage { position: relative; margin-top: clamp(56px, 8vh, 90px); padding-bottom: clamp(60px, 9vw, 120px); }
-.w-hero { width: 80%; margin-left: 4%; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 96px); align-items: center; }
+h1 { font-size: clamp(40px, 5.3vw, 78px); letter-spacing: -.045em; line-height: .98; max-width: 15ch; }
+.lead { color: #cdd2de; font-size: clamp(18px, 1.6vw, 20px); max-width: 34em; margin-top: 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.cta-note { color: var(--secondary); font-size: 14px; margin-top: 16px; }
+.p-hero { width: clamp(200px, 18vw, 262px); }
+
+/* The dial: styles and cities on a frequency scale. The track is placed so that label --k sits
+   under the needle; the load animation sweeps past it, overshoots a little and settles. */
+.dial-wrap { margin-top: clamp(40px, 6vh, 68px); }
+.dial-note { color: var(--secondary); font-size: 15px; margin-bottom: 14px; }
+.dial {
+  --cell: 148px; position: relative; height: 92px; overflow: hidden;
+  border-block: 1px solid var(--hairline); background: rgba(12, 14, 21, .72);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.dial-track {
+  position: absolute; top: 0; bottom: 0; left: calc(50% - (var(--k) + .5) * var(--cell)); display: flex;
+  background: repeating-linear-gradient(90deg, var(--outline) 0 1px, transparent 1px calc(var(--cell) / 10)) 0 0 / 100% 12px no-repeat;
+}
+.dial-track span { position: relative; flex: none; width: var(--cell); padding-top: 44px; text-align: center; color: var(--tertiary); font-weight: 500; font-size: 15px; white-space: nowrap; }
+.dial-track span::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 24px; background: var(--secondary); }
+.dial-track .on { color: var(--text); font-weight: 700; }
+.needle { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--red); box-shadow: 0 0 16px 2px rgba(240, 67, 94, .5); }
+.needle::before { content: ""; position: absolute; left: -4px; top: -1px; width: 10px; height: 6px; border-radius: 0 0 3px 3px; background: var(--red); }
+.js .dial-track { animation: tune 2.4s cubic-bezier(.3, .1, .2, 1) .35s both; }
+.js .dial-track .on { animation: lit .5s ease 2.45s both; }
+.js .needle { animation: lock .5s ease 2.45s both; }
+@keyframes tune {
+  0% { transform: translateX(calc(var(--cell) * 7)); }
+  58% { transform: translateX(calc(var(--cell) * -.9)); }
+  78% { transform: translateX(calc(var(--cell) * .28)); }
+  90% { transform: translateX(calc(var(--cell) * -.07)); }
+  100% { transform: none; }
+}
+@keyframes lit { from { color: var(--tertiary); font-weight: 500; } }
+@keyframes lock { from { box-shadow: none; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .js .dial-track, .js .dial-track .on, .js .needle { animation: none; } }
+
+.hero-stage { position: relative; margin-top: clamp(56px, 8vh, 96px); padding-bottom: clamp(60px, 9vw, 120px); }
+.w-hero { width: 84%; margin-left: 8%; }
 .w-mini-hero { position: absolute; width: 34%; left: 0; bottom: clamp(40px, 6vw, 80px); }
 .w-mini-hero img { border-radius: 14px; }
-.p-hero { position: absolute; width: 21%; right: 2%; top: 14%; }
 .hero-stage > * { will-change: transform; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .p-hero { width: min(58%, 260px); justify-self: center; }
+}
+@media (max-width: 700px) {
+  .dial { --cell: 112px; height: 80px; }
+  .dial-track span { padding-top: 38px; font-size: 14px; }
+  .dial-track span::before { height: 20px; }
+}
 
 /* ---------- Facts ---------- */
 .facts { border-block: 1px solid var(--hairline); }
@@ -394,7 +433,6 @@ details p { margin: 0; }
   .cta .btn { width: 100%; }
   .w-hero { width: 100%; margin-left: 0; }
   .w-mini-hero { width: 62%; bottom: 8px; left: -2%; }
-  .p-hero { width: 30%; right: -2%; top: 22%; }
   .hero-stage { padding-bottom: 70px; }
 }
 .gallery-note { color: var(--secondary); font-size: 13px; margin-top: 28px; text-align: right; }
@@ -409,11 +447,10 @@ details[data-closing="1"] summary::before { transform: none; }
 .js [data-scroll] { --p: 0; }
 @media (prefers-reduced-motion: reduce) { .js [data-scroll] { --p: 1; } }
 
-/* Hero: the large player stands up in 3D, the mini player and the iPhone slide into place. */
+/* Hero stage: the large player stands up in 3D, the mini player slides into place. */
 .hero-stage { perspective: 1800px; }
 .w-hero { transform-origin: 50% 0; transform: rotateX(calc(var(--q) * 24deg)) scale(calc(.88 + var(--p) * .12)) translateY(calc(var(--q) * 30px)); }
 .w-mini-hero { transform: translate3d(calc(var(--q) * -90px), calc(var(--q) * 50px), 0) rotate(calc(var(--q) * -4deg)); opacity: calc(.2 + var(--p) * .8); }
-.p-hero { transform: translate3d(calc(var(--q) * 110px), calc(var(--q) * 140px), 0) rotate(calc(var(--q) * 8deg)); }
 .hero-stage .window img { box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 calc(30px + var(--q) * 40px) calc(60px + var(--q) * 60px) -20px rgba(0,0,0,.8); }
 
 /* Features: the screenshots settle with depth, the phones arrive later than the windows. */
