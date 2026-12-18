@@ -528,6 +528,14 @@ def dial(t):
             f'<div class="dial" aria-hidden="true" style="--k:{DIAL_TARGET}"><div class="dial-track">{labels}</div><i class="needle"></i></div></div>')
 
 
+def scrub(text, tag="h2"):
+    """A heading whose words light up one by one while it scrolls into place (see .scrub in site.css).
+    The words stay plain text, so screen readers read the sentence as usual."""
+    words = text.split(" ")
+    spans = " ".join(f'<span style="--i:{i}">{w}</span>' for i, w in enumerate(words))
+    return f'<{tag} class="scrub" data-scroll style="--n:{len(words)}">{spans}</{tag}>'
+
+
 def equalizer(n=32):
     """Decorative spectrum bars (aria-hidden). Pure CSS animation, deterministic values."""
     bars = ""
@@ -654,7 +662,7 @@ def home(t):
   <section class="privacy" id="vie-privee">
     <div class="wrap privacy-grid">
       <div data-reveal>
-        <h2>{t['priv_h2']}</h2>
+        {scrub(t['priv_h2'])}
         <p class="sub">{t['priv_p']}</p>
         <a class="link" href="{t['paths']['privacy']}">{t['priv_link']}</a>
       </div>

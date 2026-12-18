@@ -25,6 +25,7 @@
   --radius: 18px;
   --wrap: 1200px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1); /* long, soft landing, like Apple product pages */
   color-scheme: dark;
 }
 
@@ -103,7 +104,7 @@ h2 { font-size: clamp(34px, 4.6vw, 60px); }
 }
 
 /* ---------- Reveal (only when JS runs and motion is welcome) ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s); }
+.js [data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 1.1s var(--ease-out) var(--d, 0s), transform 1.4s var(--ease-out) var(--d, 0s); }
 .js [data-reveal].in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
@@ -454,7 +455,7 @@ details[data-closing="1"] summary::before { transform: none; }
 .scene-inset { transform: translateY(calc(var(--q) * 90px)); opacity: calc(var(--p) * 1.4 - .2); }
 
 /* Headlines rise out of a mask when their block appears. */
-.js [data-reveal] h2, .js h2[data-reveal] { clip-path: inset(-10% -5% 100% -5%); translate: 0 .35em; transition: clip-path 1s var(--ease) calc(var(--d, 0s) + .05s), translate 1s var(--ease) calc(var(--d, 0s) + .05s); }
+.js [data-reveal] h2, .js h2[data-reveal] { clip-path: inset(-10% -5% 100% -5%); translate: 0 .35em; transition: clip-path 1.3s var(--ease-out) calc(var(--d, 0s) + .05s), translate 1.3s var(--ease-out) calc(var(--d, 0s) + .05s); }
 .js [data-reveal].in h2, .js h2[data-reveal].in { clip-path: inset(-10% -5% -20% -5%); translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] h2, .js h2[data-reveal] { clip-path: none; translate: none; transition: none; } }
 
@@ -470,16 +471,15 @@ details[data-closing="1"] summary::before { transform: none; }
 
 /* Text blocks of the features: label, title, text and list come in one after the other. */
 .js .feature-text[data-reveal] { opacity: 1; transform: none; }
-.js .feature-text[data-reveal] > :not(h2):not(.ticks) { opacity: 0; translate: 0 22px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
-.js .feature-text[data-reveal] > p:not(.label) { transition-delay: .25s; }
-.js .feature-text[data-reveal] > .pledge, .js .feature-text[data-reveal] > .note, .js .feature-text[data-reveal] > .eq { transition-delay: .4s; }
+.js .feature-text[data-reveal] > :not(h2):not(.ticks) { opacity: 0; translate: 0 28px; transition: opacity 1.1s var(--ease-out), translate 1.4s var(--ease-out); }
+.js .feature-text[data-reveal] > p:not(.label) { transition-delay: .18s; }
+.js .feature-text[data-reveal] > .pledge, .js .feature-text[data-reveal] > .note, .js .feature-text[data-reveal] > .eq { transition-delay: .32s; }
 .js .feature-text[data-reveal].in > :not(h2):not(.ticks) { opacity: 1; translate: 0 0; }
 
-/* List lines: each list starts when it is itself on screen; lines slide in one by one, ticks draw. */
-.js .ticks li, .js .extras-list li { opacity: 0; translate: -22px 0; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--i, 0) * .14s); }
-.js .extras-list li { translate: 0 22px; }
+/* List lines: each list starts when it is itself on screen; lines rise one by one, ticks draw. */
+.js .ticks li, .js .extras-list li { opacity: 0; translate: 0 16px; transition: opacity 1s var(--ease-out), translate 1.2s var(--ease-out); transition-delay: calc(var(--i, 0) * .08s); }
 .js .ticks.shown li, .js .extras-list.shown li { opacity: 1; translate: 0 0; }
-.js .ticks svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .55s var(--ease); transition-delay: calc(.2s + var(--i, 0) * .14s); }
+.js .ticks svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .7s var(--ease-out); transition-delay: calc(.25s + var(--i, 0) * .08s); }
 .js .ticks.shown svg path { stroke-dashoffset: 0; }
 .ticks li:nth-child(2), .extras-list li:nth-child(2) { --i: 1; } .ticks li:nth-child(3), .extras-list li:nth-child(3) { --i: 2; }
 .ticks li:nth-child(4), .extras-list li:nth-child(4) { --i: 3; } .ticks li:nth-child(5), .extras-list li:nth-child(5) { --i: 4; }
@@ -502,3 +502,8 @@ details[data-closing="1"] summary::before { transform: none; }
   100% { transform: scaleY(calc(var(--h) * .35)); }
 }
 @media (prefers-reduced-motion: reduce) { .js .eq i, .js .eq.playing i { animation: none; transform: scaleY(var(--h)); transition: none; } }
+
+/* A statement that lights up word by word as it scrolls into place (site.js sets --p on [data-scroll]).
+   Without JS or with reduced motion --p is 1: every word is lit. */
+.scrub span { opacity: clamp(.16, calc(var(--p) * var(--n) * 1.25 - var(--i)), 1); }
+.js [data-reveal] h2.scrub { clip-path: none; translate: none; transition: none; }
