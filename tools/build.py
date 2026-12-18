@@ -117,9 +117,11 @@ T = {
         "skip": "Aller au contenu", "nav_label": "Navigation principale", "menu": "Menu", "top": "Revenir en haut", "lang_label": "Langue",
         "title": "Player : tes radios, tes podcasts et ta musique dans une seule app",
         "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.",
-        "eyebrow": "Radios, podcasts et albums",
-        "h1": "Toute ta musique.<br><em>Dans une seule&nbsp;app.</em>",
-        "lead": "Plus de 50 000 radios du monde entier, tes podcasts et ta propre musique, réunis dans une app gratuite, sans abonnement, sans publicité et sans pistage.",
+        "h1": "Tes radios, tes podcasts et ta musique dans une seule&nbsp;app.",
+        "lead": "Une app gratuite, sans abonnement, sans publicité et sans pistage. Rien à créer, rien à payer&nbsp;: tu l'installes et tu écoutes.",
+        "dial_note": "Plus de 50 000 stations, à chercher par nom, ville ou style.",
+        "dial": ["Jazz", "Dakar", "Classique", "Montréal", "Reggae", "Lisbonne", "Info", "Berlin", "Soul", "Bruxelles", "Rock",
+                 "Paris", "Électro", "Tokyo", "Folk", "Genève", "Hip-hop", "Rio", "Blues", "Séoul", "Pop", "Dublin", "Chanson", "Abidjan"],
         "dl": "Télécharger Player", "dl_for": "Télécharger pour {os}", "dl_all": "Toutes les plateformes",
         "dl_note": "Mac, Windows, Linux et Android. iPhone et iPad bientôt sur l'App Store.",
         "dl_ios": "Bientôt sur iPhone et iPad",
@@ -214,9 +216,11 @@ T = {
         "skip": "Skip to content", "nav_label": "Main navigation", "menu": "Menu", "top": "Back to top", "lang_label": "Language",
         "title": "Player: your radio stations, podcasts and music in one app",
         "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no subscription, no ads and no tracking. Mac, Windows, Linux and Android.",
-        "eyebrow": "Radio, podcasts and albums",
-        "h1": "All your music.<br><em>In one single&nbsp;app.</em>",
-        "lead": "More than 50,000 stations from around the world, your podcasts and your own music, together in one free app, with no subscription, no ads and no tracking.",
+        "h1": "Your radio stations, podcasts and music in one&nbsp;app.",
+        "lead": "A free app with no subscription, no ads and no tracking. No account, nothing to pay: install it and listen.",
+        "dial_note": "More than 50,000 stations to search by name, city or style.",
+        "dial": ["Jazz", "Dakar", "Classical", "Montreal", "Reggae", "Lisbon", "News", "Berlin", "Soul", "Brussels", "Rock",
+                 "Paris", "Electronic", "Tokyo", "Folk", "Geneva", "Hip-hop", "Rio", "Blues", "Seoul", "Pop", "Dublin", "Country", "Abidjan"],
         "dl": "Download Player", "dl_for": "Download for {os}", "dl_all": "All platforms",
         "dl_note": "Mac, Windows, Linux and Android. iPhone and iPad coming soon to the App Store.",
         "dl_ios": "Coming soon to iPhone and iPad",
@@ -514,6 +518,18 @@ def feature_media(t, f):
     return window("mac-reveil.jpg", a[0], 1400, 910, "w-main")
 
 
+DIAL_TARGET = 11  # index of the label the needle lands on ("Paris")
+
+
+def dial(t):
+    """The tuning dial under the hero text: a band of styles and cities, a red needle that tunes in
+    once on load. Decoration (aria-hidden); the sentence beside it carries the information."""
+    on = ' class="on"'
+    labels = "".join(f'<span{on if i == DIAL_TARGET else ""}>{x}</span>' for i, x in enumerate(t["dial"]))
+    return (f'<div class="dial-wrap"><p class="wrap dial-note">{t["dial_note"]}</p>'
+            f'<div class="dial" aria-hidden="true" style="--k:{DIAL_TARGET}"><div class="dial-track">{labels}</div><i class="needle"></i></div></div>')
+
+
 def equalizer(n=32):
     """Decorative spectrum bars (aria-hidden). Pure CSS animation, deterministic values."""
     bars = ""
@@ -586,17 +602,19 @@ def home(t):
 {header(t, 'home')}
 <main id="contenu" tabindex="-1">
   <section class="hero">
-    <div class="wrap hero-text">
-      <p class="eyebrow"><img src="/assets/img/icon-512.png" alt="" width="28" height="28">{t['eyebrow']}</p>
-      <h1>{t['h1']}</h1>
-      <p class="lead">{t['lead']}</p>
-      <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
-      <p class="cta-note">{t['dl_note']}</p>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>{t['h1']}</h1>
+        <p class="lead">{t['lead']}</p>
+        <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
+        <p class="cta-note">{t['dl_note']}</p>
+      </div>
+      {phone("iphone-radios.jpg", t["hero_alts"][2], "p-hero", lazy=False)}
     </div>
+    {dial(t)}
     <div class="wrap hero-stage" data-scroll="stage">
       {window("windows-player.webp", t["hero_alts"][0], 1167, 739, "w-hero", lazy=False)}
       {window("mini-player.webp", t["hero_alts"][1], 420, 112, "w-mini-hero", lazy=False)}
-      {phone("iphone-radios.jpg", t["hero_alts"][2], "p-hero", lazy=False)}
     </div>
   </section>
 
