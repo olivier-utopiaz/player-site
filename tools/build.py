@@ -863,7 +863,7 @@ LEGAL = {
 <p>Player ne collecte aucune donnée personnelle : pas de compte, pas de publicité, pas de pistage. Tes écoutes restent sur ton appareil.</p>
 <h2>Crédits</h2>
 <p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site. Police : <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hébergée sur ce site.</p>
-<p>Photos : Rifki Kurniawan, Vitaly Gariev, Harry Feller et Bermix Studio, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
+<p>Photos de la section « Du matin au soir » : créées par IA avec Higgsfield. Photo du pique-nique : Vitaly Gariev, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
     "en": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Legal notice</h1>
 <p class="updated">Last updated: {UPDATED['en']}</p>
@@ -884,7 +884,7 @@ LEGAL = {
 <p>Player collects no personal data: no account, no ads, no tracking. Your listening stays on your device.</p>
 <h2>Credits</h2>
 <p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site. Typeface: <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hosted on this site.</p>
-<p>Photos: Rifki Kurniawan, Vitaly Gariev, Harry Feller and Bermix Studio, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
+<p>Photos in the “From morning to night” section: AI-generated with Higgsfield. Picnic photo: Vitaly Gariev, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
 }
 
 PAGE_TITLES = {
