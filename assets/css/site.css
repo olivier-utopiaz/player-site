@@ -102,11 +102,6 @@ h2 { font-size: clamp(34px, 4.6vw, 60px); }
   .nav .btn { margin-top: 16px; }
 }
 
-/* ---------- Reveal (only when JS runs and motion is welcome) ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s); }
-.js [data-reveal].in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }
-
 /* ---------- Device frames around real screenshots ---------- */
 .window img { border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 30px 60px -20px rgba(0,0,0,.75), 0 12px 24px -12px rgba(0,0,0,.6); }
 /* A drawn iPhone around the real screenshot. Sizes use the phone's own width (container units). */
@@ -194,20 +189,6 @@ h1 { font-size: clamp(40px, 5.3vw, 78px); letter-spacing: -.045em; line-height: 
   .dial { --cell: 112px; height: 80px; }
   .dial-track span { padding-top: 38px; font-size: 14px; }
   .dial-track span::before { height: 20px; }
-}
-
-/* ---------- Facts ---------- */
-.facts { border-block: 1px solid var(--hairline); }
-.facts ul { display: grid; grid-template-columns: repeat(4, 1fr); }
-.facts li { padding: 34px 24px 32px; border-left: 1px solid var(--hairline); }
-.facts li:first-child { border-left: 0; padding-left: 0; }
-.facts b { display: block; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-.facts span { display: block; color: var(--secondary); font-size: 15px; margin-top: 10px; }
-@media (max-width: 800px) {
-  .facts ul { grid-template-columns: 1fr 1fr; }
-  .facts li { padding: 26px 18px; }
-  .facts li:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .facts li:nth-child(n+3) { border-top: 1px solid var(--hairline); }
 }
 
 /* ---------- Features: alternating text and real screenshots ---------- */
@@ -362,6 +343,7 @@ h1 { font-size: clamp(40px, 5.3vw, 78px); letter-spacing: -.045em; line-height: 
 .final img { margin: 0 auto 30px; border-radius: 22.5%; }
 .final h2 { font-size: clamp(40px, 6vw, 80px); letter-spacing: -.04em; }
 .final p { color: var(--secondary); font-size: 19px; margin-top: 16px; }
+.final .cta { justify-content: center; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--hairline); padding: 64px 0 40px; font-size: 15px; }
@@ -466,11 +448,6 @@ details[data-closing="1"] summary::before { transform: none; }
 .scene-photo img { transform: scale(calc(1 + var(--q) * .16)); transform-origin: 50% 60%; }
 .scene-inset { transform: translateY(calc(var(--q) * 90px)); opacity: calc(var(--p) * 1.4 - .2); }
 
-/* Headlines rise out of a mask when their block appears. */
-.js [data-reveal] h2, .js h2[data-reveal] { clip-path: inset(-10% -5% 100% -5%); translate: 0 .35em; transition: clip-path 1s var(--ease) calc(var(--d, 0s) + .05s), translate 1s var(--ease) calc(var(--d, 0s) + .05s); }
-.js [data-reveal].in h2, .js h2[data-reveal].in { clip-path: inset(-10% -5% -20% -5%); translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .js [data-reveal] h2, .js h2[data-reveal] { clip-path: none; translate: none; transition: none; } }
-
 /* Themes gallery autoplay: a red line fills the active tab until the next theme. */
 .gallery-tabs button { position: relative; }
 .gallery.autoplay:not(.paused) .gallery-tabs .tick::after { content: ""; position: absolute; left: -3px; top: 0; width: 3px; height: 100%; background: #fff; transform-origin: 50% 0; animation: tick 4.2s linear both; opacity: .9; }
@@ -480,27 +457,6 @@ details[data-closing="1"] summary::before { transform: none; }
 @media (max-width: 900px) { .gallery.autoplay:not(.paused) .gallery-tabs .tick::after { left: 14px; right: 14px; top: auto; bottom: 4px; width: auto; height: 2px; transform-origin: 0 50%; animation-name: tickx; } }
 @keyframes tickx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .skin.on img { animation: none; } }
-
-/* Text blocks of the features: label, title, text and list come in one after the other. */
-.js .feature-text[data-reveal] { opacity: 1; transform: none; }
-.js .feature-text[data-reveal] > :not(h2):not(.ticks) { opacity: 0; translate: 0 22px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
-.js .feature-text[data-reveal] > p:not(.label) { transition-delay: .25s; }
-.js .feature-text[data-reveal] > .pledge, .js .feature-text[data-reveal] > .note, .js .feature-text[data-reveal] > .eq { transition-delay: .4s; }
-.js .feature-text[data-reveal].in > :not(h2):not(.ticks) { opacity: 1; translate: 0 0; }
-
-/* List lines: each list starts when it is itself on screen; lines slide in one by one, ticks draw. */
-.js .ticks li, .js .extras-list li { opacity: 0; translate: -22px 0; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--i, 0) * .14s); }
-.js .extras-list li { translate: 0 22px; }
-.js .ticks.shown li, .js .extras-list.shown li { opacity: 1; translate: 0 0; }
-.js .ticks svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .55s var(--ease); transition-delay: calc(.2s + var(--i, 0) * .14s); }
-.js .ticks.shown svg path { stroke-dashoffset: 0; }
-.ticks li:nth-child(2), .extras-list li:nth-child(2) { --i: 1; } .ticks li:nth-child(3), .extras-list li:nth-child(3) { --i: 2; }
-.ticks li:nth-child(4), .extras-list li:nth-child(4) { --i: 3; } .ticks li:nth-child(5), .extras-list li:nth-child(5) { --i: 4; }
-.ticks li:nth-child(6), .extras-list li:nth-child(6) { --i: 5; } .ticks li:nth-child(7), .extras-list li:nth-child(7) { --i: 6; }
-@media (prefers-reduced-motion: reduce) {
-  .js .feature-text[data-reveal] > :not(h2):not(.ticks), .js .ticks li, .js .extras-list li { opacity: 1; translate: none; transition: none; }
-  .js .ticks svg path { stroke-dashoffset: 0; transition: none; }
-}
 
 /* Spectrum bars, in rhythm. Runs only while on screen (.playing set by site.js). */
 .eq { display: flex; align-items: flex-end; gap: 4px; height: 64px; margin-top: 34px; max-width: 420px; }

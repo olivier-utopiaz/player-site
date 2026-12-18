@@ -31,28 +31,6 @@
       addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     }
 
-    // Reveal on scroll.
-    const items = document.querySelectorAll("[data-reveal]");
-    if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach(el => el.classList.add("in"));
-    } else {
-      const io = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }), { rootMargin: "0px 0px -8% 0px" });
-      items.forEach(el => io.observe(el));
-    }
-
-    // Lists: lines start when the list itself is on screen (not when its section is).
-    const lists = document.querySelectorAll(".ticks, .extras-list");
-    if (reduce || !("IntersectionObserver" in window)) {
-      lists.forEach(el => el.classList.add("shown"));
-    } else {
-      const lio = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add("shown"); lio.unobserve(e.target); }
-      }), { rootMargin: "0px 0px -15% 0px" });
-      lists.forEach(el => lio.observe(el));
-    }
-
     // Spectrum bars only dance while visible (no work off screen, none with reduced motion).
     const eqs = document.querySelectorAll(".eq");
     if (!reduce && "IntersectionObserver" in window) {
@@ -80,27 +58,6 @@
         el.style.setProperty("--p", p.toFixed(3));
       });
     }
-
-    // Count-up on the first figure (50 000+) when it appears.
-    document.querySelectorAll("[data-count]").forEach(el => {
-      const m = el.textContent.match(/^([\d\s\u00a0\u202f,]+)(.*)$/);
-      const target = m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0;
-      if (reduce || target < 100 || !("IntersectionObserver" in window)) return;
-      const sep = m[1].replace(/\d/g, "").charAt(0) || "";
-      const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + m[2];
-      const io2 = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        io2.disconnect();
-        const t0 = performance.now();
-        const step = t => {
-          const k = Math.min(1, (t - t0) / 1400);
-          el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100);
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, { threshold: 0.6 });
-      io2.observe(el);
-    });
 
     // Download buttons: suggest the visitor's system, and put its card first.
     const os = detectOS();
