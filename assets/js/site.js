@@ -38,7 +38,7 @@
     } else {
       const io = new IntersectionObserver(entries => entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      }), { rootMargin: "0px 0px -8% 0px" });
+      }), { rootMargin: "0px 0px -12% 0px" });
       items.forEach(el => io.observe(el));
     }
 
@@ -80,27 +80,6 @@
         el.style.setProperty("--p", p.toFixed(3));
       });
     }
-
-    // Count-up on the first figure (50 000+) when it appears.
-    document.querySelectorAll("[data-count]").forEach(el => {
-      const m = el.textContent.match(/^([\d\s\u00a0\u202f,]+)(.*)$/);
-      const target = m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0;
-      if (reduce || target < 100 || !("IntersectionObserver" in window)) return;
-      const sep = m[1].replace(/\d/g, "").charAt(0) || "";
-      const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + m[2];
-      const io2 = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        io2.disconnect();
-        const t0 = performance.now();
-        const step = t => {
-          const k = Math.min(1, (t - t0) / 1400);
-          el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100);
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, { threshold: 0.6 });
-      io2.observe(el);
-    });
 
     // Download buttons: suggest the visitor's system, and put its card first.
     const os = detectOS();

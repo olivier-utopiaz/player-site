@@ -127,7 +127,6 @@ T = {
         "dl_ios": "Bientôt sur iPhone et iPad",
         "hero_alts": ["Le grand lecteur de Player sous Windows 11, avec la pochette de la radio en cours", "Le mini lecteur de Player, avec un podcast en cours et la qualité du flux",
                       "Player sur iPhone : les radios favorites et les catégories"],
-        "facts": [("50 000+", "radios du monde entier"), ("0 €", "ni abonnement, ni achat intégré"), ("0", "publicité, traceur ou compte"), ("GPL v3", "un code libre et public")],
         "features": [
             {"key": "radios", "label": "Radio", "h2": "Le monde entier, en direct.",
              "p": "Cherche une station par nom, ville ou style parmi plus de 50 000. Le titre en cours s'affiche avec sa pochette, et un clic suffit pour le retrouver dans Spotify ou Apple Music.",
@@ -166,7 +165,7 @@ T = {
                   "neon": ("Néon", "Sombre, rose et bleu électrique.")},
         "skin_alt": "Le grand lecteur de Player avec le thème {name}",
         "themes_note": "Captures de la version Linux. Les thèmes vont encore s'améliorer au fil des versions.",
-        "day_label": "Dans ta journée", "day_h2": "Du matin au soir,<br>toujours là.",
+        "day_h2": "Du matin au soir,<br>toujours là.",
         "scenes": [
             ("matin", "7 h 00", "Réveil en musique", "Ta station préférée te réveille, le volume monte en douceur.", "iphone-radios.jpg", "Player sur iPhone : les radios favorites"),
             ("bureau", "10 h 30", "Concentré au bureau", "Le mini lecteur reste dans un coin de l'écran pendant que tu travailles.", "mini-player.webp", "Le mini lecteur de Player"),
@@ -175,12 +174,12 @@ T = {
         ],
         "photo_alts": {"matin": "Une personne se réveille et regarde son téléphone", "bureau": "Une personne travaille sur son ordinateur avec un casque, souriante",
                        "trajet": "Une personne écoute avec des écouteurs dans le train", "soir": "Une personne s'endort en musique"},
-        "priv_label": "Vie privée", "priv_h2": "Ce que tu écoutes ne regarde que toi.",
+        "priv_h2": "Ce que tu écoutes ne regarde que toi.",
         "priv_p": "Player n'a pas de serveur et n'envoie rien à son éditeur. Pas de compte, pas de publicité, pas de mesure d'audience.",
         "priv_list": ["Gratuit, sans abonnement ni achat intégré", "Aucun compte à créer", "Aucune publicité, aucun traceur",
                       "Tes identifiants de serveur restent dans le trousseau de ton système", "Tes écoutes restent sur l'appareil où tu les as faites"],
         "priv_link": "Lire la politique de confidentialité",
-        "dl_label": "Télécharger", "dl_h2": "Choisis ta plateforme.",
+        "dl_h2": "Choisis ta plateforme.",
         "dl_sub": "Player est gratuit partout. Il est encore en bêta et s'améliore à chaque version.",
         "dl_detected": "Ton appareil",
         "platforms": {
@@ -193,7 +192,7 @@ T = {
         "mac_note": "L'app n'est pas encore signée par Apple : au premier lancement, autorise-la dans Réglages Système › Confidentialité et sécurité.",
         "ios_soon": "Bientôt sur l'App Store",
         "all_versions": "Toutes les versions et le code source sur GitHub",
-        "kofi_label": "Soutenir Player", "kofi_h2": "Gratuit pour tous,<br>grâce à toi.",
+        "kofi_h2": "Gratuit pour tous,<br>grâce à toi.",
         "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.",
         "kofi_btn": "Offrir un café sur Ko-fi", "kofi_note": "Sans compte, en quelques secondes. Merci ❤️",
         "kofi_alt": "Un groupe d'amis écoute de la musique autour d'une guitare lors d'un pique-nique",
@@ -226,7 +225,6 @@ T = {
         "dl_ios": "Coming soon to iPhone and iPad",
         "hero_alts": ["Player's large player on Windows 11, with the artwork of the station playing", "Player's mini player, with a podcast playing and the stream quality",
                       "Player on iPhone: favorite stations and categories"],
-        "facts": [("50,000+", "stations from around the world"), ("$0", "no subscription, no in-app purchase"), ("0", "ads, trackers or accounts"), ("GPL v3", "free and public code")],
         "features": [
             {"key": "radios", "label": "Radio", "h2": "The whole world, live.",
              "p": "Search more than 50,000 stations by name, city or style. The current song shows up with its artwork, and one click finds it in Spotify or Apple Music.",
@@ -265,7 +263,7 @@ T = {
                   "neon": ("Neon", "Dark, pink and electric blue.")},
         "skin_alt": "Player's large player with the {name} theme",
         "themes_note": "Screenshots from the Linux version. The themes will keep getting better with each release.",
-        "day_label": "Through your day", "day_h2": "From morning to night,<br>always there.",
+        "day_h2": "From morning to night,<br>always there.",
         "scenes": [
             ("matin", "7:00 AM", "Wake up to music", "Your favorite station wakes you up as the volume gently rises.", "iphone-radios.jpg", "Player on iPhone: favorite stations"),
             ("bureau", "10:30 AM", "Focused at work", "The mini player sits in a corner of your screen while you work.", "mini-player.webp", "Player's mini player"),
@@ -274,12 +272,12 @@ T = {
         ],
         "photo_alts": {"matin": "A person wakes up and looks at their phone", "bureau": "A person works at their computer with headphones, smiling",
                        "trajet": "A person listens with earbuds on the train", "soir": "A person falls asleep to music"},
-        "priv_label": "Privacy", "priv_h2": "What you listen to is nobody's business.",
+        "priv_h2": "What you listen to is nobody's business.",
         "priv_p": "Player has no server and sends nothing to its publisher. No account, no ads, no audience measurement.",
         "priv_list": ["Free, no subscription, no in-app purchase", "No account to create", "No ads, no trackers",
                       "Your server credentials stay in your system's keychain", "Your listening stays on the device where it happened"],
         "priv_link": "Read the privacy policy",
-        "dl_label": "Download", "dl_h2": "Pick your platform.",
+        "dl_h2": "Pick your platform.",
         "dl_sub": "Player is free everywhere. It is still in beta and gets better with every release.",
         "dl_detected": "Your device",
         "platforms": {
@@ -292,7 +290,7 @@ T = {
         "mac_note": "The app is not signed by Apple yet: on first launch, allow it in System Settings › Privacy & Security.",
         "ios_soon": "Coming soon to the App Store",
         "all_versions": "All releases and the source code on GitHub",
-        "kofi_label": "Support Player", "kofi_h2": "Free for everyone,<br>thanks to you.",
+        "kofi_h2": "Free for everyone,<br>thanks to you.",
         "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.",
         "kofi_btn": "Buy a coffee on Ko-fi", "kofi_note": "No account needed, takes seconds. Thank you ❤️",
         "kofi_alt": "A group of friends listens to music around a guitar at a picnic",
@@ -530,6 +528,14 @@ def dial(t):
             f'<div class="dial" aria-hidden="true" style="--k:{DIAL_TARGET}"><div class="dial-track">{labels}</div><i class="needle"></i></div></div>')
 
 
+def scrub(text, tag="h2"):
+    """A heading whose words light up one by one while it scrolls into place (see .scrub in site.css).
+    The words stay plain text, so screen readers read the sentence as usual."""
+    words = text.split(" ")
+    spans = " ".join(f'<span style="--i:{i}">{w}</span>' for i, w in enumerate(words))
+    return f'<{tag} class="scrub" data-scroll style="--n:{len(words)}">{spans}</{tag}>'
+
+
 def equalizer(n=32):
     """Decorative spectrum bars (aria-hidden). Pure CSS animation, deterministic values."""
     bars = ""
@@ -543,7 +549,6 @@ def equalizer(n=32):
 
 
 def home(t):
-    facts = "".join(f'<li data-reveal style="--d:{i*0.08}s"><b data-count>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(t["facts"]))
     feats = ""
     for i, f in enumerate(t["features"]):
         lis = "".join(f"<li>{icon('check')}{escape(x)}</li>" for x in f["items"])
@@ -618,10 +623,6 @@ def home(t):
     </div>
   </section>
 
-  <section class="facts" aria-label="Player">
-    <ul class="wrap">{facts}</ul>
-  </section>
-
   <section class="features" id="fonctions">
     <div class="wrap">
 {feats}    </div>
@@ -652,7 +653,6 @@ def home(t):
   <section class="day">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="label">{t['day_label']}</p>
         <h2>{t['day_h2']}</h2>
       </div>
       <div class="scenes">{scenes}</div>
@@ -662,8 +662,7 @@ def home(t):
   <section class="privacy" id="vie-privee">
     <div class="wrap privacy-grid">
       <div data-reveal>
-        <p class="label">{t['priv_label']}</p>
-        <h2>{t['priv_h2']}</h2>
+        {scrub(t['priv_h2'])}
         <p class="sub">{t['priv_p']}</p>
         <a class="link" href="{t['paths']['privacy']}">{t['priv_link']}</a>
       </div>
@@ -674,7 +673,6 @@ def home(t):
   <section class="download" id="telecharger">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="label">{t['dl_label']}</p>
         <h2>{t['dl_h2']}</h2>
         <p class="sub">{t['dl_sub']}</p>
       </div>
@@ -688,7 +686,6 @@ def home(t):
       <figure class="kofi-card" data-reveal>
         <img src="/assets/photos/groupe.jpg" alt="{escape(t['kofi_alt'])}" loading="lazy" decoding="async" width="1600" height="1067">
         <figcaption>
-          <p class="label">{t['kofi_label']}</p>
           <h2>{t['kofi_h2']}</h2>
           <p>{t['kofi_p']}</p>
           <a class="btn btn-kofi" href="{KOFI}">{icon('coffee')}{t['kofi_btn']}</a>

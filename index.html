@@ -33,8 +33,8 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/open-sauce-two-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/open-sauce-two-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=ef25385331">
-<script src="/assets/js/site.js?v=77ac058641" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Player", "url": "https://player.utopiaz.net/", "description": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Windows, Linux, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://player.utopiaz.net/assets/img/og.jpg", "inLanguage": ["fr", "en"], "downloadUrl": "https://github.com/olivier-utopiaz/player/releases/latest"}</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=9497e148d2">
+<script src="/assets/js/site.js?v=26a3720e19" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Player", "url": "https://player.utopiaz.net/", "description": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS, Windows, Linux, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": "https://player.utopiaz.net/assets/img/og.jpg", "inLanguage": ["fr", "en"], "downloadUrl": "https://github.com/olivier-utopiaz/player/releases/latest"}</script>
 </head>
 <body class="home">
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -69,10 +69,6 @@
       <div class="window w-hero"><img src="/assets/shots/windows-player.webp" alt="Le grand lecteur de Player sous Windows 11, avec la pochette de la radio en cours" width="1167" height="739" fetchpriority="high"></div>
       <div class="window w-mini-hero"><img src="/assets/shots/mini-player.webp" alt="Le mini lecteur de Player, avec un podcast en cours et la qualité du flux" width="420" height="112" fetchpriority="high"></div>
     </div>
-  </section>
-
-  <section class="facts" aria-label="Player">
-    <ul class="wrap"><li data-reveal style="--d:0.0s"><b data-count>50 000+</b><span>radios du monde entier</span></li><li data-reveal style="--d:0.08s"><b data-count>0 €</b><span>ni abonnement, ni achat intégré</span></li><li data-reveal style="--d:0.16s"><b data-count>0</b><span>publicité, traceur ou compte</span></li><li data-reveal style="--d:0.24s"><b data-count>GPL v3</b><span>un code libre et public</span></li></ul>
   </section>
 
   <section class="features" id="fonctions">
@@ -150,7 +146,6 @@
   <section class="day">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="label">Dans ta journée</p>
         <h2>Du matin au soir,<br>toujours là.</h2>
       </div>
       <div class="scenes"><figure class="scene" data-reveal style="--d:0.0s">
@@ -176,8 +171,7 @@
   <section class="privacy" id="vie-privee">
     <div class="wrap privacy-grid">
       <div data-reveal>
-        <p class="label">Vie privée</p>
-        <h2>Ce que tu écoutes ne regarde que toi.</h2>
+        <h2 class="scrub" data-scroll style="--n:8"><span style="--i:0">Ce</span> <span style="--i:1">que</span> <span style="--i:2">tu</span> <span style="--i:3">écoutes</span> <span style="--i:4">ne</span> <span style="--i:5">regarde</span> <span style="--i:6">que</span> <span style="--i:7">toi.</span></h2>
         <p class="sub">Player n'a pas de serveur et n'envoie rien à son éditeur. Pas de compte, pas de publicité, pas de mesure d'audience.</p>
         <a class="link" href="/confidentialite/">Lire la politique de confidentialité</a>
       </div>
@@ -188,7 +182,6 @@
   <section class="download" id="telecharger">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="label">Télécharger</p>
         <h2>Choisis ta plateforme.</h2>
         <p class="sub">Player est gratuit partout. Il est encore en bêta et s'améliore à chaque version.</p>
       </div>
@@ -217,7 +210,6 @@
       <figure class="kofi-card" data-reveal>
         <img src="/assets/photos/groupe.jpg" alt="Un groupe d&#x27;amis écoute de la musique autour d&#x27;une guitare lors d&#x27;un pique-nique" loading="lazy" decoding="async" width="1600" height="1067">
         <figcaption>
-          <p class="label">Soutenir Player</p>
           <h2>Gratuit pour tous,<br>grâce à toi.</h2>
           <p>Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.</p>
           <a class="btn btn-kofi" href="https://ko-fi.com/utopiazlelab"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8ZM6 2v2M10 2v2M14 2v2"/></svg>Offrir un café sur Ko-fi</a>
