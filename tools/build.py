@@ -548,7 +548,7 @@ def home(t):
         note = f'<p class="note">{f["note"]}</p>' if f.get("note") else ""
         quote = f'<p class="pledge">{f["quote"]}</p>' if f.get("quote") else ""
         feats += f"""<article class="feature f-{f['key']}{' flip' if i % 2 else ''}" id="f-{f['key']}">
-  <div class="feature-text">
+  <div class="feature-text" data-reveal>
     <p class="label">{f['label']}</p>
     <h2>{f['h2']}{sub}</h2>
     <p>{f['p']}</p>
@@ -572,7 +572,7 @@ def home(t):
     scenes = ""
     for i, (k, time, h, p, shot, shot_alt) in enumerate(t["scenes"]):
         kind = "inset-phone" if shot.startswith("iphone") else "inset-window"
-        scenes += f"""<figure class="scene">
+        scenes += f"""<figure class="scene" data-reveal style="--d:{(i % 2)*0.08}s">
   <div class="scene-visual" data-scroll><div class="scene-photo"><img src="/assets/photos/{k}.jpg" alt="{escape(t['photo_alts'][k])}" loading="lazy" decoding="async" width="1600" height="1067"></div>
   <img class="scene-inset {kind}" src="/assets/shots/{shot}" alt="{escape(shot_alt)}" loading="lazy" decoding="async"></div>
   <figcaption><span class="time">{time}</span><h3>{h}</h3><p>{p}</p></figcaption>
@@ -622,14 +622,14 @@ def home(t):
 
   <section class="extras">
     <div class="wrap">
-      <h2>{t['extras_h2']}</h2>
-      <ul class="extras-list">{extras}</ul>
+      <h2 data-reveal>{t['extras_h2']}</h2>
+      <ul class="extras-list" data-reveal>{extras}</ul>
     </div>
   </section>
 
   <section class="themes" id="themes">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <p class="label">{t['themes_label']}</p>
         <h2>{t['themes_h2']}</h2>
         <p class="sub">{t['themes_sub']}</p>
@@ -644,7 +644,7 @@ def home(t):
 
   <section class="day">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>{t['day_h2']}</h2>
       </div>
       <div class="scenes">{scenes}</div>
@@ -653,29 +653,29 @@ def home(t):
 
   <section class="privacy" id="vie-privee">
     <div class="wrap privacy-grid">
-      <div>
+      <div data-reveal>
         <h2>{t['priv_h2']}</h2>
         <p class="sub">{t['priv_p']}</p>
         <a class="link" href="{t['paths']['privacy']}">{t['priv_link']}</a>
       </div>
-      <ul class="ticks big">{priv}</ul>
+      <ul class="ticks big" data-reveal style="--d:.1s">{priv}</ul>
     </div>
   </section>
 
   <section class="download" id="telecharger">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>{t['dl_h2']}</h2>
         <p class="sub">{t['dl_sub']}</p>
       </div>
-      <ul class="platforms">{plats}</ul>
+      <ul class="platforms" data-reveal>{plats}</ul>
       <p class="all-versions"><a class="link" href="{RELEASES}">{t['all_versions']}</a></p>
     </div>
   </section>
 
   <section class="support-block" id="soutenir">
     <div class="wrap">
-      <figure class="kofi-card">
+      <figure class="kofi-card" data-reveal>
         <img src="/assets/photos/groupe.jpg" alt="{escape(t['kofi_alt'])}" loading="lazy" decoding="async" width="1600" height="1067">
         <figcaption>
           <h2>{t['kofi_h2']}</h2>
@@ -684,7 +684,7 @@ def home(t):
           <small>{t['kofi_note']}</small>
         </figcaption>
       </figure>
-      <div class="oss">
+      <div class="oss" data-reveal>
         <div><h3>{t['oss_h3']}</h3><p>{t['oss_p']}</p></div>
         <a class="btn btn-ghost" href="{GITHUB}">{icon('code')}{t['oss_btn']}</a>
       </div>
