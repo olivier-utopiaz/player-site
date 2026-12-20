@@ -22,7 +22,8 @@ EMAIL = "developer@utopiaz.net"
 GITHUB = "https://github.com/olivier-utopiaz/player"
 DISCORD = "https://discord.gg/ZUdKePDbz9"
 KOFI = "https://ko-fi.com/utopiazlelab"
-APP_STORE = ""             # App Store link once the app is live; empty = "coming soon"
+APP_STORE = {"fr": "https://apps.apple.com/fr/app/player-utopiaz/id6849332993",   # iPhone and iPad app, live since December 2026
+             "en": "https://apps.apple.com/app/player-utopiaz/id6849332993"}
 MS_STORE = "https://apps.microsoft.com/detail/9MWGK5K09JQR"
 SNAP_STORE = "https://snapcraft.io/utopiaz-player"
 RELEASES = GITHUB + "/releases/latest"
@@ -106,7 +107,7 @@ def icon(name, cls=""):
 # ---------------------------------------------------------------------------
 # Every claim below was checked against the app's code (olivier-utopiaz/player).
 # Platform notes matter: Plex, AirPlay, Siri and widgets are Apple only; themes are
-# not on iPhone/iPad; the iPhone/iPad app is not on the App Store yet.
+# not on iPhone/iPad; the iPhone/iPad app is on the App Store since December 2026.
 SKINS = ["standard", "retro", "hifi", "cassette", "vinyl", "neon"]
 
 T = {
@@ -116,15 +117,16 @@ T = {
         "nav": {"features": "Fonctions", "themes": "Thèmes", "privacy": "Vie privée", "support": "Assistance", "download": "Télécharger"},
         "skip": "Aller au contenu", "nav_label": "Navigation principale", "menu": "Menu", "top": "Revenir en haut", "lang_label": "Langue",
         "title": "Player : tes radios, tes podcasts et ta musique dans une seule app",
-        "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. Mac, Windows, Linux et Android.",
+        "desc": "Player réunit plus de 50 000 radios, tes podcasts et ta musique dans une app gratuite, sans abonnement, sans publicité et sans pistage. iPhone, iPad, Mac, Windows, Linux et Android.",
+        "launch": ("Nouveau", "Player est arrivé sur l'App Store"),
         "h1": "Tes radios, tes podcasts et ta musique dans une seule&nbsp;app.",
         "lead": "Une app gratuite, sans abonnement, sans publicité et sans pistage. Rien à créer, rien à payer&nbsp;: tu l'installes et tu écoutes.",
         "dial_note": "Plus de 50 000 stations, à chercher par nom, ville ou style.",
         "dial": ["Jazz", "Dakar", "Classique", "Montréal", "Reggae", "Lisbonne", "Info", "Berlin", "Soul", "Bruxelles", "Rock",
                  "Paris", "Électro", "Tokyo", "Folk", "Genève", "Hip-hop", "Rio", "Blues", "Séoul", "Pop", "Dublin", "Chanson", "Abidjan"],
         "dl": "Télécharger Player", "dl_for": "Télécharger pour {os}", "dl_all": "Toutes les plateformes",
-        "dl_note": "Mac, Windows, Linux et Android. iPhone et iPad bientôt sur l'App Store.",
-        "dl_ios": "Bientôt sur iPhone et iPad",
+        "dl_note": "Maintenant sur iPhone et iPad, et toujours sur Mac, Windows, Linux et Android.",
+        "dl_ios": "Télécharger sur l'App Store",
         "hero_alts": ["Le grand lecteur de Player sous Windows 11, avec la pochette de la radio en cours", "Le mini lecteur de Player, avec un podcast en cours et la qualité du flux",
                       "Player sur iPhone : les radios favorites et les catégories"],
         "features": [
@@ -187,10 +189,10 @@ T = {
             "mac": ("Mac", "macOS 14 ou plus", "Télécharger pour Mac (.zip)", [("Aide à l'installation", "MAC_HELP")]),
             "linux": ("Linux", "Ubuntu, Mint, Fedora, Debian...", "Snap Store", "LINUX"),
             "android": ("Android", "Fichier APK à installer", "Télécharger l'APK", []),
-            "ios": ("iPhone et iPad", "En préparation pour l'App Store", "", []),
+            "ios": ("iPhone et iPad", "iOS et iPadOS 17 ou plus", "Télécharger sur l'App Store", []),
         },
         "mac_note": "L'app n'est pas encore signée par Apple : au premier lancement, autorise-la dans Réglages Système › Confidentialité et sécurité.",
-        "ios_soon": "Bientôt sur l'App Store",
+        "ios_new": "Nouveau",
         "all_versions": "Toutes les versions et le code source sur GitHub",
         "kofi_h2": "Gratuit pour tous,<br>grâce à toi.",
         "kofi_p": "Player n'a ni publicité, ni abonnement, ni données à revendre. Il vit grâce à celles et ceux qui l'aiment. Un café de temps en temps aide à payer les comptes développeur Apple et Microsoft, et à garder du temps pour les prochaines nouveautés.",
@@ -214,15 +216,16 @@ T = {
         "nav": {"features": "Features", "themes": "Themes", "privacy": "Privacy", "support": "Support", "download": "Download"},
         "skip": "Skip to content", "nav_label": "Main navigation", "menu": "Menu", "top": "Back to top", "lang_label": "Language",
         "title": "Player: your radio stations, podcasts and music in one app",
-        "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no subscription, no ads and no tracking. Mac, Windows, Linux and Android.",
+        "desc": "Player brings more than 50,000 radio stations, your podcasts and your music together in one free app, with no subscription, no ads and no tracking. iPhone, iPad, Mac, Windows, Linux and Android.",
+        "launch": ("New", "Player is now on the App Store"),
         "h1": "Your radio stations, podcasts and music in one&nbsp;app.",
         "lead": "A free app with no subscription, no ads and no tracking. No account, nothing to pay: install it and listen.",
         "dial_note": "More than 50,000 stations to search by name, city or style.",
         "dial": ["Jazz", "Dakar", "Classical", "Montreal", "Reggae", "Lisbon", "News", "Berlin", "Soul", "Brussels", "Rock",
                  "Paris", "Electronic", "Tokyo", "Folk", "Geneva", "Hip-hop", "Rio", "Blues", "Seoul", "Pop", "Dublin", "Country", "Abidjan"],
         "dl": "Download Player", "dl_for": "Download for {os}", "dl_all": "All platforms",
-        "dl_note": "Mac, Windows, Linux and Android. iPhone and iPad coming soon to the App Store.",
-        "dl_ios": "Coming soon to iPhone and iPad",
+        "dl_note": "Now on iPhone and iPad, and still on Mac, Windows, Linux and Android.",
+        "dl_ios": "Download on the App Store",
         "hero_alts": ["Player's large player on Windows 11, with the artwork of the station playing", "Player's mini player, with a podcast playing and the stream quality",
                       "Player on iPhone: favorite stations and categories"],
         "features": [
@@ -285,10 +288,10 @@ T = {
             "mac": ("Mac", "macOS 14 or later", "Download for Mac (.zip)", [("Installation help", "MAC_HELP")]),
             "linux": ("Linux", "Ubuntu, Mint, Fedora, Debian...", "Snap Store", "LINUX"),
             "android": ("Android", "APK file to install", "Download the APK", []),
-            "ios": ("iPhone and iPad", "Getting ready for the App Store", "", []),
+            "ios": ("iPhone and iPad", "iOS and iPadOS 17 or later", "Download on the App Store", []),
         },
         "mac_note": "The app is not signed by Apple yet: on first launch, allow it in System Settings › Privacy & Security.",
-        "ios_soon": "Coming soon to the App Store",
+        "ios_new": "New",
         "all_versions": "All releases and the source code on GitHub",
         "kofi_h2": "Free for everyone,<br>thanks to you.",
         "kofi_p": "Player has no ads, no subscription and no data to sell. It lives thanks to the people who love it. A coffee now and then helps pay for the Apple and Microsoft developer accounts, and keeps time free for what comes next.",
@@ -308,7 +311,7 @@ T = {
     },
 }
 LINKS = {"WIN_ZIP": WIN_ZIP, "MAC_HELP": MAC_HELP}
-PRIMARY = {"windows": MS_STORE, "mac": MAC_DOWNLOAD, "linux": SNAP_STORE, "android": APK, "ios": APP_STORE}
+PRIMARY = {"windows": MS_STORE, "mac": MAC_DOWNLOAD, "linux": SNAP_STORE, "android": APK}
 PLATFORM_ICON = {"windows": "windows", "mac": "laptop", "linux": "linux", "android": "android", "ios": "phone"}
 
 
@@ -341,7 +344,7 @@ def json_ld(t):
         "url": SITE + t["paths"]["home"],
         "description": t["desc"],
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "macOS, Windows, Linux, Android",
+        "operatingSystem": "iOS, iPadOS, macOS, Windows, Linux, Android",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "image": SITE + "/assets/img/og.jpg",
         "inLanguage": ["fr", "en"],
@@ -498,7 +501,7 @@ def download_button(t, cls=""):
     """Generic button; site.js swaps the label and link for the visitor's system (data-os-links)."""
     oses = {"windows": ("Windows", MS_STORE), "mac": ("Mac", MAC_DOWNLOAD), "linux": ("Linux", SNAP_STORE), "android": ("Android", APK)}
     data = ";".join(f"{k}|{t['dl_for'].format(os=n)}|{u}" for k, (n, u) in oses.items())
-    data += f";ios|{t['dl_ios']}|#telecharger"
+    data += f";ios|{t['dl_ios']}|{APP_STORE[t['lang']]}"
     return (f'<a class="btn btn-primary btn-large {cls}" href="#telecharger" data-os-links="{escape(data)}">'
             f'{icon("download")}<span data-os-label>{t["dl"]}</span></a>')
 
@@ -589,7 +592,7 @@ def home(t):
     plats = ""
     for k, (name, req, primary, extra) in t["platforms"].items():
         if k == "ios":
-            action = f'<span class="btn btn-soon" aria-disabled="true">{icon("apple")}{t["ios_soon"]}</span>'
+            action = f'<a class="btn btn-primary" href="{APP_STORE[t["lang"]]}">{icon("apple")}{primary}</a>'
         else:
             ic = {"windows": "msstore", "linux": "snap"}.get(k, "download")
             action = f'<a class="btn btn-primary" href="{PRIMARY[k]}">{icon(ic)}{primary}</a>'
@@ -598,8 +601,9 @@ def home(t):
         else:
             links = "".join(f'<a href="{LINKS[code]}">{n}</a>' for n, code in extra)
         note = f'<p class="small">{t["mac_note"]}</p>' if k == "mac" else ""
+        new = f' <b class="tag-new">{t["ios_new"]}</b>' if k == "ios" else ""
         plats += f"""<li class="platform" data-os="{k}">
-  <div class="platform-head">{icon(PLATFORM_ICON[k])}<div><h3>{name}</h3><span>{req}</span></div><em class="detected">{t['dl_detected']}</em></div>
+  <div class="platform-head">{icon(PLATFORM_ICON[k])}<div><h3>{name}{new}</h3><span>{req}</span></div><em class="detected">{t['dl_detected']}</em></div>
   {action}{f'<p class="alt-links">{links}</p>' if links else ''}{note}
 </li>"""
     body = f"""<body class="home">
@@ -609,6 +613,7 @@ def home(t):
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
+        <a class="launch" href="{APP_STORE[t['lang']]}"><b>{t['launch'][0]}</b>{t['launch'][1]}{icon("arrow")}</a>
         <h1>{t['h1']}</h1>
         <p class="lead">{t['lead']}</p>
         <div class="cta">{download_button(t)}<a class="btn btn-ghost btn-large" href="#telecharger">{t['dl_all']}</a></div>
