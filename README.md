@@ -19,7 +19,7 @@ All texts live in `tools/build.py` (one dictionary per language). Edit, then reg
 python3 tools/build.py
 ```
 
-Before going live, fill in `LEGAL_NAME` (the seller name shown on the App Store), and `APP_STORE` once the app is published.
+`LEGAL_NAME` is the seller name shown on the App Store; `APP_STORE` holds the App Store links (French and international) of the iPhone and iPad app.
 
 ## Lifestyle photos
 

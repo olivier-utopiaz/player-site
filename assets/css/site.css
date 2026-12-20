@@ -71,7 +71,6 @@ h2 { font-size: clamp(34px, 4.6vw, 60px); }
 .btn-large { min-height: 54px; padding: 0 26px; font-size: 16px; }
 .btn-small { min-height: 38px; padding: 0 16px; font-size: 14px; }
 .btn:active { transform: scale(.98); }
-.btn-soon { border: 1px dashed var(--outline); color: var(--secondary); cursor: default; }
 .btn-kofi { background: var(--text); color: var(--bg); }
 .btn-kofi:hover { background: #fff; }
 .btn-kofi svg { color: var(--red); }
@@ -148,6 +147,16 @@ h1 { font-size: clamp(40px, 5.3vw, 78px); letter-spacing: -.045em; line-height: 
 .lead { color: #cdd2de; font-size: clamp(18px, 1.6vw, 20px); max-width: 34em; margin-top: 28px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .cta-note { color: var(--secondary); font-size: 14px; margin-top: 16px; }
+.launch {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  border: 1px solid var(--outline); color: var(--text); font-size: 14px; font-weight: 500; text-decoration: none;
+  background: rgba(255,255,255,.04); transition: border-color .2s;
+}
+.launch:hover { border-color: var(--red); }
+.launch b, .tag-new { background: var(--red); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.launch svg { width: 15px; height: 15px; color: var(--red); transition: transform .2s var(--ease); }
+.launch:hover svg { transform: translateX(3px); }
+.tag-new { vertical-align: middle; margin-left: 6px; font-size: 11px; padding: 2px 8px; }
 .p-hero { width: clamp(200px, 18vw, 262px); }
 
 /* The dial: styles and cities on a frequency scale. The track is placed so that label --k sits
