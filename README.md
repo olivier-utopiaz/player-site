@@ -10,6 +10,7 @@ Static site, no framework, no cookie, no analytics, nothing loaded from another 
 | Privacy (App Store privacy URL) | `/confidentialite/` | `/en/privacy/` |
 | Support (App Store support URL) | `/assistance/` | `/en/support/` |
 | Legal notice | `/mentions-legales/` | `/en/legal/` |
+| Terms of use | `/conditions-utilisation/` | `/en/terms/` |
 
 ## Editing texts
 

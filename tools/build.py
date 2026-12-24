@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 LEGAL_NAME = "Olivier.R - Utopiaz Le Lab"            # Seller name exactly as shown on the App Store
 UPDATED = {"fr": "16 décembre 2026", "en": "December 16, 2026"}
+LEGAL_UPDATED = {"fr": "24 décembre 2026", "en": "December 24, 2026"}   # Legal notice and terms of use
 EMAIL = "developer@utopiaz.net"
 GITHUB = "https://github.com/olivier-utopiaz/player"
 DISCORD = "https://discord.gg/ZUdKePDbz9"
@@ -113,7 +114,7 @@ SKINS = ["standard", "retro", "hifi", "cassette", "vinyl", "neon"]
 T = {
     "fr": {
         "lang": "fr", "other": "en",
-        "paths": {"home": "/", "privacy": "/confidentialite/", "support": "/assistance/", "legal": "/mentions-legales/", "404": "/404.html"},
+        "paths": {"home": "/", "privacy": "/confidentialite/", "support": "/assistance/", "legal": "/mentions-legales/", "terms": "/conditions-utilisation/", "404": "/404.html"},
         "nav": {"features": "Fonctions", "themes": "Thèmes", "privacy": "Vie privée", "support": "Assistance", "download": "Télécharger"},
         "skip": "Aller au contenu", "nav_label": "Navigation principale", "menu": "Menu", "top": "Revenir en haut", "lang_label": "Langue",
         "title": "Player : tes radios, tes podcasts et ta musique dans une seule app",
@@ -204,7 +205,7 @@ T = {
         "footer_tag": "Tes radios, tes podcasts et ta musique dans une seule app.",
         "f_app": "Player", "f_help": "Aide", "f_more": "Utopiaz",
         "f_links": {"features": "Fonctions", "download": "Télécharger", "source": "Code source", "support": "Assistance", "privacy": "Confidentialité",
-                    "legal": "Mentions légales", "discord": "Discord", "kofi": "Soutenir Player", "blog": "utopiaz.net"},
+                    "legal": "Mentions légales", "terms": "Conditions d'utilisation", "discord": "Discord", "kofi": "Soutenir Player", "blog": "utopiaz.net"},
         "f_copy": "© 2026 Utopiaz. Logiciel libre sous licence GNU GPL v3.",
         "f_apple": "Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Windows et Microsoft Store sont des marques de Microsoft.",
         "placeholder": "[nom légal à compléter]",
@@ -212,7 +213,7 @@ T = {
     },
     "en": {
         "lang": "en", "other": "fr",
-        "paths": {"home": "/en/", "privacy": "/en/privacy/", "support": "/en/support/", "legal": "/en/legal/", "404": "/404.html"},
+        "paths": {"home": "/en/", "privacy": "/en/privacy/", "support": "/en/support/", "legal": "/en/legal/", "terms": "/en/terms/", "404": "/404.html"},
         "nav": {"features": "Features", "themes": "Themes", "privacy": "Privacy", "support": "Support", "download": "Download"},
         "skip": "Skip to content", "nav_label": "Main navigation", "menu": "Menu", "top": "Back to top", "lang_label": "Language",
         "title": "Player: your radio stations, podcasts and music in one app",
@@ -303,7 +304,7 @@ T = {
         "footer_tag": "Your radio stations, podcasts and music in one app.",
         "f_app": "Player", "f_help": "Help", "f_more": "Utopiaz",
         "f_links": {"features": "Features", "download": "Download", "source": "Source code", "support": "Support", "privacy": "Privacy",
-                    "legal": "Legal notice", "discord": "Discord", "kofi": "Support Player", "blog": "utopiaz.net"},
+                    "legal": "Legal notice", "terms": "Terms of use", "discord": "Discord", "kofi": "Support Player", "blog": "utopiaz.net"},
         "f_copy": "© 2026 Utopiaz. Free software under the GNU GPL v3.",
         "f_apple": "Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Windows and Microsoft Store are trademarks of Microsoft.",
         "placeholder": "[legal name to fill in]",
@@ -454,6 +455,7 @@ def footer(t):
         <li><a href="{p['support']}">{f['support']}</a></li>
         <li><a href="{p['privacy']}">{f['privacy']}</a></li>
         <li><a href="{p['legal']}">{f['legal']}</a></li>
+        <li><a href="{p['terms']}">{f['terms']}</a></li>
       </ul>
     </div>
     <div>
@@ -729,7 +731,7 @@ def webp_size(path):
     return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
 
 
-# Privacy, support, legal
+# Privacy, support, legal, terms
 # ---------------------------------------------------------------------------
 PRIVACY = {
     "fr": lambda t: f"""<div class="kicker">Player</div>
@@ -848,7 +850,7 @@ SUPPORT = {
 LEGAL = {
     "fr": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Mentions légales</h1>
-<p class="updated">Dernière mise à jour : {UPDATED['fr']}</p>
+<p class="updated">Dernière mise à jour : {LEGAL_UPDATED['fr']}</p>
 <h2>Éditeur</h2>
 <p>Ce site et l'application Player sont édités par <strong>{legal_name(t)}</strong>, à titre individuel.<br>Contact : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <h2>Directeur de la publication</h2>
@@ -858,7 +860,7 @@ LEGAL = {
 <h2>Données personnelles et cookies</h2>
 <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. L'application Player ne collecte aucune donnée : voir la <a href="/confidentialite/">politique de confidentialité</a>.</p>
 <h2>Propriété intellectuelle</h2>
-<p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay et Siri sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
+<p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Le nom, l'icône et les visuels de Player restent la propriété de leur auteur. Apple, iPhone, iPad, Mac, AirPlay, Siri et CarPlay sont des marques d'Apple Inc. Les autres marques citées appartiennent à leurs propriétaires.</p>
 <h2 id="droits-auteur">Droits d'auteur et utilisation</h2>
 <p>Player est un lecteur audio. Il ne diffuse, n'héberge et ne redistribue aucun contenu : les radios et les podcasts sont lus directement depuis les flux publics mis en ligne par leurs éditeurs, et les albums lus sont ceux que tu possèdes déjà, sur ton appareil ou sur tes propres serveurs.</p>
 <p>Tu es seul responsable des fichiers que tu écoutes avec Player et de leur origine. L'éditeur de Player n'a aucun moyen de vérifier ces fichiers et ne peut être tenu responsable de la lecture de contenus obtenus de manière illicite, comme des albums piratés.</p>
@@ -866,12 +868,15 @@ LEGAL = {
 <p>Player ne contourne aucune protection technique ni restriction géographique : si une source n'est pas disponible dans ton pays ou demande une autorisation, elle reste inaccessible.</p>
 <p>La fonction d'enregistrement de la radio est destinée à un usage strictement personnel, dans le cadre de l'exception de copie privée prévue par le Code de la propriété intellectuelle (article L.122-5), à partir d'une source licite. Les enregistrements ne doivent être ni partagés, ni mis en ligne, ni diffusés publiquement.</p>
 <p>Player ne collecte aucune donnée personnelle : pas de compte, pas de publicité, pas de pistage. Tes écoutes restent sur ton appareil.</p>
+<h2 id="voiture">Utilisation en voiture</h2>
+<p><strong>Utiliser un écran en conduisant peut provoquer un accident grave.</strong> Choisis ton écoute à l'arrêt, avant de prendre la route. Ne cherche jamais une radio, un podcast ou un album en conduisant, et ne manipule pas ton téléphone au volant.</p>
+<p>Le conducteur est seul responsable de sa conduite et de l'usage qu'il fait de Player au volant. Les règles complètes sont dans les <a href="/conditions-utilisation/#voiture">conditions d'utilisation</a>.</p>
 <h2>Crédits</h2>
 <p>Animation 3D réalisée avec <a href="https://threejs.org">three.js</a> (licence MIT), hébergé sur ce site. Police : <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hébergée sur ce site.</p>
 <p>Photos de la section « Du matin au soir » : créées par IA avec Higgsfield. Photo du pique-nique : Vitaly Gariev, sur <a href="https://unsplash.com">Unsplash</a> (licence Unsplash). Logos des services de musique : <a href="https://simpleicons.org">Simple Icons</a> (CC0) ; ces noms et logos appartiennent à leurs propriétaires.</p>""",
     "en": lambda t: f"""<div class="kicker">player.utopiaz.net</div>
 <h1>Legal notice</h1>
-<p class="updated">Last updated: {UPDATED['en']}</p>
+<p class="updated">Last updated: {LEGAL_UPDATED['en']}</p>
 <h2>Publisher</h2>
 <p>This website and the Player app are published by <strong>{legal_name(t)}</strong>, as an individual.<br>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <h2>Hosting</h2>
@@ -879,7 +884,7 @@ LEGAL = {
 <h2>Personal data and cookies</h2>
 <p>This website sets no cookies and uses no analytics. The Player app collects no data: see the <a href="/en/privacy/">privacy policy</a>.</p>
 <h2>Intellectual property</h2>
-<p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay and Siri are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
+<p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. The Player name, icon and visuals remain the property of their author. Apple, iPhone, iPad, Mac, AirPlay, Siri and CarPlay are trademarks of Apple Inc. Other trademarks belong to their owners.</p>
 <h2 id="copyright">Copyright and use</h2>
 <p>Player is an audio player. It does not broadcast, host or redistribute any content: radio stations and podcasts are played directly from the public streams and feeds published by their owners, and the albums you play are the ones you already own, on your device or on your own servers.</p>
 <p>You alone are responsible for the files you play with Player and where they come from. Player's publisher has no way to check these files and cannot be held responsible for playing content obtained unlawfully, such as pirated albums.</p>
@@ -887,9 +892,87 @@ LEGAL = {
 <p>Player does not bypass any technical protection or geographic restriction: if a source is not available in your country or requires permission, it stays unavailable.</p>
 <p>The radio recording feature is for strictly personal use, under the private copying exception of the French Intellectual Property Code (article L.122-5), from a lawful source. Recordings must not be shared, uploaded or broadcast publicly.</p>
 <p>Player collects no personal data: no account, no ads, no tracking. Your listening stays on your device.</p>
+<h2 id="driving">Use in a car</h2>
+<p><strong>Using a screen while driving can cause a serious accident.</strong> Choose what to listen to while parked, before you set off. Never search for a station, a podcast or an album while driving, and do not handle your phone at the wheel.</p>
+<p>The driver alone is responsible for their driving and for how they use Player at the wheel. The full rules are in the <a href="/en/terms/#driving">terms of use</a>.</p>
 <h2>Credits</h2>
 <p>3D animation made with <a href="https://threejs.org">three.js</a> (MIT license), hosted on this site. Typeface: <a href="https://github.com/marcologous/Open-Sauce-Fonts">Open Sauce Two</a> (SIL Open Font License), hosted on this site.</p>
 <p>Photos in the “From morning to night” section: AI-generated with Higgsfield. Picnic photo: Vitaly Gariev, on <a href="https://unsplash.com">Unsplash</a> (Unsplash license). Music service logos: <a href="https://simpleicons.org">Simple Icons</a> (CC0); these names and logos belong to their owners.</p>""",
+}
+
+# The driving rules use the same words as the safety warning in the iPhone app: change both together.
+# No clause may exclude liability that the law does not allow to exclude: French law would strike it out.
+TERMS = {
+    "fr": lambda t: f"""<div class="kicker">Player</div>
+<h1>Conditions d'utilisation</h1>
+<p class="updated">Dernière mise à jour : {LEGAL_UPDATED['fr']}</p>
+<p class="tldr"><strong>La route avant tout.</strong> Utiliser un écran en conduisant peut provoquer un accident grave. Choisis ton écoute à l'arrêt, avant de partir.</p>
+<h2>Objet</h2>
+<p>Ces conditions s'appliquent à l'application Player, éditée par {legal_name(t)}, sur tous les appareils. En utilisant Player, tu t'engages à les respecter. Si tu ne les acceptes pas, n'utilise pas Player.</p>
+<h2 id="voiture">Sécurité au volant</h2>
+<p>Ces règles s'appliquent dès que tu écoutes Player dans un véhicule, que le son passe par le téléphone, le Bluetooth, un câble ou un système embarqué comme CarPlay, lorsque Player y est disponible.</p>
+<p><strong>Si tu conduis :</strong></p>
+<ul>
+<li><strong>Choisis ton écoute à l'arrêt</strong>, avant de prendre la route.</li>
+<li><strong>Ne cherche jamais</strong> une radio, un podcast ou un album en conduisant, et ne saisis aucun texte.</li>
+<li><strong>Ne manipule pas ton téléphone</strong> ni ta tablette au volant, même à un feu rouge ou dans un embouteillage.</li>
+<li><strong>Ne regarde pas l'écran</strong> pour suivre une pochette, des paroles ou une liste.</li>
+<li>En roulant, limite-toi aux commandes au volant ou à la voix, et seulement si la circulation le permet. Même la voix peut te distraire.</li>
+<li>Pour tout autre réglage, <strong>arrête-toi dans un endroit sûr et autorisé</strong>, ou demande à un passager.</li>
+<li>Garde un volume qui te laisse entendre les klaxons et les sirènes. En France, les écouteurs et les casques audio sont interdits au volant.</li>
+<li><strong>Respecte le code de la route</strong> en toutes circonstances, ainsi que les règles du pays où tu circules.</li>
+</ul>
+<p>En France, le conducteur doit rester à tout moment en état de manœuvrer sans délai (article R.412-6 du Code de la route). Il ne doit pas tenir un téléphone en main (article R.412-6-1), ni placer dans son champ de vision un écran allumé qui n'est pas une aide à la conduite ou à la navigation (article R.412-6-2). Tenir un téléphone ou placer un tel écran devant soi expose à une amende et à un retrait de points.</p>
+<p>Player est un lecteur audio. Ce n'est ni une aide à la conduite, ni un équipement de sécurité. Qu'une fonction soit accessible en voiture ne veut pas dire qu'il est prudent de l'utiliser à cet instant.</p>
+<h2 id="responsabilite">Responsabilité du conducteur</h2>
+<p><strong>Le conducteur est seul responsable de sa conduite et de l'usage qu'il fait de Player au volant.</strong> C'est à lui de juger si la situation permet d'utiliser l'application, et de ne pas l'utiliser en cas de doute.</p>
+<p>Dans les limites permises par la loi, l'éditeur de Player n'est pas responsable des accidents, dommages, amendes ou retraits de points qui résultent d'une conduite inattentive, du non-respect du code de la route ou d'un usage contraire à ces conditions.</p>
+<h2>Contenus écoutés</h2>
+<p>Tu es responsable des fichiers et des sources que tu ajoutes à Player. Les règles sur les droits d'auteur et l'enregistrement sont dans les <a href="/mentions-legales/#droits-auteur">mentions légales</a>.</p>
+<h2>Disponibilité et garantie</h2>
+<p>Player est gratuit et fourni en l'état, sans garantie, dans les limites permises par la loi. Une radio, un podcast ou un service peut s'arrêter ou changer sans que l'éditeur de Player y puisse quelque chose.</p>
+<h2>Licence</h2>
+<p>Le code de Player est un logiciel libre sous licence <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. Ces conditions ne retirent aucun des droits que cette licence te donne sur le code. Si tu as installé Player depuis une boutique d'applications, les conditions de cette boutique s'appliquent aussi.</p>
+<h2>Tes droits</h2>
+<p>Rien dans ces conditions n'écarte une responsabilité ou un droit que la loi interdit d'écarter, notamment en cas de dommage corporel causé par une faute de l'éditeur, ni les droits que la loi donne aux consommateurs.</p>
+<p>Ces conditions sont soumises au droit français. Si tu habites dans un autre pays, tu gardes la protection des lois impératives de ce pays.</p>
+<h2>Modifications et contact</h2>
+<p>Ces conditions peuvent évoluer avec Player. La date en haut de la page indique la dernière version. Une question ? <a href="mailto:{EMAIL}">{EMAIL}</a></p>""",
+    "en": lambda t: f"""<div class="kicker">Player</div>
+<h1>Terms of use</h1>
+<p class="updated">Last updated: {LEGAL_UPDATED['en']}</p>
+<p class="tldr"><strong>The road comes first.</strong> Using a screen while driving can cause a serious accident. Choose what to listen to while parked, before you leave.</p>
+<h2>Purpose</h2>
+<p>These terms apply to the Player app, published by {legal_name(t)}, on every device. By using Player, you agree to follow them. If you do not accept them, do not use Player.</p>
+<h2 id="driving">Safety at the wheel</h2>
+<p>These rules apply whenever you listen to Player in a vehicle, whether the sound goes through the phone, Bluetooth, a cable or a built-in system such as CarPlay, where Player is available on it.</p>
+<p><strong>If you are driving:</strong></p>
+<ul>
+<li><strong>Choose what to listen to while parked</strong>, before you set off.</li>
+<li><strong>Never search</strong> for a station, a podcast or an album while driving, and never type any text.</li>
+<li><strong>Do not handle your phone</strong> or tablet at the wheel, even at a red light or in a traffic jam.</li>
+<li><strong>Do not look at the screen</strong> to follow cover art, lyrics or a list.</li>
+<li>While moving, use only the steering wheel controls or your voice, and only if traffic allows it. Even voice control can distract you.</li>
+<li>For anything else, <strong>stop in a safe and legal place</strong>, or ask a passenger.</li>
+<li>Keep the volume low enough to hear horns and sirens. In France, earphones and headphones are forbidden at the wheel.</li>
+<li><strong>Obey traffic laws</strong> at all times, including those of the country you are driving in.</li>
+</ul>
+<p>In France, drivers must be able to manoeuvre without delay at all times (article R.412-6 of the French Highway Code). They must not hold a phone (article R.412-6-1), or place in their field of view a working screen that is not a driving or navigation aid (article R.412-6-2). Holding a phone or placing such a screen in view can lead to a fine and licence points being removed.</p>
+<p>Player is an audio player. It is neither a driving aid nor safety equipment. The fact that a feature is available in the car does not mean it is safe to use it at that moment.</p>
+<h2 id="responsibility">The driver's responsibility</h2>
+<p><strong>The driver alone is responsible for their driving and for how they use Player at the wheel.</strong> It is up to the driver to judge whether the situation allows using the app, and not to use it when in doubt.</p>
+<p>To the extent permitted by law, Player's publisher is not liable for accidents, damage, fines or lost licence points that result from inattentive driving, from breaking traffic laws or from use contrary to these terms.</p>
+<h2>What you listen to</h2>
+<p>You are responsible for the files and sources you add to Player. The rules on copyright and recording are in the <a href="/en/legal/#copyright">legal notice</a>.</p>
+<h2>Availability and warranty</h2>
+<p>Player is free and provided as is, without warranty, to the extent permitted by law. A station, a podcast or a service may stop or change, and Player's publisher has no control over that.</p>
+<h2>License</h2>
+<p>Player's code is free software under the <a href="{GITHUB}/blob/main/LICENSE">GNU GPL v3</a>. These terms take away none of the rights that license gives you over the code. If you installed Player from an app store, that store's terms also apply.</p>
+<h2>Your rights</h2>
+<p>Nothing in these terms excludes a liability or a right that the law does not allow to be excluded, in particular for bodily injury caused by the publisher's fault, or the rights that the law gives consumers.</p>
+<p>These terms are governed by French law. If you live in another country, you keep the protection of that country's mandatory laws.</p>
+<h2>Changes and contact</h2>
+<p>These terms may change as Player evolves. The date at the top of the page shows the latest version. A question? <a href="mailto:{EMAIL}">{EMAIL}</a></p>""",
 }
 
 PAGE_TITLES = {
@@ -899,6 +982,8 @@ PAGE_TITLES = {
                 "en": ("Support · Player", "A question about Player? Write to us, report a bug or read the FAQ.")},
     "legal": {"fr": ("Mentions légales · Player", "Éditeur, hébergement, droits d'auteur et crédits de Player et du site player.utopiaz.net."),
               "en": ("Legal notice · Player", "Publisher, hosting, copyright and credits for Player and player.utopiaz.net.")},
+    "terms": {"fr": ("Conditions d'utilisation · Player", "Règles d'utilisation de Player, sécurité au volant et responsabilité du conducteur."),
+              "en": ("Terms of use · Player", "Rules for using Player, safety at the wheel and the driver's responsibility.")},
 }
 
 
@@ -947,8 +1032,9 @@ def main():
         write(p["privacy"].lstrip("/") + "index.html", text_page(t, "privacy", PRIVACY[lang]))
         write(p["support"].lstrip("/") + "index.html", text_page(t, "support", SUPPORT[lang]))
         write(p["legal"].lstrip("/") + "index.html", text_page(t, "legal", LEGAL[lang]))
+        write(p["terms"].lstrip("/") + "index.html", text_page(t, "terms", TERMS[lang]))
     write("404.html", not_found())
-    keys = ("home", "privacy", "support", "legal")
+    keys = ("home", "privacy", "support", "legal", "terms")
     urls = ""
     for key in keys:
         for lang, t in T.items():
